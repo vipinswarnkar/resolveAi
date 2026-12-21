@@ -1,0 +1,110 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_ROOT = Path(__file__).resolve().parents[3]
+_BACKEND = Path(__file__).resolve().parents[2]
+
+DEFAULT_DEV_SECRET = "change-me-in-development-only"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=(str(_ROOT / ".env"), str(_BACKEND / ".env")),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # Core
+    app_env: str = "development"
+    mock_mode: bool = True
+    log_level: str = "INFO"
+    api_v1_prefix: str = "/api/v1"
+    cors_origins: str = "http://localhost:5173,http://localhost:3000"
+
+    # Database
+    database_url: str = "sqlite:///./resolveai.db"
+
+    # Auth
+    jwt_secret_key: str = DEFAULT_DEV_SECRET
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
+    refresh_token_expire_days: int = 7
+
+    # Uploads
+    storage_dir: str = "./storage"
+    max_upload_mb: int = 10
+
+    # Workflow
+    task_runner: str = "background"  # background | inline | celery
+    redis_url: str = "redis://localhost:6379/0"
+    checkpoint_backend: str = "sqlite"  # sqlite | memory | postgres
+    checkpoint_sqlite_path: str = "./storage/checkpoints.sqlite"
+
+    # Rate limiting
+    rate_limit_per_minute: int = 30
+
+    # Provider selection (real mode)
+    llm_provider: str = "claude"
+    search_provider: str = "tavily"
+    ocr_provider: str = "real"
+    embedding_provider: str = "real"
+    vector_store_provider: str = "qdrant"
+    gov_provider: str = "guided"
+
+    # Credentials (never logged, never sent to the frontend)
+    anthropic_api_key: str = ""
+    anthropic_model: str = ""
+    qwen_api_key: str = ""
+    qwen_base_url: str = ""
+    qwen_model: str = ""
+    tavily_api_key: str = ""
+    google_search_api_key: str = ""
+    google_search_engine_id: str = ""
+    ocr_api_key: str = ""
+    embedding_api_key: str = ""
+    embedding_base_url: str = ""
+    embedding_model: str = ""
+    qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: str = ""
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""
+
+    @field_validator("app_env")
+    @classmethod
+    def _normalise_env(cls, v: str) -> str:
+        return v.lower().strip()
+
+    @model_validator(mode="after")
+    def _production_guards(self) -> "Settings":
+        if self.app_env == "production" and self.jwt_secret_key == DEFAULT_DEV_SECRET:
+            raise ValueError("JWT_SECRET_KEY must be set to a strong secret in production")
+        return self
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def max_upload_bytes(self) -> int:
+        return self.max_upload_mb * 1024 * 1024
+
+    @property
+    def storage_path(self) -> Path:
+        p = Path(self.storage_dir)
+        p.mkdir(parents=True, exist_ok=True)
+        return p
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+def reset_settings_cache() -> None:
+    get_settings.cache_clear()

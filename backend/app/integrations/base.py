@@ -1,0 +1,161 @@
+"""Provider interfaces. Application code depends only on these abstractions."""
+
+from abc import ABC, abstractmethod
+from datetime import datetime
+from typing import Any, TypeVar
+
+from pydantic import BaseModel, Field
+
+T = TypeVar("T", bound=BaseModel)
+
+
+# ----------------------------------------------------------------------- LLM
+class LLMProvider(ABC):
+    name: str = "base"
+    is_simulated: bool = False
+
+    @abstractmethod
+    def complete_structured(
+        self,
+        *,
+        task: str,
+        system: str,
+        prompt: str,
+        schema: type[T],
+        context: dict[str, Any] | None = None,
+    ) -> T:
+        """Return a validated ``schema`` instance.
+
+        ``task`` identifies the agent step (used by the mock for deterministic output);
+        ``system``/``prompt`` are what real providers send; ``context`` is the structured input.
+        """
+
+
+# -------------------------------------------------------------------- Search
+class SearchResult(BaseModel):
+    title: str
+    url: str
+    snippet: str = ""
+    content: str = ""
+    retrieved_at: datetime
+    confidence: float = Field(ge=0, le=1, default=0.5)
+    published: str | None = None
+    is_simulated: bool = False
+
+
+class SearchProvider(ABC):
+    name: str = "base"
+    is_simulated: bool = False
+
+    @abstractmethod
+    def search(
+        self, query: str, *, company: str | None = None, max_results: int = 5
+    ) -> list[SearchResult]: ...
+
+
+# ----------------------------------------------------------------------- OCR
+class OCRResult(BaseModel):
+    text: str
+    confidence: float = 0.0
+    is_simulated: bool = False
+    engine: str = "unknown"
+
+
+class OCRProvider(ABC):
+    name: str = "base"
+    is_simulated: bool = False
+
+    @abstractmethod
+    def extract_text(
+        self,
+        data: bytes,
+        mime_type: str,
+        filename: str,
+        hints: dict[str, Any] | None = None,
+    ) -> OCRResult: ...
+
+
+# ---------------------------------------------------------------- Embeddings
+class EmbeddingProvider(ABC):
+    name: str = "base"
+    is_simulated: bool = False
+    dimension: int = 0
+
+    @abstractmethod
+    def embed(self, texts: list[str]) -> list[list[float]]: ...
+
+
+class VectorHit(BaseModel):
+    id: str
+    score: float
+    payload: dict[str, Any]
+
+
+class VectorStore(ABC):
+    name: str = "base"
+
+    @abstractmethod
+    def upsert(
+        self, collection: str, items: list[tuple[str, list[float], dict[str, Any]]]
+    ) -> None: ...
+
+    @abstractmethod
+    def query(
+        self,
+        collection: str,
+        vector: list[float],
+        *,
+        top_k: int = 5,
+        filters: dict[str, Any] | None = None,
+    ) -> list[VectorHit]: ...
+
+
+# ---------------------------------------------------------------- Government
+class SubmissionPreparation(BaseModel):
+    channel: str
+    portal_name: str
+    portal_url: str
+    is_simulated: bool
+    steps: list[str]
+    checklist: list[dict[str, Any]]
+    fields: dict[str, Any]
+    warnings: list[str] = []
+    note: str = ""
+
+
+class SimulatedSubmission(BaseModel):
+    reference_number: str
+    is_simulated: bool = True
+    message: str
+
+
+class GovernmentComplaintProvider(ABC):
+    """Guided preparation for official portals.
+
+    No public submission API is assumed. Providers prepare the package; the *user* files it on
+    the official portal (solving CAPTCHA / logging in themselves) and records the reference number.
+    """
+
+    name: str = "base"
+    is_simulated: bool = False
+    channel: str = ""
+
+    @abstractmethod
+    def prepare(self, package: dict[str, Any]) -> SubmissionPreparation: ...
+
+    def simulate_submit(self, package: dict[str, Any]) -> SimulatedSubmission:
+        from app.core.errors import ValidationAppError
+
+        raise ValidationAppError(
+            "Direct submission is not supported. File on the official portal and record the "
+            "reference number."
+        )
+
+
+# ------------------------------------------------------------- Notifications
+class NotificationProvider(ABC):
+    name: str = "base"
+    is_simulated: bool = False
+
+    @abstractmethod
+    def send(self, to_email: str, subject: str, body: str) -> None: ...

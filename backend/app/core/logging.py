@@ -1,0 +1,36 @@
+import logging
+import re
+
+_SENSITIVE = re.compile(
+    r"(password|passwd|secret|token|authorization|api[_-]?key)(\s*[=:]\s*)([^\s,;&]+)",
+    re.IGNORECASE,
+)
+
+
+class RedactingFilter(logging.Filter):
+    """Masks obvious secrets if they ever reach a log message."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        try:
+            msg = record.getMessage()
+        except Exception:  # pragma: no cover - defensive
+            return True
+        redacted = _SENSITIVE.sub(r"\1\2[REDACTED]", msg)
+        if redacted != msg:
+            record.msg = redacted
+            record.args = ()
+        return True
+
+
+def configure_logging(level: str = "INFO") -> None:
+    root = logging.getLogger()
+    root.setLevel(level.upper())
+    if not any(getattr(h, "_resolveai", False) for h in root.handlers):
+        handler = logging.StreamHandler()
+        handler.setFormatter(
+            logging.Formatter("%(asctime)s %(levelname)s %(name)s :: %(message)s")
+        )
+        handler.addFilter(RedactingFilter())
+        handler._resolveai = True  # type: ignore[attr-defined]
+        root.addHandler(handler)
+    logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)

@@ -1,0 +1,20 @@
+from sqlalchemy import JSON, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.db.base import Base, Timestamps, UUIDPk
+
+
+class User(UUIDPk, Timestamps, Base):
+    __tablename__ = "users"
+
+    name: Mapped[str] = mapped_column(String(120), nullable=False)
+    email: Mapped[str] = mapped_column(String(254), unique=True, index=True, nullable=False)
+    hashed_password: Mapped[str] = mapped_column(String(128), nullable=False)
+    phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    notification_prefs: Mapped[dict] = mapped_column(
+        JSON, default=lambda: {"email_updates": True, "follow_up_reminders": True}
+    )
+
+    complaints = relationship(
+        "Complaint", back_populates="user", cascade="all, delete-orphan", passive_deletes=True
+    )
