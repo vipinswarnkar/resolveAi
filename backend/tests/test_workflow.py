@@ -1,5 +1,6 @@
 """End-to-end mock investigation through the real LangGraph workflow (no API keys)."""
 
+import uuid
 from datetime import date, timedelta
 
 from app.integrations import factory
@@ -293,3 +294,60 @@ def test_workflow_ownership(client, auth, other_auth, complaint):
                          ("POST", "approve-draft"), ("GET", "draft"), ("GET", "drafts"),
                          ("GET", "tracker"), ("GET", "submission"), ("GET", "draft/export?format=txt")]:
         assert client.request(method, f"{API}/complaints/{cid}/{path}", headers=other_auth).status_code == 404, path
+
+
+def test_interrupted_runs_are_failed_on_startup_and_can_be_retried(client, auth, complaint):
+    """A process killed mid-run must not leave the investigation 'running' forever (which would block retries)."""
+    from app.db.session import session_scope
+    from app.models import Complaint, Investigation
+    from app.workflows import recorder
+
+    cid = complaint["id"]
+    with session_scope() as db:
+        inv = Investigation(complaint_id=uuid.UUID(str(cid)), workflow_status="running", current_agent="policy")
+        db.add(inv)
+        db.get(Complaint, uuid.UUID(str(cid))).status = "investigating"
+        db.flush()
+
+    assert recorder.recover_interrupted() == 1
+    assert recorder.recover_interrupted() == 0  # idempotent
+
+    r = client.get(f"{API}/complaints/{cid}/investigation", headers=auth)
+    assert r.json()["workflow_status"] == "failed" and "restart" in r.json()["error_message"]
+    ev = client.get(f"{API}/complaints/{cid}/investigation/events", headers=auth).json()
+    assert any(e["event_type"] == "workflow_failed" for e in ev["events"])
+    assert client.get(f"{API}/complaints/{cid}", headers=auth).json()["status"] == "draft"
+
+    # and the user can start over instead of being told one is already running
+    assert client.post(f"{API}/complaints/{cid}/investigate", headers=auth).status_code == 202
+
+
+def test_app_startup_recovers_interrupted_runs(client, auth, complaint):
+    """The lifespan hook, not just the helper: booting the app fails runs a previous process left 'running'."""
+    from fastapi.testclient import TestClient
+
+    from app.db.session import session_scope
+    from app.main import app
+    from app.models import Investigation
+
+    cid = complaint["id"]
+    with session_scope() as db:
+        db.add(Investigation(complaint_id=uuid.UUID(cid), workflow_status="pending"))
+
+    with TestClient(app):  # startup runs here
+        pass
+
+    assert client.get(f"{API}/complaints/{cid}/investigation", headers=auth).json()["workflow_status"] == "failed"
+
+
+def test_paused_runs_survive_startup(client, auth, complaint):
+    """Runs waiting for the user are checkpointed, not interrupted, and must be left alone."""
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    cid = complaint["id"]
+    assert _investigate(client, auth, cid)["workflow_status"] == "awaiting_approval"
+    with TestClient(app):
+        pass
+    assert client.get(f"{API}/complaints/{cid}/investigation", headers=auth).json()["workflow_status"] == "awaiting_approval"

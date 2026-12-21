@@ -31,6 +31,13 @@ def create_app() -> FastAPI:
         from app.workflows.checkpointer import init_workflow_runtime
 
         init_workflow_runtime()  # fail fast on a bad checkpoint config; avoids first-request DDL
+        if s.task_runner in ("background", "inline"):
+            # In-process runs die with the process; with Celery the worker owns them and must not be disturbed.
+            from app.workflows.recorder import recover_interrupted
+
+            n = recover_interrupted()
+            if n:
+                logger.warning("recovered_interrupted_investigations count=%d", n)
         yield
 
     app = FastAPI(

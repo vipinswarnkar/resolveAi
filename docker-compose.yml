@@ -31,6 +31,10 @@ services:
       QDRANT_URL: http://qdrant:6333
       STORAGE_DIR: /data/storage
       CHECKPOINT_SQLITE_PATH: /data/storage/checkpoints.sqlite
+      # Trust X-Forwarded-For only from private (Docker network) peers, i.e. the nginx frontend container.
+      # Without this every user appears to come from nginx's address and shares one rate-limit bucket.
+      # Do not publish port 8000 on a public interface in production: a direct caller could spoof the header.
+      FORWARDED_ALLOW_IPS: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
     depends_on:
       db: { condition: service_healthy }
       redis: { condition: service_started }

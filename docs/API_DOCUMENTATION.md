@@ -1,5 +1,54 @@
 # API Documentation
 
+Base path: `/api/v1`. Interactive docs (Swagger UI) are served by the running backend at `/docs`, and the machine-readable
+schema at `/openapi.json`. The endpoint table below is **generated from the code** by
+`backend/scripts/gen_reference.py`; CI fails if it is stale. Do not edit between the markers.
+
+## Conventions
+
+**Authentication.** `POST /auth/register` and `POST /auth/login` return `{user, tokens: {access_token, refresh_token,
+token_type}}`. Send `Authorization: Bearer <access_token>` on every protected endpoint. When the access token expires
+(default 30 minutes) call `POST /auth/refresh` with the refresh token (default 7 days) to get a new pair. `/health`,
+register, login and refresh are public.
+
+**Errors** all use one envelope:
+
+```json
+{"error": {"code": "validation_error", "message": "Request validation failed", "details": [{"field": "email", "message": "..."}]}}
+```
+
+| Status | `code` | Meaning |
+|---|---|---|
+| 401 | `unauthorized` | Missing, expired or invalid token, or wrong credentials |
+| 404 | `not_found` | Does not exist **or belongs to another user** (existence is never revealed) |
+| 403 | `forbidden` | Authenticated but not allowed |
+| 409 | `conflict` / `invalid_workflow_state` | e.g. an investigation is already running; nothing is waiting for approval; email already registered |
+| 413 | `file_too_large` | Upload over `MAX_UPLOAD_MB` |
+| 422 | `validation_error` | Bad input, an upload whose content does not match its extension, or approving a draft that failed validation |
+| 429 | `rate_limited` | Auth endpoints: more than `RATE_LIMIT_PER_MINUTE` per client and path |
+| 502 | `provider_error` | A configured external provider failed (network, bad response) |
+| 503 | `provider_not_configured` | `MOCK_MODE=false` and a required provider credential is missing |
+
+**Pagination.** `GET /complaints` returns `{items, total, page, page_size}` and accepts `q`, `status`, `category`, `sort`,
+`order`, `page`, `page_size`.
+
+**Investigations are asynchronous.** `POST /complaints/{id}/investigate` returns `202` immediately with the
+investigation in `pending` (or already paused, with the inline runner). Poll `GET /complaints/{id}/investigation/events?after=<last_event_id>`
+for the real event log and `GET /complaints/{id}/investigation` for results. `workflow_status` is one of `pending`,
+`running`, `needs_info`, `awaiting_approval`, `completed`, `failed`, `cancelled`.
+
+**Uploads** are `multipart/form-data` with a `file` part and a `category` field. Allowed types are checked by extension
+and by content signature, and the size is capped.
+
+**Verification labels.** Findings carry `verification_status`: `verified_source`, `ai_generated`, `needs_verification` or
+`simulated`. Results produced in mock mode set `is_simulated: true`. Nothing in the API is legal advice.
+
+**Nothing is filed by the API.** `POST /complaints/{id}/submission` records that *the user* filed on a portal and
+stores the reference number they report. `POST /complaints/{id}/submission/simulate` exists in mock mode only and is
+rejected otherwise.
+
+## Endpoints
+
 <!-- BEGIN GENERATED -->
 | Method | Path | Auth | Request | Response | Summary |
 |---|---|---|---|---|---|

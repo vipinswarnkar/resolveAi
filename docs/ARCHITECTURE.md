@@ -58,7 +58,7 @@ React SPA (Vite)  ──HTTP/JSON──▶  FastAPI (/api/v1)
 4. **Real execution events.** Each agent run writes an `AgentExecution` row and a workflow
    event. The frontend polls `/investigation/events`; there are no frontend timers.
 5. **Human-in-the-loop.** The graph interrupts before filing. Resuming requires an approved
-   `ComplaintDraft`, which only the authenticated owner can create via `approve-draft`.
+   draft whose validation did not fail; the owner approves it via `approve-draft`.
 6. **Persistence.** LangGraph checkpoints are stored per `thread_id = investigation id`
    (SQLite file by default, Postgres or memory selectable). The latest state is also mirrored
    into the `investigations` table, so a user can leave and return.
@@ -70,19 +70,73 @@ React SPA (Vite)  ──HTTP/JSON──▶  FastAPI (/api/v1)
 
 ## Frontend layout (`frontend/src`)
 
-`pages/` (route screens), `components/` (UI kit + feature components), `layouts/`,
-`services/` (typed API client), `hooks/` (TanStack Query hooks), `types/` (mirrors backend
-schemas), `context/` (auth), `routes/` (router + protected routes), `utils/`.
+| Path | Contents |
+|---|---|
+| `api/` | `client.ts` (fetch wrapper, token store, single-flight refresh, `ApiError` with field errors, file download), `hooks.ts` (every TanStack Query hook, cache invalidation, cursor-polled `useInvestigationEvents`), `types.ts` (friendly aliases and typed views of the JSON result blobs), `schema.d.ts` (**generated** from the backend OpenAPI by `npm run gen:api`; CI fails if it drifts) |
+| `auth/` | `AuthContext` (session bootstrap, login, logout, session expiry), `ProtectedRoute`, `PublicOnlyRoute` |
+| `components/ui/` | Hand-written shadcn-style primitives (Radix + class-variance-authority): button, form fields, card, dialog, tabs, badge, alert, spinner, skeleton, empty state |
+| `components/domain/` | Product components: verification and status badges, agent pipeline and activity feed, findings, filing panel, evidence item and uploader, status chart |
+| `components/layout/` | App shell (sidebar, mock-mode banner), auth layout, logo, page header |
+| `pages/` | One file per screen: Landing, Login / Register / Forgot password, Dashboard, New complaint (6-step wizard), Complaint detail, Investigation workspace, Complaint builder, My complaints, Evidence vault, Resolution tracker, Settings |
+| `lib/` | Formatting and small helpers |
+| `test/` | Vitest harness (`mockApi`, `renderApp`, fixtures) |
+
+Conventions:
+
+* **One data path.** Pages call hooks; hooks call `api/client.ts`; the types come from the generated schema. There is no
+  second source of truth for request or response shapes.
+* **Same-origin API.** The Vite dev server and the nginx image both proxy `/api` and `/health` to the backend, so the
+  browser makes no cross-origin calls and `VITE_API_BASE_URL` is normally empty. It must be an origin only (the client
+  appends `/api/v1`).
+* **Real progress only.** The investigation workspace polls `GET .../investigation/events?after=<last id>` while the run
+  is `pending` or `running` and renders what the server recorded. There are no timers that fake agent progress.
+* **Honest labelling.** `VerificationBadge` renders `verified_source`, `ai_generated`, `needs_verification` and
+  `simulated`; an unknown or missing value is shown as *Needs verification*, never as verified.
+* **Code splitting.** Signed-in pages are lazy-loaded; the charting library is only fetched with the dashboard.
+
+## Runtime behaviour worth knowing
+
+* **Workflow runtime starts with the app.** `init_workflow_runtime()` builds the checkpointer and compiles the graph
+  during FastAPI startup (and in each Celery worker process). The PostgreSQL checkpointer creates its tables with
+  `CREATE INDEX CONCURRENTLY`, which waits for every older open transaction. Building it lazily inside a request that
+  already holds a database transaction deadlocks against itself, which is how the problem was found. Do not make this lazy.
+* **Interrupted runs are recovered on boot** when the runner is in-process (see `AGENT_WORKFLOW.md`).
+* **Task runners.** `background` (FastAPI background task; default), `inline` (synchronous; tests), `celery`
+  (Redis broker, separate `worker` service). Celery is wired and shipped in `docker-compose.yml` but has **not** been
+  exercised in automated tests.
+* **Reverse proxy and client IPs.** The rate limiter keys on the client address. Behind nginx every request would
+  otherwise appear to come from the proxy and share one bucket, so `docker-compose.yml` sets `FORWARDED_ALLOW_IPS` to the
+  private ranges so uvicorn honours `X-Forwarded-For` from the nginx container only. Do not publish the API port on a
+  public interface in production, because a direct caller could then spoof that header.
 
 ## Security
 
-- bcrypt password hashing; JWT access + refresh tokens (typed claims).
-- Ownership enforced in repositories (`WHERE user_id = :me`); other users' resources return 404.
-- Upload validation: extension + MIME + magic-byte sniffing, size cap, sanitized filenames,
-  server-generated storage names, files never served from a static path.
-- CORS allow-list from settings; secrets only via environment; `.env` is git-ignored.
-- Logs never contain passwords, tokens or document contents.
-- Rate limiting on auth endpoints.
+What is implemented:
+
+* bcrypt password hashing; JWT access and refresh tokens with typed claims. In `APP_ENV=production` the app refuses to
+  start with the default development `JWT_SECRET_KEY`.
+* Ownership is enforced in the repositories (`WHERE user_id = :me`); another user's resource returns **404**, not 403,
+  so existence is not revealed. Tests cover complaints, evidence, drafts, investigations, submissions and follow-ups
+  (`test_ownership_is_enforced_everywhere`, `test_workflow_ownership`, `test_follow_up_endpoints`).
+* Upload validation: extension allow-list, magic-byte sniffing, size cap, sanitised filenames, server-generated storage
+  names; files are never served from a static path and downloads go through an authenticated endpoint.
+* CORS allow-list from settings; secrets only from the environment; `.env` is git-ignored.
+* Log redaction masks passwords, tokens and keys; documents' contents are not logged.
+* Rate limiting on register, login and refresh (`RATE_LIMIT_PER_MINUTE`, default 30 per client and path).
+* Provider keys exist only on the server. The frontend bundle contains no secrets.
+
+Trade-offs and limits you should know about:
+
+* **Tokens are kept in `localStorage`.** This is simple and survives reloads but is readable by any script that runs in
+  the page, so an XSS bug would expose a session. Mitigations here: React escapes output, there is no
+  `dangerouslySetInnerHTML`, and nginx sends `nosniff`, frame-deny and referrer-policy headers. **No
+  Content-Security-Policy is set**; add one before a public deployment. For a stricter deployment, move the refresh token to an
+  `HttpOnly; SameSite` cookie and add CSRF protection; that is not done.
+* **The rate limiter is in-process memory.** It is per API process and resets on restart; with several workers each has
+  its own counters. Use a gateway or a Redis-backed limiter if you scale out.
+* **No password-reset email.** The "Forgot password" screen is UI only and says plainly that nothing is sent.
+* **No email notifications.** Preferences are stored, but no flow sends email in any mode.
+* **Account deletion** removes the user's complaints, evidence rows and stored files.
 
 ## Ambiguities resolved (documented decisions)
 

@@ -1,0 +1,113 @@
+# Integration Guide
+
+ResolveAI talks to the outside world only through the provider interfaces in `backend/app/integrations/base.py`.
+Application code never imports a vendor SDK or URL; `integrations/factory.py` picks an implementation from settings.
+
+## Verification status of each integration
+
+Read this first. "Tested" below means automated tests that run in CI without network access.
+
+| Provider | Mock (default) | Real adapter | What has been tested |
+|---|---|---|---|
+| LLM | `MockLLMProvider` | `ClaudeProvider` (Anthropic Messages API), `QwenProvider` (OpenAI-compatible chat API) | Mock: fully. Real: only that a **missing key or model raises `ProviderConfigurationError`**. **Never called against the live service.** |
+| Web search | `MockSearchProvider` | `TavilySearchProvider`, `GoogleSearchProvider` (Programmable Search) | Same as above |
+| OCR | `MockOCRProvider` | `RealOCRProvider` (Google Cloud Vision, `images:annotate`) | Same as above |
+| Embeddings | `MockEmbeddingProvider` | `OpenAICompatibleEmbeddingProvider` (`POST {base}/embeddings`) | Same as above |
+| Vector store | in-memory | `QdrantVectorStore` (Qdrant REST) | Same as above |
+| Filing | `MockGovernmentProvider` (simulated) | `NCHGuidedSubmissionProvider`, `EJagratiGuidedSubmissionProvider`, `CompanyGuidedProvider` | Guidance content tested; these **do not submit anything** (see below) |
+| Email | `MockNotificationProvider` | `SMTPNotificationProvider` | Only the missing-config error. **No product flow calls the notifier yet**, so no email is sent in any mode. The Settings toggles are stored preferences only. |
+
+Before relying on a real adapter, run it once against the real service with a throwaway key and check the output.
+The real adapters were written to the vendors' documented request shapes but have not been exercised here, so expect to
+adjust them.
+
+## Mock mode and real mode
+
+```
+MOCK_MODE=true    # default; every provider is a local deterministic mock; no network; no keys
+MOCK_MODE=false   # every provider is real; a missing credential is an error, never a silent fallback
+```
+
+In real mode, an unconfigured provider raises `ProviderConfigurationError`, which the API returns as **HTTP 503** with
+`{"error": {"code": "provider_not_configured", ...}}`. The investigation is not started with fake data. The frontend shows
+the message from the server. Mock output is always marked: `[SIMULATED]` titles, `is_simulated` flags, a visible banner,
+and `simulated` verification badges.
+
+Selectors that have only one real implementation (`OCR_PROVIDER=real`, `EMBEDDING_PROVIDER=real`,
+`VECTOR_STORE_PROVIDER=qdrant`, `GOV_PROVIDER=guided`) still reject any other value in real mode instead of ignoring it.
+
+## Configuration reference
+
+All settings are environment variables read by `app/core/config.py`. `.env.example` lists them; copy it to `.env`
+(never commit `.env`).
+
+| Provider | Selector | Required in real mode |
+|---|---|---|
+| LLM | `LLM_PROVIDER=claude` or `qwen` | Claude: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`. Qwen: `QWEN_API_KEY`, `QWEN_BASE_URL`, `QWEN_MODEL` |
+| Search | `SEARCH_PROVIDER=tavily` or `google` | Tavily: `TAVILY_API_KEY`. Google: `GOOGLE_SEARCH_API_KEY`, `GOOGLE_SEARCH_ENGINE_ID` |
+| OCR | `OCR_PROVIDER=real` | `OCR_API_KEY` |
+| Embeddings | `EMBEDDING_PROVIDER=real` | `EMBEDDING_API_KEY`, `EMBEDDING_BASE_URL`, `EMBEDDING_MODEL` |
+| Vector store | `VECTOR_STORE_PROVIDER=qdrant` | `QDRANT_URL` (and `QDRANT_API_KEY` for a hosted cluster) |
+| Filing | `GOV_PROVIDER=guided` | none |
+| Email | – | `SMTP_HOST`, `SMTP_FROM` (`SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` as needed) |
+
+Model names are not defaulted on purpose: choose the model you have access to and set it explicitly.
+
+Keys are read on the server only. They are never sent to the frontend, never logged (log redaction masks keys, tokens
+and passwords), and `VITE_*` variables are public by design, so never put a secret in one.
+
+## Government portals: what is and is not implemented
+
+* **NCH and e-Jagriti are not integrated.** No public submission API is assumed or called. The "guided" providers
+  generate a checklist, the portal URL, step-by-step instructions, a field-by-field copy sheet and a follow-up plan.
+* **The user submits on the portal themselves.** Identity verification, OTP and any CAPTCHA are completed by the user.
+  The app never automates, bypasses or scripts a login or CAPTCHA.
+* The submission record is created as `prepared`. It becomes `submitted` only when the **user** reports that they filed
+  it (`POST /complaints/{id}/submission`) and enters the docket or reference number. The tracker then calculates follow-ups from that date.
+* In mock mode `POST /complaints/{id}/submission/simulate` produces a clearly labelled **simulated** reference number so
+  the whole path can be demonstrated; the endpoint is refused in real mode. A simulated submission is never presented as filed.
+
+If an official API is published later, implement `GovernmentComplaintProvider.prepare` (and a submit method) in
+`integrations/real/gov.py`; callers do not change. Keep the explicit-approval gate: the supervisor will not route to
+`filing` without `human_approval.approved`.
+
+## Adding a provider
+
+1. **Implement the interface** in `integrations/real/<name>.py`. Validate configuration in `__init__` and raise
+   `ProviderConfigurationError` when something is missing. Wrap network and parsing failures in `ProviderError` (`app/core/errors.py`)
+   without including secrets in the message. Use timeouts.
+2. **Register it** in the matching `get_*` function of `integrations/factory.py`. Unknown names must raise through
+   `_unknown(...)` / `_require(...)`, never fall back.
+3. **Add a setting** to `Settings` and to `.env.example`.
+4. **Test** the configuration error in `tests/test_real_mode.py` and any pure parsing logic with recorded sample
+   payloads. Do not make CI depend on the live service.
+5. For LLM providers: `complete_structured(*, task, system, prompt, schema, context=None)` must return an instance of
+   the Pydantic `schema`. The shared `_extract_json` helper and one repair retry are in `real/llm.py`; reuse them.
+
+### Interfaces
+
+| Interface | Methods |
+|---|---|
+| `LLMProvider` | `complete_structured(*, task, system, prompt, schema, context=None)` |
+| `SearchProvider` | `search(query, *, company=None, max_results=5)` → `SearchResult[]` |
+| `OCRProvider` | `extract_text(data, mime_type, filename, hints)` → `OCRResult` |
+| `EmbeddingProvider` | `embed(texts)` → vectors |
+| `VectorStore` | `upsert(collection, items)` with items `(id, vector, payload)`; `query(collection, vector, *, top_k=5, filters=None)` → `VectorHit[]` |
+| `GovernmentComplaintProvider` | `prepare(package)` → `SubmissionPreparation`; `simulate_submit` (mock only) |
+| `NotificationProvider` | `send(to_email, subject, body)` |
+
+## Test hooks
+
+`factory.set_override(kind, instance)` and `factory.clear_overrides()` replace a provider for the duration of a test,
+for example to inject a "rogue" LLM that tries to change the routing decision or an LLM that fails twice to exercise
+retries. They are not used by application code.
+
+## Where each provider is used
+
+| Provider | Used by |
+|---|---|
+| LLM | Every agent except the Supervisor and Filing: Intake, Evidence, Policy, Rights, Eligibility (explanation only), Drafting (narrative) |
+| Search | Policy research |
+| OCR | Evidence upload processing for images and scanned PDFs (text PDFs are read directly with PyMuPDF) |
+| Embeddings + vector store | The consumer-rights knowledge base lookup in the Rights agent |
+| Gov providers | Filing and tracking agent |

@@ -1,5 +1,43 @@
 # Database Schema
 
+Tables are defined in `backend/app/models` and created by the Alembic migration `0001_initial_schema`. The column
+reference below is **generated from the SQLAlchemy models** by `backend/scripts/gen_reference.py`; CI fails if it is stale.
+Do not edit between the markers. Types are portable (`Uuid`, `JSON`, `DateTime(timezone=True)`), so the same schema runs
+on PostgreSQL (production) and SQLite (local and tests); on PostgreSQL `Uuid` is a native `uuid` and `JSON` is `json`.
+
+## Relationships
+
+```
+users 1 ──< complaints 1 ──< evidence
+                       │ 1 ──< complaint_drafts          (versioned; approved_at marks the approved version)
+                       │ 1 ──< investigations 1 ──< agent_executions
+                       │                       1 ──< investigation_events   (append-only; the UI polls this)
+                       │                       1 ──< research_sources
+                       │ 1 ──< submissions               (channel, status, reference number, preparation package)
+                       │ 1 ──< follow_ups
+                       └ 1 ──< complaint_events          (user-visible timeline)
+```
+
+Every user-owned table is reachable only through `complaints.user_id`, and the repositories filter on it. Deleting a user
+or a complaint cascades to everything beneath it (ORM cascades and `ON DELETE CASCADE`). Uploaded files live on disk under
+`STORAGE_DIR` with server-generated names; account deletion removes the files first, then the rows.
+
+## Notes on specific columns
+
+* `investigations.*_result` columns are JSON snapshots of each agent's validated output, mirrored from the LangGraph state
+  so the UI never reads the checkpoint. The shapes are the Pydantic models in `app/agents/schemas.py`.
+* `investigation_events.id` is an auto-increment integer, used as the polling cursor (`?after=<id>`).
+* `complaint_drafts` rows are never overwritten: an edit or regeneration inserts a new `version`, with `origin`,
+  `validation_status` (`pass` / `warn` / `fail`) and `validation_warnings`.
+* `submissions.is_simulated` and `investigations.is_simulated` record that the data came from mock providers.
+* LangGraph's own checkpoint tables are created by the checkpointer (in `STORAGE_DIR/checkpoints.sqlite` by default, or in
+  PostgreSQL with `CHECKPOINT_BACKEND=postgres`); they are not managed by Alembic and are not listed here.
+
+## Tables
+
+> The *Type* column is rendered with SQLAlchemy's generic dialect, so `Uuid` columns appear as `CHAR(32)` and timestamps
+> without a zone. On PostgreSQL they are created as native `uuid` and `timestamp with time zone`.
+
 <!-- BEGIN GENERATED -->
 ### `agent_executions`
 

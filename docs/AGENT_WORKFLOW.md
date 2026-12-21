@@ -97,9 +97,16 @@ call**; pause events are recorded by the runner instead.
   result, an `agent_degraded` event is recorded, and the run continues. The supervisor's validation then reports the
   gap (for example "no policy found") instead of hiding it.
 * **Critical agent exhausted**: `workflow_status = "failed"`, `error_message` is stored, `workflow_failed` is emitted.
-  The user can press *Try again* in the workspace.
+  The user can press *Try again*, which starts a **new** investigation (it does not resume the failed one). Starting while
+  one is `pending` or `running` is rejected with 409; starting while one is paused cancels the paused run.
 * **Draft fails validation**: the supervisor regenerates up to `MAX_REGENERATIONS = 2` times
   (`supervisor_regenerating`), then pauses with the failing draft clearly marked; it still cannot be approved.
+* **Process restarts.** With `TASK_RUNNER=background` (default) or `inline` the graph runs inside the API process, so a
+  killed process cannot finish its run. On startup the API marks any investigation still `pending` / `running` as
+  `failed` ("interrupted by a server restart") and returns the complaint to `draft`, so the user can start again instead
+  of being blocked by a run that no longer exists. Paused runs are left alone: their state is in the checkpoint. This
+  recovery is skipped for `TASK_RUNNER=celery`, where a separate worker owns the run. Run **one** API process with the
+  background runner (several would each fail the others' live runs on boot), or use Celery.
 * Recursion is capped (`recursion_limit = 80`) so a routing bug cannot loop forever.
 
 ## State, checkpoints and resume
@@ -123,7 +130,7 @@ that simulate progress**. Event types:
 
 `workflow_started`, `workflow_resumed`, `supervisor_routed`, `agent_started`, `agent_completed`, `agent_retrying`, `agent_failed`,
 `agent_degraded`, `supervisor_regenerating`, `validation_completed`, `workflow_paused`, `workflow_completed`,
-`workflow_failed`.
+`workflow_failed`, `workflow_cancelled` (a paused run superseded by a new investigation).
 
 ## Draft types
 

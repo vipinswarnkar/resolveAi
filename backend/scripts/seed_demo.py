@@ -2,7 +2,7 @@
 
 Talks to a RUNNING API over HTTP, exactly as the web app does (so it also checks the deployment end to end):
 
-    python scripts/seed_demo.py --base-url http://localhost:8000 --email demo@resolveai.local
+    python scripts/seed_demo.py --base-url http://localhost:8000 --email demo@example.com
 
 The password is generated and printed once. Refuses to run unless the API reports mock_mode=true.
 """
@@ -21,7 +21,7 @@ from app.demo.scenarios import SCENARIOS  # noqa: E402
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://localhost:8000")
-    ap.add_argument("--email", default="demo@resolveai.local")
+    ap.add_argument("--email", default="demo@example.com")
     ap.add_argument("--password", default=None, help="default: a random one is generated and printed")
     a = ap.parse_args()
     password = a.password or secrets.token_urlsafe(12) + "a1"

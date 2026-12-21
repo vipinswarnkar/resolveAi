@@ -33,9 +33,11 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - name: Lint
-        run: ruff check app tests migrations
+        run: ruff check app tests migrations scripts
       - name: Tests (SQLite, default)
         run: pytest -q tests
+      - name: Generated API and schema docs are up to date
+        run: python scripts/gen_reference.py --check
       - name: Migrations apply cleanly and match the models (PostgreSQL)
         env:
           DATABASE_URL: postgresql+psycopg://resolveai:resolveai@localhost:5432/resolveai_test

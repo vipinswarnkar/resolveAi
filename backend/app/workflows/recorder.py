@@ -97,3 +97,30 @@ def replace_sources(investigation_id, source_type: str, items: list[dict[str, An
             db.delete(o)
         for it in items:
             db.add(ResearchSource(investigation_id=_uuid(investigation_id), source_type=source_type, **it))
+
+
+def recover_interrupted() -> int:
+    """Fail investigations left 'pending' or 'running' by a process that died mid-run.
+
+    Only meaningful when the workflow runs inside the API process (TASK_RUNNER=background or inline): such a run
+    cannot survive a restart, and without this the row stays 'running' forever, so ``start`` would refuse a retry
+    ("already running"). Paused runs (needs_info / awaiting_approval) are untouched; their state is checkpointed.
+    Returns the number of investigations marked failed.
+    """
+    message = "The investigation was interrupted by a server restart. Start it again to continue."
+    count = 0
+    with session_scope() as db:
+        stuck = db.scalars(
+            select(Investigation).where(Investigation.workflow_status.in_(("pending", "running")))
+        ).all()
+        for inv in stuck:
+            inv.workflow_status = "failed"
+            inv.current_agent = None
+            inv.error_message = message
+            db.add(InvestigationEvent(investigation_id=inv.id, event_type="workflow_failed", message=message))
+            complaint = db.get(Complaint, inv.complaint_id)
+            if complaint is not None and complaint.status == "investigating":
+                complaint.status = "draft"
+                record_event(db, complaint.id, "investigation_failed", "Investigation interrupted; you can retry")
+            count += 1
+    return count
