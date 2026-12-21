@@ -4,7 +4,16 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import auth, complaints, dashboard, evidence, health
+from app.api.routes import (
+    auth,
+    complaints,
+    dashboard,
+    drafts,
+    evidence,
+    health,
+    investigation,
+    submissions,
+)
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
@@ -45,22 +54,12 @@ def create_app() -> FastAPI:
     api.include_router(complaints.router)
     api.include_router(evidence.router)
     api.include_router(dashboard.router)
-    _include_workflow_routers(api)
+    api.include_router(investigation.router)
+    api.include_router(drafts.router)
+    api.include_router(submissions.router)
     app.include_router(api)
     app.include_router(health.router)
     return app
-
-
-def _include_workflow_routers(api: APIRouter) -> None:
-    """Investigation / drafting / submission routers (added in later stages)."""
-    from importlib import import_module
-
-    for mod in ("investigation", "drafts", "submissions"):
-        try:
-            api.include_router(import_module(f"app.api.routes.{mod}").router)
-        except ModuleNotFoundError as exc:  # route module not built yet
-            if exc.name != f"app.api.routes.{mod}":
-                raise
 
 
 app = create_app()

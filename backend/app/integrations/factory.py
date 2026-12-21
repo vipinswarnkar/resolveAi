@@ -5,7 +5,6 @@ MOCK_MODE=false -> real providers; a missing credential raises ProviderConfigura
 There is NO silent fallback from real to mock.
 """
 
-from functools import lru_cache
 
 from app.core.config import Settings, get_settings
 from app.core.errors import ProviderConfigurationError

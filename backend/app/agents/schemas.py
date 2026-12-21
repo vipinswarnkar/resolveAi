@@ -1,6 +1,6 @@
 """Input/output contracts for every agent. All agent I/O is validated Pydantic."""
 
-from datetime import date, datetime
+from datetime import date as _date, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -35,9 +35,9 @@ class ComplaintFacts(BaseModel):
     order_reference: str | None = None
     category: str = "other"
     transaction_amount: float | None = None
-    transaction_date: date | None = None
+    transaction_date: _date | None = None
     desired_resolution: str | None = None
-    prior_contact_date: date | None = None
+    prior_contact_date: _date | None = None
     prior_contact_summary: str | None = None
     consumer_name: str | None = None
     consumer_email: str | None = None
@@ -54,7 +54,8 @@ class IntakeInput(BaseModel):
 class ComplaintProfile(BaseModel):
     company: str | None
     product_or_service: str | None
-    transaction_date: date | None
+    order_reference: str | None = None
+    transaction_date: _date | None
     amount: float | None
     category: str
     desired_resolution: str | None
@@ -222,9 +223,9 @@ class EligibilityAgentInput(BaseModel):
     evidence: EvidenceAnalysis
     policy: PolicyResearch
     rights: ConsumerRightsResearch
-    nch_submitted_on: date | None = None
+    nch_submitted_on: _date | None = None
     nch_resolved: bool = False
-    today: date
+    today: _date
 
 
 class Prerequisite(BaseModel):
@@ -235,7 +236,7 @@ class Prerequisite(BaseModel):
 
 class Deadline(BaseModel):
     label: str
-    date: date | None = None
+    date: _date | None = None
     note: str = ""
     verification_status: Verification = "needs_verification"
 
@@ -305,7 +306,7 @@ class FilingAgentInput(BaseModel):
     approved_draft_text: str
     evidence_filenames: list[str] = []
     eligibility: EligibilityResult
-    today: date
+    today: _date
 
 
 class FollowUpPlanItem(BaseModel):

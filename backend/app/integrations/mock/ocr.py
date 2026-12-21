@@ -24,7 +24,13 @@ class MockOCRProvider(OCRProvider):
         product = hints.get("product_or_service") or "Product"
         fn = filename.lower()
 
-        if any(k in fn for k in ("warranty", "guarantee")):
+        if any(k in fn for k in ("invoice", "receipt", "bill")):
+            body = (
+                f"TAX INVOICE\nSold by: {company}\nOrder ID: {order}\nInvoice date: {date_s}\n"
+                f"Item: {product}\nTotal amount paid: Rs {float(amount):,.2f}\n"
+                "Payment method: UPI\nThank you for shopping with us."
+            )
+        elif any(k in fn for k in ("warranty", "guarantee")):
             body = (
                 f"WARRANTY CARD\nProduct: {product}\nSold by: {company}\n"
                 f"Date of purchase: {date_s}\nOrder ID: {order}\n"

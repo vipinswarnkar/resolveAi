@@ -84,7 +84,7 @@ def build_preparation(
             is_simulated=simulated,
             steps=[
                 f"Open the official portal: {E_JAGRITI_URL}",
-                "Register or log in yourself (identity verification is done by you).",
+                "Register or log in yourself (identity verification, OTP and any CAPTCHA are completed by you).",
                 "Confirm the correct Commission (District / State / National) for your claim value.",
                 "Check the current filing fee schedule on the portal for your claim value.",
                 "Prepare the complaint in the portal's format using the draft as a starting point.",

@@ -1,0 +1,295 @@
+"""End-to-end mock investigation through the real LangGraph workflow (no API keys)."""
+
+from datetime import date, timedelta
+
+from app.integrations import factory
+from app.integrations.mock.llm import MockLLMProvider
+from tests.conftest import API, COMPLAINT
+
+
+def _investigate(client, auth, cid):
+    r = client.post(f"{API}/complaints/{cid}/investigate", headers=auth)
+    assert r.status_code == 202, r.text
+    return r.json()
+
+
+def _events(client, auth, cid, after=0):
+    return client.get(f"{API}/complaints/{cid}/investigation/events?after={after}", headers=auth).json()
+
+
+def test_full_mock_investigation_pauses_for_approval(client, auth, complaint):
+    cid = complaint["id"]
+    inv = _investigate(client, auth, cid)
+    # Inline runner: the graph ran until the human approval interrupt.
+    assert inv["workflow_status"] == "awaiting_approval"
+    assert inv["is_simulated"] is True
+    assert inv["intake_result"]["category"] == "defective_product"
+    assert inv["eligibility_result"]["recommended_channel"] == "company_support"
+    assert inv["eligibility_result"]["decided_by"] == "deterministic_rules"
+    assert inv["policy_result"]["is_simulated"] is True
+    assert all("[SIMULATED]" in s["title"] for s in inv["sources"] if s["source_type"] == "policy")
+
+    names = [e["agent_name"] for e in inv["executions"]]
+    assert names == ["intake", "evidence", "policy", "rights", "eligibility", "drafting"]
+    assert all(e["status"] == "completed" for e in inv["executions"])
+
+    c = client.get(f"{API}/complaints/{cid}", headers=auth).json()
+    assert c["status"] == "awaiting_approval"
+
+    ev = _events(client, auth, cid)
+    kinds = [e["event_type"] for e in ev["events"]]
+    assert kinds[0] == "workflow_started" and kinds[-1] == "workflow_paused"
+    started = [e["agent_name"] for e in ev["events"] if e["event_type"] == "agent_started"]
+    assert started == names  # real backend events, one per agent, in order
+    # Polling is incremental.
+    assert _events(client, auth, cid, after=ev["last_event_id"])["events"] == []
+
+
+def test_rights_findings_only_cite_knowledge_base_and_are_unverified(client, auth, complaint):
+    inv = _investigate(client, auth, complaint["id"])
+    from app.rules.knowledge_base import KB_BY_ID
+    findings = inv["rights_result"]["findings"]
+    assert findings
+    for f in findings:
+        assert f["kb_id"] in KB_BY_ID
+        assert f["verification_status"] == "needs_verification"
+        assert f["source"]["title"] == f["provision"]
+    assert "not legal advice" in inv["rights_result"]["disclaimer"].lower()
+
+
+def test_approve_flow_prepares_filing_package_and_records_reference(client, auth, complaint):
+    cid = complaint["id"]
+    _investigate(client, auth, cid)
+
+    draft = client.get(f"{API}/complaints/{cid}/draft", headers=auth).json()
+    assert draft["version"] == 1 and draft["origin"] == "ai"
+    assert "Acme Electronics Pvt Ltd" in draft["content"] and "Rs 4,999.00" in draft["content"]
+    assert draft["validation_status"] in ("pass", "warn")
+    assert any("SIMULATED" in w for w in draft["validation_warnings"])
+
+    # Nothing is filed until the user approves.
+    assert client.get(f"{API}/complaints/{cid}/submission", headers=auth).status_code == 404
+
+    r = client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth, json={"draft_id": draft["id"]})
+    assert r.status_code == 200, r.text
+    assert r.json()["workflow_status"] == "completed"
+    assert r.json()["draft"]["approved_at"]
+
+    sub = client.get(f"{API}/complaints/{cid}/submission", headers=auth).json()
+    assert sub["status"] == "prepared" and sub["channel"] == "company_support"
+    assert sub["preparation"]["requires_user_submission"] is True
+    assert client.get(f"{API}/complaints/{cid}", headers=auth).json()["status"] == "approved"
+
+    rec = client.post(f"{API}/complaints/{cid}/submission", headers=auth, json={
+        "reference_number": "TKT-99812", "submission_date": date.today().isoformat()})
+    assert rec.status_code == 201 and rec.json()["status"] == "submitted"
+    assert client.get(f"{API}/complaints/{cid}", headers=auth).json()["status"] == "submitted"
+
+    fus = client.get(f"{API}/complaints/{cid}/follow-ups", headers=auth).json()
+    assert len([f for f in fus if f["kind"] == "reminder"]) == 2
+
+    tl = [e["event_type"] for e in client.get(f"{API}/complaints/{cid}/timeline", headers=auth).json()]
+    for needed in ("investigation_started", "draft_generated", "draft_approved",
+                   "submission_prepared", "submission_recorded"):
+        assert needed in tl
+
+
+def test_cannot_approve_twice_or_before_investigating(client, auth, complaint):
+    cid = complaint["id"]
+    assert client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth).status_code == 404
+    _investigate(client, auth, cid)
+    assert client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth).status_code == 200
+    again = client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth)
+    assert again.status_code == 409 and again.json()["error"]["code"] == "invalid_workflow_state"
+
+
+def test_missing_information_pauses_then_resumes_with_answers(client, auth):
+    c = client.post(f"{API}/complaints", headers=auth, json={
+        "title": "Refund never received for my order",
+        "description": "I returned the product two weeks ago and the company never sent my refund.",
+        "company_name": "Zeta Online Pvt Ltd", "category": "refund_denied"}).json()
+    inv = _investigate(client, auth, c["id"])
+    assert inv["workflow_status"] == "needs_info"
+    fields = {m["field"] for m in inv["missing_information"]}
+    assert fields == {"desired_resolution", "transaction_amount"}
+    # Only intake ran: no spend on research before the blocking questions are answered.
+    assert [e["agent_name"] for e in inv["executions"]] == ["intake"]
+    assert client.get(f"{API}/complaints/{c['id']}", headers=auth).json()["status"] == "needs_info"
+
+    bad = client.post(f"{API}/complaints/{c['id']}/investigation/answers", headers=auth,
+                      json={"answers": {"transaction_amount": "lots"}})
+    assert bad.status_code == 422
+    unknown = client.post(f"{API}/complaints/{c['id']}/investigation/answers", headers=auth,
+                          json={"answers": {"title": "x"}})
+    assert unknown.status_code == 422
+
+    r = client.post(f"{API}/complaints/{c['id']}/investigation/answers", headers=auth, json={
+        "answers": {"transaction_amount": "1,299.50", "desired_resolution": "Full refund"}})
+    assert r.status_code == 200, r.text
+    assert r.json()["workflow_status"] == "awaiting_approval"
+    updated = client.get(f"{API}/complaints/{c['id']}", headers=auth).json()
+    assert updated["transaction_amount"] == "1299.50" and updated["desired_resolution"] == "Full refund"
+    done = [e["agent_name"] for e in r.json()["executions"] if e["status"] == "completed"]
+    assert done.count("intake") == 2 and done[-1] == "drafting"
+
+
+def test_cannot_start_while_running_but_can_restart_when_paused(client, auth, complaint):
+    cid = complaint["id"]
+    first = _investigate(client, auth, cid)
+    second = _investigate(client, auth, cid)  # paused at approval -> superseded
+    assert second["id"] != first["id"] and second["workflow_status"] == "awaiting_approval"
+    # draft versions accumulate; nothing is lost
+    drafts = client.get(f"{API}/complaints/{cid}/drafts", headers=auth).json()
+    assert [d["version"] for d in drafts] == [2, 1]
+
+
+def test_draft_edit_regenerate_versions_and_export(client, auth, complaint):
+    cid = complaint["id"]
+    _investigate(client, auth, cid)
+    d1 = client.get(f"{API}/complaints/{cid}/draft", headers=auth).json()
+
+    edited = d1["content"].replace("Yours faithfully,", "Sincerely,")
+    r = client.patch(f"{API}/complaints/{cid}/draft", headers=auth, json={"content": edited})
+    assert r.status_code == 200 and r.json()["version"] == 2 and r.json()["origin"] == "user_edit"
+
+    # The user cannot smuggle in an unsupported legal citation or a made-up amount.
+    bad = client.patch(f"{API}/complaints/{cid}/draft", headers=auth, json={
+        "content": edited + "\nThis violates Section 420 and I demand Rs 9,99,999."})
+    assert bad.status_code == 200
+    assert bad.json()["validation_status"] == "fail"
+    assert any("Section 420" in w for w in bad.json()["validation_warnings"])
+    assert any("9,99,999" in w for w in bad.json()["validation_warnings"])
+    # ... and a failing draft cannot be approved.
+    ap = client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth, json={"draft_id": bad.json()["id"]})
+    assert ap.status_code == 422
+
+    regen = client.post(f"{API}/complaints/{cid}/draft", headers=auth,
+                        json={"draft_type": "nch_grievance", "revision_note": "be concise"})
+    assert regen.status_code == 201 and regen.json()["draft_type"] == "nch_grievance"
+    assert regen.json()["version"] == 4
+
+    txt = client.get(f"{API}/complaints/{cid}/draft/export?format=txt&version=1", headers=auth)
+    assert txt.status_code == 200 and b"Prepared with ResolveAI" in txt.content
+    pdf = client.get(f"{API}/complaints/{cid}/draft/export?format=pdf", headers=auth)
+    assert pdf.status_code == 200 and pdf.content.startswith(b"%PDF")
+    assert client.get(f"{API}/complaints/{cid}/draft/export?format=docx", headers=auth).status_code == 422
+
+
+def test_agent_failure_retries_then_succeeds(client, auth, complaint):
+    factory.set_override("llm", MockLLMProvider(fail_first={"policy": 2}))
+    inv = _investigate(client, auth, complaint["id"])
+    assert inv["workflow_status"] == "awaiting_approval"
+    policy_runs = [e for e in inv["executions"] if e["agent_name"] == "policy"]
+    assert [e["status"] for e in policy_runs] == ["failed", "failed", "completed"]
+    kinds = [e["event_type"] for e in _events(client, auth, complaint["id"])["events"]]
+    assert kinds.count("agent_retrying") == 2
+
+
+def test_non_critical_agent_degrades_gracefully(client, auth, complaint):
+    factory.set_override("llm", MockLLMProvider(fail_first={"rights": 99}))
+    inv = _investigate(client, auth, complaint["id"])
+    assert inv["workflow_status"] == "awaiting_approval"  # the run still reaches the human gate
+    assert inv["rights_result"]["findings"] == []
+    assert "failed" in inv["rights_result"]["uncertainties"][0]
+    kinds = [e["event_type"] for e in _events(client, auth, complaint["id"])["events"]]
+    assert "agent_degraded" in kinds
+
+
+def test_critical_agent_failure_fails_the_investigation(client, auth, complaint):
+    factory.set_override("llm", MockLLMProvider(fail_first={"eligibility": 99}))
+    inv = _investigate(client, auth, complaint["id"])
+    assert inv["workflow_status"] == "failed" and "eligibility" in inv["error_message"]
+    assert client.get(f"{API}/complaints/{complaint['id']}", headers=auth).json()["status"] == "draft"
+    assert client.get(f"{API}/complaints/{complaint['id']}/draft", headers=auth).status_code == 404
+    # The user can retry once the problem is fixed.
+    factory.clear_overrides()
+    assert _investigate(client, auth, complaint["id"])["workflow_status"] == "awaiting_approval"
+
+
+def test_escalation_ladder_after_company_contact(client, auth):
+    old = (date.today() - timedelta(days=12)).isoformat()
+    c = client.post(f"{API}/complaints", headers=auth, json={
+        **COMPLAINT, "prior_contact_date": old, "prior_contact_summary": "Emailed support twice"}).json()
+    inv = _investigate(client, auth, c["id"])
+    assert inv["eligibility_result"]["recommended_channel"] == "nch"
+    d = client.get(f"{API}/complaints/{c['id']}/draft", headers=auth).json()
+    assert d["draft_type"] == "nch_grievance"
+    assert "e-Jagriti" not in inv["eligibility_result"]["rationale_points"][0]
+
+
+def test_simulated_submission_is_labelled_and_mock_only(client, auth, complaint):
+    cid = complaint["id"]
+    _investigate(client, auth, cid)
+    client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth)
+    r = client.post(f"{API}/complaints/{cid}/submission/simulate", headers=auth)
+    assert r.status_code == 201 or r.status_code == 200
+    body = r.json()
+    assert body["is_simulated"] is True and body["reference_number"].startswith("SIM-")
+    assert "SIMULATED" in body["notes"]
+    t = client.get(f"{API}/complaints/{cid}/tracker", headers=auth).json()
+    assert t["stage"] == "filed" and t["is_simulated"] is True
+
+
+def test_submission_status_transitions_and_tracker(client, auth, complaint):
+    cid = complaint["id"]
+    assert client.get(f"{API}/complaints/{cid}/tracker", headers=auth).json()["stage"] == "not_started"
+    _investigate(client, auth, cid)
+    assert client.get(f"{API}/complaints/{cid}/tracker", headers=auth).json()["stage"] == "awaiting_approval"
+    client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth)
+    assert client.get(f"{API}/complaints/{cid}/tracker", headers=auth).json()["stage"] == "ready_to_file"
+    # can't mark a status before recording the filing
+    assert client.patch(f"{API}/complaints/{cid}/submission", headers=auth,
+                        json={"status": "resolved"}).status_code == 409
+    old = (date.today() - timedelta(days=9)).isoformat()
+    client.post(f"{API}/complaints/{cid}/submission", headers=auth,
+                json={"reference_number": "TKT-1", "submission_date": old})
+    t = client.get(f"{API}/complaints/{cid}/tracker", headers=auth).json()
+    assert t["stage"] == "filed" and "National Consumer Helpline" in t["next_action"]
+    r = client.patch(f"{API}/complaints/{cid}/submission", headers=auth,
+                     json={"company_response": "We offered a 50% refund."})
+    assert r.json()["status"] == "company_responded"
+    assert client.patch(f"{API}/complaints/{cid}/submission", headers=auth,
+                        json={"status": "escalated"}).status_code == 200
+    assert client.get(f"{API}/complaints/{cid}", headers=auth).json()["status"] == "escalated"
+    assert client.patch(f"{API}/complaints/{cid}/submission", headers=auth,
+                        json={"status": "resolved"}).status_code == 200
+    assert client.patch(f"{API}/complaints/{cid}/submission", headers=auth,
+                        json={"status": "escalated"}).status_code == 409  # resolved is terminal
+    assert client.get(f"{API}/complaints/{cid}", headers=auth).json()["status"] == "resolved"
+    dash = client.get(f"{API}/dashboard/summary", headers=auth).json()
+    assert dash["resolved_complaints"] == 1 and dash["pending_follow_ups"] == 2
+
+
+def test_workflow_state_survives_restart(client, auth, complaint):
+    """Checkpoints live in SQLite: dropping the in-memory graph must not lose the paused run."""
+    from app.workflows.checkpointer import reset_workflow_runtime
+    cid = complaint["id"]
+    _investigate(client, auth, cid)
+    reset_workflow_runtime()  # simulates a process restart
+    r = client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth)
+    assert r.status_code == 200 and r.json()["workflow_status"] == "completed"
+
+
+def test_follow_up_endpoints(client, auth, complaint, other_auth):
+    cid = complaint["id"]
+    r = client.post(f"{API}/complaints/{cid}/follow-ups", headers=auth,
+                    json={"kind": "reminder", "note": "Call support", "due_date": "2030-01-01"})
+    assert r.status_code == 201 and r.json()["completed"] is False
+    fid = r.json()["id"]
+    assert client.patch(f"{API}/complaints/{cid}/follow-ups/{fid}", headers=auth,
+                        json={"completed": True}).json()["completed"] is True
+    assert client.patch(f"{API}/complaints/{cid}/follow-ups/{fid}", headers=other_auth,
+                        json={"completed": False}).status_code == 404
+    assert client.post(f"{API}/complaints/{cid}/follow-ups", headers=other_auth,
+                       json={"note": "x"}).status_code == 404
+    assert client.post(f"{API}/complaints/{cid}/follow-ups", headers=auth,
+                       json={"kind": "bogus", "note": "x"}).status_code == 422
+
+
+def test_workflow_ownership(client, auth, other_auth, complaint):
+    cid = complaint["id"]
+    _investigate(client, auth, cid)
+    for method, path in [("POST", "investigate"), ("GET", "investigation"), ("GET", "investigation/events"),
+                         ("POST", "approve-draft"), ("GET", "draft"), ("GET", "drafts"),
+                         ("GET", "tracker"), ("GET", "submission"), ("GET", "draft/export?format=txt")]:
+        assert client.request(method, f"{API}/complaints/{cid}/{path}", headers=other_auth).status_code == 404, path

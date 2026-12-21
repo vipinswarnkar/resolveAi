@@ -1,0 +1,132 @@
+import re
+
+from app.agents.base import AgentContext, BaseAgent
+from app.agents.schemas import (
+    PolicyAgentInput,
+    PolicyFinding,
+    PolicyLLMOutput,
+    PolicyResearch,
+    SourceRef,
+)
+
+# Which policy documents to look for, by complaint category.
+_QUERIES = {
+    "defective_product": ["refund policy", "return policy", "warranty terms"],
+    "refund_denied": ["refund policy", "return policy"],
+    "return_refused": ["return policy", "refund policy"],
+    "warranty_rejected": ["warranty terms", "terms of service"],
+    "delayed_delivery": ["cancellation policy", "terms of service"],
+    "unfair_cancellation": ["cancellation policy", "refund policy"],
+    "incorrect_billing": ["terms of service", "customer support grievance"],
+    "subscription_dispute": ["subscription cancellation policy", "refund policy"],
+    "service_not_delivered": ["terms of service", "cancellation policy"],
+    "unresponsive_support": ["customer support grievance redressal", "terms of service"],
+    "other": ["terms of service", "customer support grievance"],
+}
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"\W+", " ", s.lower()).strip()
+
+
+def _day_counts(text: str) -> set[str]:
+    return set(re.findall(r"(\d+)\s*(?:business\s*)?days?", text.lower()))
+
+
+class PolicyResearchAgent(BaseAgent[PolicyAgentInput, PolicyResearch]):
+    name = "policy"
+    title = "Policy Research Agent"
+    responsibility = "Find and extract the company's refund, return, cancellation and warranty terms."
+    instructions = (
+        "For each search result decide which policy type it describes and extract the single most "
+        "relevant clause. clause_excerpt MUST be copied verbatim from the result content. "
+        "Flag results that conflict with each other or look outdated."
+    )
+    tools = ["search_provider"]
+    input_model = PolicyAgentInput
+    output_model = PolicyResearch
+    critical = False
+
+    def run(self, inp: PolicyAgentInput, ctx: AgentContext) -> PolicyResearch:
+        company = inp.profile.company or ""
+        queries = [f"{company} {q}".strip() for q in _QUERIES.get(inp.profile.category, _QUERIES["other"])]
+
+        results, seen = [], set()
+        for q in queries:
+            for r in ctx.search.search(q, company=company, max_results=2):
+                if r.url not in seen:
+                    seen.add(r.url)
+                    results.append(r)
+
+        if not results:
+            return PolicyResearch(
+                queries=queries, is_simulated=ctx.search.is_simulated,
+                conflicts_or_outdated=["No policy documents were found for this company. "
+                                       "Check the company's website directly."],
+                verification_status="needs_verification",
+            )
+
+        llm = ctx.llm.complete_structured(
+            task="policy", system=self.system_prompt(),
+            prompt="Search results:\n" + "\n".join(
+                f"[{i}] {r.title}\n{r.content[:1500]}" for i, r in enumerate(results)),
+            schema=PolicyLLMOutput,
+            context={"company": company, "results": [
+                {"index": i, "title": r.title, "snippet": r.snippet, "content": r.content}
+                for i, r in enumerate(results)]},
+        )
+
+        findings: list[PolicyFinding] = []
+        status = "simulated" if ctx.search.is_simulated else "ai_generated"
+        for item in llm.items:
+            if not (0 <= item.result_index < len(results)) or not item.relevant:
+                continue
+            r = results[item.result_index]
+            notes: list[str] = []
+            excerpt = item.clause_excerpt.strip()
+            # Anti-hallucination guard: a quoted clause must really exist in the source text.
+            if not excerpt or _norm(excerpt) not in _norm(r.content):
+                excerpt = r.snippet or r.content[:240]
+                notes.append("The extracted clause could not be matched to the source; "
+                             "showing the source snippet instead.")
+            if not r.published:
+                notes.append("No publication date available; confirm this version applied on your "
+                             "transaction date.")
+            findings.append(PolicyFinding(
+                policy_type=item.policy_type, title=r.title, clause_excerpt=excerpt[:600],
+                summary=item.summary,
+                source=SourceRef(title=r.title, url=r.url, source_type="policy",
+                                 retrieved_at=r.retrieved_at, verification_status=status,
+                                 confidence=r.confidence),
+                confidence=r.confidence, notes=notes,
+            ))
+
+        conflicts = list(llm.conflicts_or_outdated) + self._conflicts(findings)
+        return PolicyResearch(
+            findings=findings, conflicts_or_outdated=conflicts, queries=queries,
+            sources=[f.source for f in findings], is_simulated=ctx.search.is_simulated,
+            verification_status=status,
+        )
+
+    @staticmethod
+    def _conflicts(findings: list[PolicyFinding]) -> list[str]:
+        out: list[str] = []
+        by_type: dict[str, list[PolicyFinding]] = {}
+        for f in findings:
+            by_type.setdefault(f.policy_type, []).append(f)
+        for t, items in by_type.items():
+            if len(items) < 2:
+                continue
+            counts = [_day_counts(i.clause_excerpt) for i in items]
+            if all(counts) and len({frozenset(c) for c in counts}) > 1:
+                out.append(f"Sources disagree on time limits in the {t} policy; confirm which applies.")
+        if findings and all(not f.source.retrieved_at for f in findings):
+            out.append("Retrieval dates are missing for these sources.")
+        return out
+
+    def fallback(self, error: str) -> PolicyResearch:
+        return PolicyResearch(
+            conflicts_or_outdated=[f"Policy research failed ({error}). Check the company's "
+                                   "policies manually before sending your complaint."],
+            verification_status="needs_verification",
+        )

@@ -31,7 +31,7 @@ _WARRANTY = re.compile(
     re.IGNORECASE,
 )
 _COMPANY_LINE = re.compile(
-    r"(?:sold by|seller|merchant|company|billed by|issued by|from|hotel|airline)\s*[:\-]\s*"
+    r"(?:sold by|seller|merchant|company|billed by|issued by|hotel|airline)\s*[:\-]\s*"
     r"([A-Z][A-Za-z0-9&.,' -]{2,60})",
     re.IGNORECASE,
 )

@@ -33,6 +33,11 @@ API = "/api/v1"
 
 @pytest.fixture(autouse=True)
 def _clean():
+    from app.workflows import nodes
+    from app.workflows.checkpointer import reset_workflow_runtime
+
+    reset_workflow_runtime()
+    nodes.RETRY_DELAY_SECONDS = 0
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     limiter.reset()

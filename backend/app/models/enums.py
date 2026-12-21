@@ -70,6 +70,7 @@ class WorkflowStatus(StrEnum):
     APPROVED = "approved"
     COMPLETED = "completed"
     FAILED = "failed"
+    CANCELLED = "cancelled"
 
 
 class AgentStatus(StrEnum):

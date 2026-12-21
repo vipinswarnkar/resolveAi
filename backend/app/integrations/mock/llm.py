@@ -85,6 +85,14 @@ _POLICY_TYPES = [
 ]
 
 
+def _nice_date(iso: str) -> str:
+    from datetime import date as _d
+    try:
+        return _d.fromisoformat(str(iso)).strftime("%d %B %Y")
+    except ValueError:
+        return str(iso)
+
+
 def _fmt_money(v: Any) -> str:
     try:
         return f"Rs {float(v):,.2f}"
@@ -127,10 +135,11 @@ class MockLLMProvider(LLMProvider):
         if f.get("transaction_date"):
             what = f.get("product_or_service") or "a product/service"
             amt = f" for {_fmt_money(f['transaction_amount'])}" if f.get("transaction_amount") else ""
-            parts.append(f"On {f['transaction_date']}, you transacted with {f['company_name']} ({what}){amt}.")
-        parts.append(f"The issue: {f['title'].strip().rstrip('.')}.")
+            ref = f" (order/reference {f['order_reference']})" if f.get("order_reference") else ""
+            parts.append(f"{_nice_date(f['transaction_date'])}: Transaction with {f['company_name']} - {what}{amt}{ref}.")
+        parts.append(f"Issue: {f['title'].strip().rstrip('.')}.")
         if f.get("prior_contact_date"):
-            parts.append(f"You contacted the company on {f['prior_contact_date']} and the matter remains unresolved.")
+            parts.append(f"{_nice_date(f['prior_contact_date'])}: Complaint raised with the company; the matter remains unresolved.")
         summary = (
             f"Complaint against {f['company_name']} concerning {issue}. "
             f"{f['description'].strip()[:280]}"
@@ -212,18 +221,18 @@ class MockLLMProvider(LLMProvider):
     def _task_draft(self, ctx: dict) -> dict:
         f = ctx["facts"]
         bits = []
-        if f.get("transaction_date"):
-            when = f" on {f['transaction_date']}"
-        else:
-            when = ""
+        when = f" on {_nice_date(f['transaction_date'])}" if f.get("transaction_date") else ""
         what = f.get("product_or_service") or "the product/service"
         amt = f" for {_fmt_money(f['transaction_amount'])}" if f.get("transaction_amount") else ""
         ref = f" (order/reference: {f['order_reference']})" if f.get("order_reference") else ""
         bits.append(f"I am writing to raise a complaint regarding {what} purchased from {f['company_name']}{when}{amt}{ref}.")
         bits.append(re.sub(r"\s+", " ", f["description"].strip()))
         if f.get("prior_contact_date"):
-            bits.append(f"I first contacted your team on {f['prior_contact_date']}, but the matter has not been resolved.")
-        resolution = f.get("desired_resolution") or "an appropriate resolution"
+            bits.append(f"I first contacted your team on {_nice_date(f['prior_contact_date'])}, but the matter has not been resolved.")
+        resolution = (f.get("desired_resolution") or "an appropriate resolution").strip()
+        first = resolution.split(" ", 1)[0]
+        if first[:1].isupper() and not first.isupper():  # keep acronyms (e.g. "UPI refund") intact
+            resolution = resolution[0].lower() + resolution[1:]
         req = f"I request {resolution.strip().rstrip('.')}. I would appreciate a written response and resolution within 15 days of this complaint."
         if ctx.get("revision_note"):
             req += f" (Revision note from user: {ctx['revision_note']})"
