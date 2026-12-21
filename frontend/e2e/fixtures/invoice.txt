@@ -1,0 +1,5 @@
+Tax Invoice
+Sold by: Acme Electronics Pvt Ltd
+Order ID: OD123456789
+Date: 15/01/2025
+Wireless headphones Total Rs 4,999.00

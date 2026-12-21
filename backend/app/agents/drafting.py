@@ -62,7 +62,7 @@ class DraftingAgent(BaseAgent[DraftingAgentInput, DraftResult]):
             prompt=f"Facts: {f.model_dump_json()}\nDraft type: {inp.draft_type}\n"
                    f"Revision note: {inp.revision_note}",
             schema=DraftLLMOutput,
-            context={"facts": f.model_dump(mode="json"), "revision_note": inp.revision_note},
+            context={"facts": f.model_dump(mode="json"), "revision_note": inp.revision_note, "draft_type": inp.draft_type},
         )
         body, subject = self._compose(inp, llm, ctx)
         refs = self._references(inp)

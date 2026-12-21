@@ -56,7 +56,8 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_API_BASE_URL: http://localhost:8000/api/v1
+        # Empty = same-origin: nginx in the frontend image proxies /api to the backend service.
+        VITE_API_BASE_URL: ""
     depends_on: [backend]
     ports: ["5173:80"]
 

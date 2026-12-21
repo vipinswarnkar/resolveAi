@@ -410,3 +410,11 @@ def test_every_agent_describes_itself():
         d = cls.describe()
         assert d["name"] and d["responsibility"] and d["input_schema"] and d["output_schema"]
         assert "Never invent" in cls().system_prompt()
+
+
+def test_third_party_letters_do_not_address_the_company_as_you():
+    kw = {"facts_kw": {"prior_contact_date": date(2026, 2, 1), "prior_contact_summary": "Emailed twice"}}
+    nch = DraftingAgent().run(_draft_input("nch_grievance", **kw), ctx()).body
+    assert "contacted the company on" in nch and "your team" not in nch
+    company = DraftingAgent().run(_draft_input("company_complaint", **kw), ctx()).body
+    assert "contacted your team on" in company

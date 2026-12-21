@@ -228,7 +228,9 @@ class MockLLMProvider(LLMProvider):
         bits.append(f"I am writing to raise a complaint regarding {what} purchased from {f['company_name']}{when}{amt}{ref}.")
         bits.append(re.sub(r"\s+", " ", f["description"].strip()))
         if f.get("prior_contact_date"):
-            bits.append(f"I first contacted your team on {_nice_date(f['prior_contact_date'])}, but the matter has not been resolved.")
+            # Letters to the company address its team; letters to NCH or a commission refer to "the company".
+            who = "your team" if ctx.get("draft_type", "company_complaint") in ("company_complaint", "escalation_letter", "follow_up") else "the company"
+            bits.append(f"I first contacted {who} on {_nice_date(f['prior_contact_date'])}, but the matter has not been resolved.")
         resolution = (f.get("desired_resolution") or "an appropriate resolution").strip()
         first = resolution.split(" ", 1)[0]
         if first[:1].isupper() and not first.isupper():  # keep acronyms (e.g. "UPI refund") intact
