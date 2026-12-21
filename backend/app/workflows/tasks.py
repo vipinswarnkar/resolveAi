@@ -4,12 +4,20 @@
 """
 
 from celery import Celery
+from celery.signals import worker_process_init
 
 from app.core.config import get_settings
 
 celery_app = Celery("resolveai", broker=get_settings().redis_url, backend=get_settings().redis_url)
 celery_app.conf.task_acks_late = True
 celery_app.conf.worker_prefetch_multiplier = 1
+
+
+@worker_process_init.connect
+def _init_worker(**_: object) -> None:
+    from app.workflows.checkpointer import init_workflow_runtime
+
+    init_workflow_runtime()
 
 
 @celery_app.task(name="resolveai.run_workflow", bind=True, max_retries=0)

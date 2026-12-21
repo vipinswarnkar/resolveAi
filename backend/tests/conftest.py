@@ -7,9 +7,10 @@ _TMP = Path(tempfile.mkdtemp(prefix="resolveai-test-"))
 os.environ.update(
     APP_ENV="test",
     MOCK_MODE="true",
-    DATABASE_URL=f"sqlite:///{_TMP / 'test.db'}",
+    # Set TEST_DATABASE_URL=postgresql+psycopg://... to run the suite against PostgreSQL.
+    DATABASE_URL=os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{_TMP / 'test.db'}",
     STORAGE_DIR=str(_TMP / "storage"),
-    CHECKPOINT_BACKEND="sqlite",
+    CHECKPOINT_BACKEND=os.environ.get("TEST_CHECKPOINT_BACKEND", "sqlite"),
     CHECKPOINT_SQLITE_PATH=str(_TMP / "storage" / "checkpoints.sqlite"),
     TASK_RUNNER="inline",
     JWT_SECRET_KEY="test-secret-key-not-for-production-use-0123456789",

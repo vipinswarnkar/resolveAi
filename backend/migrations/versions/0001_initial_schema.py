@@ -1,8 +1,8 @@
 """initial schema
 
 Revision ID: 0001
-Revises: 
-Create Date: 2026-12-21 21:54:52.648863
+Revises:
+Create Date: 2026-12-21 22:10:15.961675
 """
 from alembic import op
 import sqlalchemy as sa

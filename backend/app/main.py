@@ -28,6 +28,9 @@ def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         logger.info("startup env=%s mock_mode=%s", s.app_env, s.mock_mode)
+        from app.workflows.checkpointer import init_workflow_runtime
+
+        init_workflow_runtime()  # fail fast on a bad checkpoint config; avoids first-request DDL
         yield
 
     app = FastAPI(

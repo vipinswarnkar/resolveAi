@@ -97,7 +97,7 @@ def test_vault_category_download_reprocess_delete(client, auth, complaint):
 
     assert client.post(f"{API}/evidence/{ev['id']}/reprocess", headers=auth).json()["extraction_status"] == "completed"
 
-    files = [p for p in get_settings().storage_path.rglob("*") if p.is_file()]
+    files = [p for p in get_settings().storage_path.rglob("*.txt") if p.is_file()]  # uploads only; excludes checkpoints.sqlite
     assert len(files) == 1
     assert client.delete(f"{API}/evidence/{ev['id']}", headers=auth).status_code == 204
     assert not [p for p in get_settings().storage_path.rglob("*.txt")]

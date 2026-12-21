@@ -8,11 +8,12 @@ from app.core.errors import ProviderConfigurationError
 _lock = threading.Lock()
 _checkpointer = None
 _conn: sqlite3.Connection | None = None
+_pool = None
 _graph = None
 
 
 def get_checkpointer():
-    global _checkpointer, _conn
+    global _checkpointer, _conn, _pool
     with _lock:
         if _checkpointer is not None:
             return _checkpointer
@@ -36,9 +37,13 @@ def get_checkpointer():
                     "CHECKPOINT_BACKEND=postgres needs: pip install langgraph-checkpoint-postgres "
                     "'psycopg[binary,pool]'") from exc
             conninfo = s.database_url.replace("postgresql+psycopg://", "postgresql://")
-            pool = ConnectionPool(conninfo=conninfo, max_size=5,
+            pool = ConnectionPool(conninfo=conninfo, max_size=5, open=True,
                                   kwargs={"autocommit": True, "prepare_threshold": 0})
+            _pool = pool
             _checkpointer = PostgresSaver(pool)
+            # setup() runs CREATE INDEX CONCURRENTLY, which waits for every older open transaction in
+            # the database. It must therefore run at startup (see init_workflow_runtime), never from
+            # inside a request that already holds a transaction - that would deadlock.
             _checkpointer.setup()
         else:
             raise ProviderConfigurationError(f"Unknown CHECKPOINT_BACKEND '{backend}'")
@@ -60,11 +65,25 @@ def get_graph():
 
 def reset_workflow_runtime() -> None:
     """Drop cached graph/checkpointer (tests, config changes)."""
-    global _checkpointer, _conn, _graph
+    global _checkpointer, _conn, _pool, _graph
     with _lock:
+        if _pool is not None:
+            try:
+                _pool.close()
+            except Exception:  # noqa: BLE001 - best effort during teardown
+                pass
         if _conn is not None:
             try:
                 _conn.close()
             except sqlite3.Error:
                 pass
-        _checkpointer, _conn, _graph = None, None, None
+        _checkpointer, _conn, _pool, _graph = None, None, None, None
+
+
+def init_workflow_runtime() -> None:
+    """Build the checkpointer and compiled graph once, up front.
+
+    Called from the API lifespan and from each Celery worker process so the (Postgres) checkpoint
+    schema is created before any request or task opens a database transaction.
+    """
+    get_graph()
