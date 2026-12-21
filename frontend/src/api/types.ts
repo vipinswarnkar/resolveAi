@@ -25,7 +25,8 @@ export type Submission = S["SubmissionOut"];
 export type Tracker = S["TrackerOut"];
 export type FollowUp = S["FollowUpOut"];
 
-export type VerificationStatus = "verified" | "ai_generated" | "needs_verification" | "simulated" | "user_provided";
+/** Mirrors the backend literal in app/agents/schemas.py. */
+export type VerificationStatus = "verified_source" | "ai_generated" | "needs_verification" | "simulated";
 export type Channel = "company_support" | "nch" | "e_jagriti";
 
 export const CATEGORIES: { value: string; label: string }[] = [

@@ -1,19 +1,19 @@
-import { BadgeCheck, Bot, FlaskConical, ShieldQuestion, UserRound } from "lucide-react";
+import { BadgeCheck, Bot, FlaskConical, ShieldQuestion } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { VerificationStatus } from "@/api/types";
 import { titleCase } from "@/lib/utils";
 
 const V: Record<VerificationStatus, { label: string; tone: "success" | "info" | "warn" | "sim" | "neutral"; icon: React.ElementType; hint: string }> = {
-  verified: { label: "Verified", tone: "success", icon: BadgeCheck, hint: "Checked against an authoritative source." },
+  verified_source: { label: "Verified", tone: "success", icon: BadgeCheck, hint: "Checked against an authoritative source." },
   ai_generated: { label: "AI-generated", tone: "info", icon: Bot, hint: "Produced by an AI model from your inputs. Review before relying on it." },
   needs_verification: { label: "Needs verification", tone: "warn", icon: ShieldQuestion, hint: "A pointer to be confirmed against the official text or a legal professional." },
   simulated: { label: "Simulated", tone: "sim", icon: FlaskConical, hint: "Produced by the built-in mock providers. Not real data." },
-  user_provided: { label: "Provided by you", tone: "neutral", icon: UserRound, hint: "Entered or uploaded by you." },
 };
 
 /** Distinguishes verified facts, AI output, items needing checks and simulated (mock) data. */
 export function VerificationBadge({ status }: { status?: string | null }) {
-  const v = V[(status as VerificationStatus) ?? "ai_generated"] ?? V.ai_generated;
+  // An unrecognised value must never read as trustworthy: fall back to "needs verification".
+  const v = V[status as VerificationStatus] ?? V.needs_verification;
   const Icon = v.icon;
   return (
     <Badge tone={v.tone} title={v.hint}>

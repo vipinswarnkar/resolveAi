@@ -56,7 +56,7 @@ export function SettingsPage() {
         </Card>
 
         <Card>
-          <CardHeader><div><CardTitle>Notifications</CardTitle><CardDescription>Email is only sent when a mail provider is configured for this deployment.</CardDescription></div></CardHeader>
+          <CardHeader><div><CardTitle>Notifications</CardTitle><CardDescription>Your preferences are saved, but this version does not send email yet. They apply once email delivery is added.</CardDescription></div></CardHeader>
           <CardContent className="space-y-3">
             {([["email_updates", "Email me about complaint updates"], ["follow_up_reminders", "Email me when a follow-up is due"]] as const).map(([k, label]) => (
               <label key={k} className="flex items-center gap-3 text-sm">

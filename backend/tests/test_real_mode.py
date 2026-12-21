@@ -76,6 +76,18 @@ def test_unknown_provider_names_fail():
         factory.get_gov_provider("made-up", real())
 
 
+def test_single_implementation_selectors_reject_unknown_values():
+    """OCR/embedding/vector/gov each have one real adapter; a typo must fail, not be silently ignored."""
+    with pytest.raises(ProviderConfigurationError, match="(?i)supported"):
+        factory.get_ocr(real(ocr_provider="tesseract", ocr_api_key="k"))
+    with pytest.raises(ProviderConfigurationError, match="(?i)supported"):
+        factory.get_embeddings(real(embedding_provider="x", embedding_api_key="k", embedding_base_url="http://e", embedding_model="m"))
+    with pytest.raises(ProviderConfigurationError, match="(?i)supported"):
+        factory.get_vector_store(real(vector_store_provider="pinecone"))
+    with pytest.raises(ProviderConfigurationError, match="(?i)supported"):
+        factory.get_gov_provider("nch", real(gov_provider="direct_api"))
+
+
 def test_real_gov_providers_never_claim_a_live_api():
     for ch in ("nch", "e_jagriti", "company_support"):
         p = factory.get_gov_provider(ch, real())

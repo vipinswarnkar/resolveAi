@@ -55,6 +55,13 @@ def _unknown(kind: str, value: str) -> ProviderConfigurationError:
     return ProviderConfigurationError(f"Unknown {kind} provider '{value}'.")
 
 
+def _require(kind: str, value: str, supported: tuple[str, ...]) -> None:
+    """Selectors with a single real implementation still reject unknown values rather than ignoring them."""
+    if value not in supported:
+        raise ProviderConfigurationError(
+            f"Unknown {kind} provider '{value}'. Supported with MOCK_MODE=false: {', '.join(supported)}.")
+
+
 def get_llm(s: Settings | None = None) -> LLMProvider:
     s = s or get_settings()
 
@@ -97,6 +104,7 @@ def get_ocr(s: Settings | None = None) -> OCRProvider:
             return MockOCRProvider()
         from app.integrations.real.ocr import RealOCRProvider
 
+        _require("OCR", s.ocr_provider, ("real",))
         return RealOCRProvider(s)
 
     return _once("ocr", build)  # type: ignore[return-value]
@@ -110,6 +118,7 @@ def get_embeddings(s: Settings | None = None) -> EmbeddingProvider:
             return MockEmbeddingProvider()
         from app.integrations.real.vector import OpenAICompatibleEmbeddingProvider
 
+        _require("embedding", s.embedding_provider, ("real",))
         return OpenAICompatibleEmbeddingProvider(s)
 
     return _once("embeddings", build)  # type: ignore[return-value]
@@ -123,6 +132,7 @@ def get_vector_store(s: Settings | None = None) -> VectorStore:
             return InMemoryVectorStore()
         from app.integrations.real.vector import QdrantVectorStore
 
+        _require("vector store", s.vector_store_provider, ("qdrant",))
         return QdrantVectorStore(s)
 
     return _once("vector_store", build)  # type: ignore[return-value]
@@ -132,6 +142,7 @@ def get_gov_provider(channel: str, s: Settings | None = None) -> GovernmentCompl
     s = s or get_settings()
     if s.mock_mode:
         return MockGovernmentProvider(channel)
+    _require("government", s.gov_provider, ("guided",))
     from app.integrations.real.gov import (
         CompanyGuidedProvider,
         EJagratiGuidedSubmissionProvider,

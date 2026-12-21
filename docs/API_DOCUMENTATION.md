@@ -1,0 +1,48 @@
+# API Documentation
+
+<!-- BEGIN GENERATED -->
+| Method | Path | Auth | Request | Response | Summary |
+|---|---|---|---|---|---|
+| POST | `/api/v1/auth/register` | public | RegisterRequest | 201 AuthResponse | Create an account |
+| POST | `/api/v1/auth/login` | public | LoginRequest | 200 AuthResponse | Log in with email and password |
+| POST | `/api/v1/auth/refresh` | public | RefreshRequest | 200 TokenResponse | Exchange a refresh token for a new token pair |
+| GET | `/api/v1/auth/me` | Bearer JWT | - | 200 UserOut | Current user |
+| DELETE | `/api/v1/auth/me` | Bearer JWT | DeleteAccountRequest | 204 none | Delete my account and data |
+| PATCH | `/api/v1/auth/me` | Bearer JWT | UpdateProfileRequest | 200 UserOut | Update profile / notification preferences |
+| POST | `/api/v1/auth/change-password` | Bearer JWT | ChangePasswordRequest | 204 none | Change password |
+| POST | `/api/v1/complaints` | Bearer JWT | ComplaintCreate | 201 ComplaintOut | Create a complaint |
+| GET | `/api/v1/complaints` | Bearer JWT | - | 200 Page | List my complaints (search, filter, sort, paginate) (query: q, status, category, sort, order, page, page_size) |
+| GET | `/api/v1/complaints/{complaint_id}` | Bearer JWT | - | 200 ComplaintOut | Get a complaint |
+| PATCH | `/api/v1/complaints/{complaint_id}` | Bearer JWT | ComplaintUpdate | 200 ComplaintOut | Update a complaint |
+| DELETE | `/api/v1/complaints/{complaint_id}` | Bearer JWT | - | 204 none | Delete a complaint and its evidence |
+| GET | `/api/v1/complaints/{complaint_id}/timeline` | Bearer JWT | - | 200 ComplaintEventOut[] | Complaint timeline |
+| POST | `/api/v1/complaints/{complaint_id}/evidence` | Bearer JWT | Body_upload_evidence_api_v1_complaints__complaint_id__evidence_post | 201 EvidenceOut | Upload an evidence file (PDF, image, text, email export) |
+| GET | `/api/v1/complaints/{complaint_id}/evidence` | Bearer JWT | - | 200 EvidenceOut[] | List evidence for a complaint |
+| GET | `/api/v1/evidence` | Bearer JWT | - | 200 VaultItem[] | Evidence Vault: all my evidence |
+| GET | `/api/v1/evidence/{evidence_id}` | Bearer JWT | - | 200 EvidenceDetail | Evidence detail with extracted text |
+| PATCH | `/api/v1/evidence/{evidence_id}` | Bearer JWT | EvidenceUpdate | 200 EvidenceOut | Change category |
+| DELETE | `/api/v1/evidence/{evidence_id}` | Bearer JWT | - | 204 none | Delete an evidence file |
+| POST | `/api/v1/evidence/{evidence_id}/reprocess` | Bearer JWT | - | 200 EvidenceOut | Re-run text extraction |
+| GET | `/api/v1/evidence/{evidence_id}/download` | Bearer JWT | - | 200 file | Download the original file (owner only) |
+| GET | `/api/v1/dashboard/summary` | Bearer JWT | - | 200 DashboardSummary | Dashboard statistics from the database |
+| POST | `/api/v1/complaints/{complaint_id}/investigate` | Bearer JWT | - | 202 InvestigationOut | Start the multi-agent investigation |
+| GET | `/api/v1/complaints/{complaint_id}/investigation` | Bearer JWT | - | 200 InvestigationOut | Latest investigation with agent results, executions and sources |
+| GET | `/api/v1/complaints/{complaint_id}/investigation/events` | Bearer JWT | - | 200 EventsOut | Real workflow events (poll with ?after=<last_event_id>) (query: after) |
+| POST | `/api/v1/complaints/{complaint_id}/investigation/answers` | Bearer JWT | AnswersRequest | 200 InvestigationOut | Provide missing information and resume the investigation |
+| POST | `/api/v1/complaints/{complaint_id}/draft` | Bearer JWT | DraftGenerateRequest | 201 DraftOut | Generate (or regenerate) a draft as a new version |
+| GET | `/api/v1/complaints/{complaint_id}/draft` | Bearer JWT | - | 200 DraftOut | Latest draft version |
+| PATCH | `/api/v1/complaints/{complaint_id}/draft` | Bearer JWT | DraftEditRequest | 200 DraftOut | Save your edits as a new version (re-validated) |
+| GET | `/api/v1/complaints/{complaint_id}/drafts` | Bearer JWT | - | 200 DraftOut[] | All draft versions |
+| POST | `/api/v1/complaints/{complaint_id}/approve-draft` | Bearer JWT | ApproveDraftRequest | 200 ApprovalOut | Approve a draft (human-in-the-loop gate) and prepare the filing package |
+| GET | `/api/v1/complaints/{complaint_id}/draft/export` | Bearer JWT | - | 200 file | Download a draft as .txt or .pdf (query: format, version) |
+| POST | `/api/v1/complaints/{complaint_id}/submission` | Bearer JWT | SubmissionRecord | 201 SubmissionOut | Record that you filed on the official channel (reference number + date) |
+| GET | `/api/v1/complaints/{complaint_id}/submission` | Bearer JWT | - | 200 SubmissionOut | Latest submission, including the guided filing package |
+| PATCH | `/api/v1/complaints/{complaint_id}/submission` | Bearer JWT | SubmissionUpdate | 200 SubmissionOut | Update status, reference number, notes or record the company's response |
+| GET | `/api/v1/complaints/{complaint_id}/submissions` | Bearer JWT | - | 200 SubmissionOut[] | Submission history |
+| POST | `/api/v1/complaints/{complaint_id}/submission/simulate` | Bearer JWT | - | 200 SubmissionOut | MOCK_MODE only: simulate filing (clearly labelled; nothing is filed) |
+| POST | `/api/v1/complaints/{complaint_id}/follow-ups` | Bearer JWT | FollowUpCreate | 201 FollowUpOut | Add a follow-up, reminder, company response or escalation note |
+| GET | `/api/v1/complaints/{complaint_id}/follow-ups` | Bearer JWT | - | 200 FollowUpOut[] | Follow-up history |
+| PATCH | `/api/v1/complaints/{complaint_id}/follow-ups/{follow_up_id}` | Bearer JWT | FollowUpUpdate | 200 FollowUpOut | Mark a follow-up done / not done |
+| GET | `/api/v1/complaints/{complaint_id}/tracker` | Bearer JWT | - | 200 TrackerOut | Resolution tracker: stage, reference, response and next recommended action |
+| GET | `/health` | public | - | 200 object | Liveness and database check |
+<!-- END GENERATED -->
