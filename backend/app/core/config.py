@@ -73,6 +73,13 @@ class Settings(BaseSettings):
     llm_price_output_per_mtok: float | None = None
     anthropic_disable_thinking: bool = True  # sent as thinking={type: disabled}; needed because a tool call is forced
     qwen_json_mode: bool = True             # send response_format=json_object (disable if your server rejects it)
+    # Web-search behaviour (Stage 4). Domain lists are comma-separated; matching includes subdomains.
+    search_official_domains: str = "gov.in,nic.in"   # treated as official sources
+    search_preferred_domains: str = ""               # ranked ahead of other secondary sources
+    search_blocked_domains: str = ""                 # never shown, never cited
+    search_max_age_days: int = 730                   # published dates older than this are flagged as possibly outdated
+    search_timeout_seconds: float = 20.0
+    search_max_retries: int = 2                      # extra attempts on 429 / 5xx / timeouts
     tavily_api_key: str = ""
     google_search_api_key: str = ""
     google_search_engine_id: str = ""

@@ -1,4 +1,5 @@
 import re
+from datetime import datetime, timezone
 
 from app.agents.base import AgentContext, BaseAgent
 from app.agents.schemas import (
@@ -8,6 +9,9 @@ from app.agents.schemas import (
     PolicyResearch,
     SourceRef,
 )
+from app.core.config import get_settings
+from app.core.errors import ProviderError
+from app.integrations import sourcing
 
 # Which policy documents to look for, by complaint category.
 _QUERIES = {
@@ -51,16 +55,27 @@ class PolicyResearchAgent(BaseAgent[PolicyAgentInput, PolicyResearch]):
         company = inp.profile.company or ""
         queries = [f"{company} {q}".strip() for q in _QUERIES.get(inp.profile.category, _QUERIES["other"])]
 
-        results, seen = [], set()
+        cfg = get_settings()
+        raw, warnings, failures = [], [], []
         for q in queries:
-            for r in ctx.search.search(q, company=company, max_results=2):
-                if r.url not in seen:
-                    seen.add(r.url)
-                    results.append(r)
+            try:
+                raw.extend(ctx.search.search(q, company=company, max_results=3))
+            except ProviderError as exc:
+                failures.append(exc)
+                warnings.append(f"Search for '{q}' failed: {exc.message if hasattr(exc, 'message') else exc}")
+        if failures and len(failures) == len(queries):
+            # Every search failed: say so. Never answer from mock data or from memory in real mode.
+            raise failures[-1]
+        results, notes = sourcing.prepare(
+            raw, company, official=sourcing.csv_domains(cfg.search_official_domains),
+            preferred=sourcing.csv_domains(cfg.search_preferred_domains),
+            blocked=sourcing.csv_domains(cfg.search_blocked_domains), max_age_days=cfg.search_max_age_days)
+        warnings += notes
+        results = results[:6]
 
         if not results:
             return PolicyResearch(
-                queries=queries, is_simulated=ctx.search.is_simulated,
+                queries=queries, is_simulated=ctx.search.is_simulated, warnings=warnings,
                 conflicts_or_outdated=["No policy documents were found for this company. "
                                        "Check the company's website directly."],
                 verification_status="needs_verification",
@@ -77,35 +92,59 @@ class PolicyResearchAgent(BaseAgent[PolicyAgentInput, PolicyResearch]):
         )
 
         findings: list[PolicyFinding] = []
-        status = "simulated" if ctx.search.is_simulated else "ai_generated"
+        outdated: list[str] = []
+        now = datetime.now(timezone.utc)
         for item in llm.items:
             if not (0 <= item.result_index < len(results)) or not item.relevant:
                 continue
-            r = results[item.result_index]
+            r = results[item.result_index]  # the URL always comes from the retrieved result, never from the model
             notes: list[str] = []
             excerpt = item.clause_excerpt.strip()
             # Anti-hallucination guard: a quoted clause must really exist in the source text.
-            if not excerpt or _norm(excerpt) not in _norm(r.content):
+            matched = bool(excerpt) and _norm(excerpt) in _norm(r.content)
+            if not matched:
                 excerpt = r.snippet or r.content[:240]
                 notes.append("The extracted clause could not be matched to the source; "
                              "showing the source snippet instead.")
+            published = sourcing.parse_published(r.published)
+            stale = sourcing.is_stale(published, now, cfg.search_max_age_days)
             if not r.published:
                 notes.append("No publication date available; confirm this version applied on your "
                              "transaction date.")
+            elif published is None:
+                notes.append(f"Publication date '{r.published}' could not be read; confirm the version.")
+            if stale:
+                outdated.append(f"'{r.title}' was published {r.published}, which may be out of date.")
+                notes.append("This page may be outdated. Check the company's current policy.")
+            if r.source_class == "secondary":
+                notes.append("Not from the company's or a government site: treat as secondary and verify.")
+            elif r.source_class == "company_site":
+                notes.append("The domain matches the company name; confirm it is the company's own site.")
+            # 'verified_source' = the quoted text is verbatim in a retrieved official/company page and not stale.
+            if ctx.search.is_simulated:
+                status = "simulated"
+            elif matched and not stale and r.source_class in ("official", "company_site"):
+                status = "verified_source"
+            else:
+                status = "needs_verification"
             findings.append(PolicyFinding(
                 policy_type=item.policy_type, title=r.title, clause_excerpt=excerpt[:600],
                 summary=item.summary,
                 source=SourceRef(title=r.title, url=r.url, source_type="policy",
                                  retrieved_at=r.retrieved_at, verification_status=status,
-                                 confidence=r.confidence),
+                                 confidence=r.confidence, source_class=r.source_class,
+                                 published=r.published, excerpt=excerpt[:600]),
                 confidence=r.confidence, notes=notes,
             ))
 
-        conflicts = list(llm.conflicts_or_outdated) + self._conflicts(findings)
+        conflicts = list(llm.conflicts_or_outdated) + outdated + self._conflicts(findings)
+        status = ("simulated" if ctx.search.is_simulated else
+                  "verified_source" if findings and all(f.source.verification_status == "verified_source"
+                                                        for f in findings) else "needs_verification")
         return PolicyResearch(
             findings=findings, conflicts_or_outdated=conflicts, queries=queries,
             sources=[f.source for f in findings], is_simulated=ctx.search.is_simulated,
-            verification_status=status,
+            verification_status=status, warnings=warnings,
         )
 
     @staticmethod

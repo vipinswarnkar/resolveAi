@@ -41,6 +41,9 @@ class SearchResult(BaseModel):
     confidence: float = Field(ge=0, le=1, default=0.5)
     published: str | None = None
     is_simulated: bool = False
+    # Filled by app.integrations.sourcing.prepare(): host and official/company/secondary classification.
+    domain: str = ""
+    source_class: str = "secondary"
 
 
 class SearchProvider(ABC):

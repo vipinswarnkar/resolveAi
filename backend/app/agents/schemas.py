@@ -16,6 +16,10 @@ class SourceRef(BaseModel):
     retrieved_at: datetime | None = None
     verification_status: Verification = "ai_generated"
     confidence: float = Field(ge=0, le=1, default=0.5)
+    # Added in Phase 2 (all optional, so existing payloads stay valid):
+    source_class: Literal["official", "company_site", "secondary", "simulated"] | None = None
+    published: str | None = None
+    excerpt: str | None = None
 
 
 class MissingItem(BaseModel):
@@ -174,6 +178,7 @@ class PolicyResearch(BaseModel):
     sources: list[SourceRef] = []
     is_simulated: bool = False
     verification_status: Verification = "ai_generated"
+    warnings: list[str] = []  # failed searches, dropped results, anything the user should know about coverage
 
 
 # --------------------------------------------------------------- 4. Rights

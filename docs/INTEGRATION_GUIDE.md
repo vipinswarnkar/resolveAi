@@ -144,3 +144,25 @@ the run awaits approval and after completion.
 1. Does the Anthropic API accept `thinking: {"type": "disabled"}` together with a forced `tool_choice`? If not, set `ANTHROPIC_DISABLE_THINKING=false`.
 2. Does your Qwen/DashScope endpoint accept `response_format=json_object`? If not, set `QWEN_JSON_MODE=false`.
 3. Do the model ids you set in `ANTHROPIC_MODEL` / `QWEN_MODEL` exist for your key?
+
+## Web search and policy research (Stage 4)
+
+**Status:** Tavily and Google Programmable Search adapters are implemented and tested **only against a mocked HTTP
+transport** (request shape, parsing, retries, typed errors, no key leakage). **Live verification is pending: no
+search credentials have been used.** Tavily's response fields (`results[].url/title/content/score/published_date`) and
+Google's (`items[].link/title/snippet`) are taken from the providers' documented shapes and have not been confirmed
+against a live call.
+
+| Concern | Behaviour |
+|---|---|
+| Error handling | 429/5xx/timeouts retry up to `SEARCH_MAX_RETRIES` honouring Retry-After (capped at 10 s). 401/403 -> `ProviderAuthError`, 400/404/422 -> `ProviderBadRequestError` (no retry). Google's quota 403 is reported as a rate limit. Messages never contain the request URL, key or response body. |
+| Nothing invented | A result without a URL is dropped. Titles, dates and excerpts are exactly what the provider returned. Google returns no relevance score, so a rank-derived value is used (documented here, not presented as a provider score). |
+| Source classes | `official` (government `gov.in`/`nic.in` or `SEARCH_OFFICIAL_DOMAINS`), `company_site` (host's registrable name is exactly the company's name or its first word, a **heuristic**: a look-alike domain with extra words does not match, but a squatted exact name would), `secondary` (everything else), `simulated` (mock). |
+| Ranking | official, then company site, then `SEARCH_PREFERRED_DOMAINS`, then relevance. `SEARCH_BLOCKED_DOMAINS` are excluded from the request (Tavily `exclude_domains`, Google `-site:`) and again after retrieval. |
+| Finding fields | `title`, `source.url`, `source.source_class`, `source.retrieved_at`, `source.published`, `source.excerpt`, `source.confidence` (relevance), `source.verification_status`. |
+| Grounding | The URL always comes from the retrieved result by index, never from the model. The quoted clause must appear verbatim in the retrieved text, otherwise the snippet is shown instead and the note says so. |
+| `verified_source` means | quote found verbatim in a retrieved page from an official or company-site domain, and the page is not older than `SEARCH_MAX_AGE_DAYS`. It does not mean the page is current law or that the policy applied to your purchase. Secondary sources and unmatched quotes are `needs_verification`. |
+| Outdated / undated | Old pages are flagged in `conflicts_or_outdated`; a missing or unreadable date adds a note and is never assumed recent. |
+| Failures | Some searches failing -> reported in `warnings`. **All** failing -> the agent raises and is shown as degraded; it does not fall back to mock data. No results -> an explicit "no policy documents found" finding list, never filler. |
+
+Tests: `backend/tests/test_search_grounding.py`.

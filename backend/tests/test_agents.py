@@ -166,7 +166,7 @@ def test_policy_agent_rejects_fabricated_clause_and_bad_indexes():
     f = out.findings[0]
     assert "90 days" not in f.clause_excerpt           # fabricated quote replaced with real source text
     assert any("could not be matched" in n for n in f.notes)
-    assert out.is_simulated is False and f.source.verification_status == "ai_generated"
+    assert out.is_simulated is False and f.source.verification_status == "needs_verification"
 
 
 def test_policy_no_results():
