@@ -21,6 +21,9 @@ export function EvidenceRow({ item, extra }: { item: Evidence; extra?: React.Rea
   const detail = useEvidenceItem(open ? item.id : null);
   const Icon = item.mime_type.startsWith("image/") ? ImageIcon : FileText;
   const info = item.extracted_info;
+  const meta = (item.meta ?? {}) as { warnings?: string[]; error?: string; intel?: { warnings?: string[]; missing?: string[]; document_type?: string } };
+  const intel = meta.intel;
+  const warnings = [...new Set([...(meta.warnings ?? []), ...(intel?.warnings ?? [])])];
 
   return (
     <li className="space-y-3 px-4 py-3">
@@ -41,6 +44,13 @@ export function EvidenceRow({ item, extra }: { item: Evidence; extra?: React.Rea
           <Button variant="ghost" size="icon" aria-label={`Delete ${item.original_filename}`} onClick={() => setDel(true)}><Trash2 /></Button>
         </div>
       </div>
+      {item.extraction_status === "processing" ? (
+        <p className="pl-8 text-xs text-ink-600" role="status">Reading this file in the background. This page updates when it is done.</p>
+      ) : null}
+      {warnings.map((w) => <Alert key={w} tone="warn">{w}</Alert>)}
+      {intel?.missing?.length ? (
+        <p className="pl-8 text-xs text-ink-600">Not found in this {intel.document_type?.replace(/_/g, " ")}: {intel.missing.map((m) => m.replace(/_/g, " ")).join(", ")}. Nothing has been assumed.</p>
+      ) : null}
       {info && (info.amounts?.length || info.dates?.length || info.order_ids?.length || info.companies?.length) ? (
         <p className="pl-8 text-xs text-ink-600">
           Found: {[info.amounts?.length ? `amounts ${info.amounts.map((a) => formatINR(a)).join(", ")}` : "", info.dates?.length ? `dates ${info.dates.map(formatDate).join(", ")}` : "",

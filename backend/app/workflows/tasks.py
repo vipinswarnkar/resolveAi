@@ -31,6 +31,13 @@ def run_workflow(self, investigation_id: str, command: dict) -> None:
     execute(investigation_id, command)
 
 
+@celery_app.task(name="resolveai.extract_evidence", bind=True, max_retries=0)
+def extract_evidence(self, evidence_id: str) -> None:
+    from app.services.evidence_jobs import process_evidence
+
+    process_evidence(evidence_id)
+
+
 @worker_ready.connect
 def _recover_stale_runs(**_: object) -> None:
     """A worker (re)started: fail runs whose previous worker died. Only stale runs, so live siblings are untouched."""
@@ -41,3 +48,10 @@ def _recover_stale_runs(**_: object) -> None:
         import logging
 
         logging.getLogger("resolveai.celery").warning("recovered_stale_investigations count=%d", n)
+    from app.services.evidence_jobs import recover_stuck
+
+    m = recover_stuck(stale_after_seconds=get_settings().celery_stale_run_seconds)
+    if m:
+        import logging
+
+        logging.getLogger("resolveai.celery").warning("recovered_stuck_extractions count=%d", m)

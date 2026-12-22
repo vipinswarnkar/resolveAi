@@ -59,7 +59,8 @@ class SearchProvider(ABC):
 # ----------------------------------------------------------------------- OCR
 class OCRResult(BaseModel):
     text: str
-    confidence: float = 0.0
+    # Mean word confidence reported by the engine, 0-1. ``None`` means the engine reported none: never a made-up value.
+    confidence: float | None = None
     is_simulated: bool = False
     engine: str = "unknown"
 

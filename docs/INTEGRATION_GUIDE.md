@@ -189,3 +189,24 @@ ingests documents.**
 
 Operator steps are in `knowledge/README.md`.
 
+## OCR and document intelligence (Stage 6)
+
+**Status:** the Google Cloud Vision adapter is tested **only against a mocked transport**; its response shape is taken
+from Google's public REST reference and **has not been confirmed with a live call (pending credentials)**. PDF
+text-layer extraction (PyMuPDF), page tracking, classification and field extraction run for real in the tests.
+
+| Concern | Behaviour |
+|---|---|
+| Confidence | Mean of the engine's per-word confidences. If the engine returns none, `confidence` is `null` and the file is flagged "OCR reported no confidence". The earlier hard-coded 0.8 is gone. Mock OCR output is labelled simulated. |
+| Low confidence | Mean below `OCR_LOW_CONFIDENCE` sets `meta.low_confidence`, adds a warning, and marks every extracted field `needs_review`. Per-page confidences are in `meta.page_info`. |
+| PDFs | Decided **per page**: a page with a text layer is read directly; a page without one is OCR'd. Mixed PDFs are `pdf_mixed`. Each page's character range is in `meta.page_spans`. |
+| Limits are visible | Only the first `OCR_MAX_PAGES` text-less pages are OCR'd; the rest are listed in a warning and `meta.incomplete=true`. A failed page (retryable provider error) is also listed. Bad credentials fail the whole file instead of producing partial text. Text cut at the size cap is reported. |
+| No priming | Complaint details are never sent to the OCR service (the mock uses them to fabricate demo text; the real adapter ignores them). The API key is sent in a header, never in the URL. |
+| Classification | Deterministic keyword signals: invoice, receipt, warranty, order confirmation, payment record, email, other. Ties and weak signals are reported as such, and a mismatch with the user's category produces a warning and never changes the category. |
+| Fields | seller, labelled total, invoice number, order id, GSTIN, document date, warranty period, email headers. Each has `value`, `page`, `source_text`, `needs_review`. A total is taken only from a labelled line; other amounts are listed separately and never promoted. Fields not found are listed in `missing`: nothing is defaulted or filled from the complaint. |
+| Large files | PDFs over `EXTRACTION_ASYNC_MIN_PAGES` pages or files over `EXTRACTION_ASYNC_MIN_BYTES` are stored, shown as `processing`, and read by the task runner (`inline`, `background` thread or Celery task `resolveai.extract_evidence`). The UI polls while any file is processing. Jobs lost to a crash are marked failed at the next start (all of them for in-process runners; only stale ones for Celery) so the user can press Reprocess. A Celery enqueue failure marks the file failed and returns 502. |
+
+Where to read the results: `GET /evidence/{id}` -> `meta` (`method`, `pages_total`, `pages_read`, `confidence`,
+`warnings`, `intel`). Not implemented: handwriting-specific handling, table extraction, receipts in languages the OCR
+engine does not support, and feeding `intel` fields into the Evidence agent (it still re-extracts with its own regexes).
+

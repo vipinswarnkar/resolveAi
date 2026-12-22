@@ -13,7 +13,7 @@ from app.models import Complaint, Evidence, User
 from app.models.enums import EvidenceCategory, ExtractionStatus
 from app.repositories.evidence import EvidenceRepository
 from app.schemas.evidence import EvidenceDetail, EvidenceOut, ExtractedInfo, VaultItem
-from app.services import extraction
+from app.services import document_intel, evidence_jobs, extraction
 from app.services.complaints import ComplaintService
 from app.services.events import record_event
 from app.utils.files import safe_filename, sniff_and_validate
@@ -131,10 +131,16 @@ class EvidenceService:
         )
         self.db.add(ev)
         self.db.flush()
-        self._run_extraction(ev, data, kind, complaint)
+        deferred = evidence_jobs.should_defer(kind, data)
+        if deferred:
+            evidence_jobs.mark_processing(ev)
+        else:
+            self._run_extraction(ev, data, kind, complaint)
         record_event(self.db, complaint.id, "evidence_uploaded",
                      f"Evidence uploaded: {original}", {"evidence_id": str(ev.id)})
         self.db.commit()
+        if deferred:  # only after the row is committed, so the job can see it
+            evidence_jobs.dispatch(str(ev.id))
         self.db.refresh(ev)
         logger.info("evidence_uploaded id=%s status=%s", ev.id, ev.extraction_status)
         return ev
@@ -145,6 +151,10 @@ class EvidenceService:
                 data, kind, ev.mime_type, ev.original_filename, get_ocr(), self._hints(complaint)
             )
             ev.extracted_text = text
+            try:
+                meta["intel"] = document_intel.analyze(text, meta, ev.category)
+            except Exception:  # noqa: BLE001 - classification is a bonus; never lose the extracted text
+                logger.warning("document_intel_failed id=%s", ev.id)
             ev.meta = meta
             ev.extraction_status = (
                 ExtractionStatus.COMPLETED.value if text.strip() else ExtractionStatus.FAILED.value
@@ -158,14 +168,22 @@ class EvidenceService:
 
     def reprocess(self, user: User, evidence_id: uuid.UUID) -> Evidence:
         ev = self.get(user, evidence_id)
+        if ev.extraction_status == ExtractionStatus.PROCESSING.value:
+            raise ValidationAppError("This file is still being processed.")
         complaint = ComplaintService(self.db).get(user, ev.complaint_id)
         path = self._abs(ev.storage_path)
         if not path.exists():
             raise NotFoundError("Stored file is missing")
         _, _, kind = sniff_and_validate(ev.original_filename, path.read_bytes())
-        ev.extraction_status = ExtractionStatus.PROCESSING.value
-        self._run_extraction(ev, path.read_bytes(), kind, complaint)
-        self.db.commit()
+        data = path.read_bytes()
+        if evidence_jobs.should_defer(kind, data):
+            evidence_jobs.mark_processing(ev)
+            self.db.commit()
+            evidence_jobs.dispatch(str(ev.id))
+        else:
+            ev.extraction_status = ExtractionStatus.PROCESSING.value
+            self._run_extraction(ev, data, kind, complaint)
+            self.db.commit()
         self.db.refresh(ev)
         return ev
 

@@ -84,6 +84,13 @@ class Settings(BaseSettings):
     google_search_api_key: str = ""
     google_search_engine_id: str = ""
     ocr_api_key: str = ""
+    ocr_low_confidence: float = 0.80        # OCR text below this mean confidence is flagged for review
+    ocr_max_pages: int = 20                 # pages OCR'd per scanned PDF; the rest are skipped and reported
+    ocr_max_image_bytes: int = 7_000_000    # keeps the base64 request under Google Vision's documented 10 MB limit
+    ocr_timeout_seconds: float = 60.0
+    ocr_max_retries: int = 2
+    extraction_async_min_bytes: int = 1_000_000   # larger uploads are processed in the background
+    extraction_async_min_pages: int = 8           # PDFs with more pages are processed in the background
     embedding_api_key: str = ""
     embedding_base_url: str = ""
     embedding_model: str = ""

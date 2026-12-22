@@ -95,6 +95,8 @@ export const useEvidence = (complaintId: string) =>
     queryKey: qk.evidence(complaintId),
     queryFn: () => api<Evidence[]>(`/complaints/${complaintId}/evidence`),
     enabled: !!complaintId,
+    // Large files are read in the background: keep polling while any file is still being processed.
+    refetchInterval: (q) => (q.state.data?.some((e) => e.extraction_status === "processing") ? 2000 : false),
   });
 
 export const useVault = () => useQuery({ queryKey: qk.vault, queryFn: () => api<VaultItem[]>("/evidence") });

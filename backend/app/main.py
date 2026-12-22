@@ -38,6 +38,11 @@ def create_app() -> FastAPI:
             n = recover_interrupted()
             if n:
                 logger.warning("recovered_interrupted_investigations count=%d", n)
+            from app.services.evidence_jobs import recover_stuck
+
+            k = recover_stuck()
+            if k:
+                logger.warning("recovered_stuck_extractions count=%d", k)
         yield
 
     app = FastAPI(
