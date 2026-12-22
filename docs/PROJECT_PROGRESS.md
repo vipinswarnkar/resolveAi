@@ -126,3 +126,33 @@ Neon Free (PostgreSQL), without removing any production capability. **Nothing ha
 **Run, with results:** backend 594 passed / 1 skipped (SQLite); `tests/test_demo.py` 22 passed on PostgreSQL 16; frontend 131 passed; ESLint 0 errors; tsc clean; Playwright demo journey 3/3; `demo_smoke.py` all PASS on PostgreSQL 16 through `start.sh` (about 185 MB resident after a full journey; limit 512 MB); restart with a workflow awaiting approval, then approval to completion; expiry purge emptied users, files, complaints and checkpoints; `check_deploy_config.py` and the bundle scan pass; `actionlint` and `shellcheck` clean.
 
 **Not run:** any real Render, Neon or Vercel deploy; Docker image builds; the new GitHub Actions workflows on a real runner; behaviour behind Render's real proxy headers; Neon cold-start timing; the live-provider suite.
+
+---
+
+## Phase 6: frontend-only live demo (Vercel, no backend)
+
+Goal: a public, interactive demo deployed **only** on Vercel, with no backend, database, key or paid service, that shows the whole product and
+the eight-agent architecture honestly. **Nothing has been deployed to Vercel**; everything below was run locally.
+
+**Design.** One seam in `frontend/src/api/client.ts`: when `VITE_DEMO_MODE=true` the transport hands requests to an in-browser engine
+(`src/demo/engine.ts`, about 40 endpoints) instead of calling `fetch`, so the existing pages are reused unchanged. The engine answers from
+**fixtures recorded from the real backend** (`backend/scripts/record_demo_fixtures.py`: real API, rules, extractors and eight-agent LangGraph on mock providers) and
+from progress kept in `localStorage`. Agent progress is a pure function of elapsed time, so durations are scheduled and disclosed. The real backend
+integration is untouched and is still the default; a normal build aliases the engine to an empty stub so it cannot ship.
+
+**Built**
+- Five fictional scenarios (`backend/app/demo/showcase_scenarios.py`): damaged e-commerce product, refund not received (amount mismatch flagged), defective electronic product, paid service not delivered (supervisor retry), misleading advertisement (order-number mismatch flagged).
+- Landing in demo mode: DEMO MODE badge, *Start Interactive Demo* and *Explore Sample Investigation* (a finished run), technology stack, demo-vs-full-app comparison. Banner, demo page, evidence step, investigation page, filing panel and tracker carry the disclosures.
+- Wizard: fill from a scenario, *Use sample evidence* (uploaded files are not read), custom complaints matched to the nearest scenario and personalised by text substitution.
+- Investigation: SVG workflow graph with dependencies and the approval gate, clickable agents with purpose, status, simulated duration, attempts, findings and structured result.
+- Draft edits saved in the session with an amount re-check (an untraceable amount blocks approval); approval; filing preparation; follow-ups; tracker; reset. `submission/simulate` is refused: **no filing confirmation is ever created**.
+- `vercel.json` (SPA rewrite, `connect-src 'self'`), `.env.demo.example`, `docs/VERCEL_FRONTEND_DEMO.md`, README rewrite of the demo sections.
+
+**Run, with results:** see the table in [TESTING_GUIDE.md](TESTING_GUIDE.md). Frontend vitest 148 passed (20 files); tsc clean; ESLint 0 errors (4 pre-existing warnings); production build in both modes; bundle scan OK; Playwright
+no-backend journey 3/3 with zero API or off-origin requests; backend suite re-run (new files only); `check_deploy_config.py` all checks pass.
+
+**Not run:** an actual Vercel deploy (needs your account); other browsers than Chrome; real mobile devices (a 390 px viewport was tested); screen readers.
+
+**Known limits (stated in the app):** no LangGraph, LLM, search or OCR in the browser; only bundled sample evidence has extraction; a typed complaint is matched to the closest scenario, so its findings are
+those of that scenario with the visitor's names and amounts substituted; fixtures contain the 2026-12-22 recording date; on a phone the workflow graph scrolls sideways (the agent list below it is the compact view).
+

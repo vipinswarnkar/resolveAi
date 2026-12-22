@@ -84,6 +84,17 @@ A demo deployment is public and anonymous, so it is configured to hold nothing t
 - The guest access token is kept in `localStorage` and the refresh cookie is off, because the frontend and the API are on different sites. That is acceptable for fictional sample data; never enter real personal data in the demo (the banner says so). A real deployment uses the HttpOnly cookie mode.
 - Not verified: the per-address limit behind Render's real proxy (the client address it forwards could be shared); the free host's TLS and headers; no independent review.
 
+## The frontend-only demo (`VITE_DEMO_MODE=true`)
+
+A static site with no server component, so there is no server-side attack surface, no secret and no stored personal data beyond this browser's `localStorage`.
+
+- **No credentials anywhere:** the build needs no key; `npm run check:bundle` scans `dist/` for loopback URLs and secret-looking strings, and a normal build is checked to contain none of the demo code.
+- **No network:** the engine answers every call in the browser. `connect-src 'self'` in the Content-Security-Policy would block any other destination, and a Playwright test fails on any `/api`, off-origin or failed request.
+- **Authentication is closed:** login, registration and MFA return 403 in this build; the guest identity is a local object, not a credential, and grants access to nothing.
+- **Uploads are not read:** files are checked by extension and size (1024 KB, 8 per complaint) and listed, never parsed or executed. Only bundled sample text has extraction.
+- **Nothing is filed and nothing is faked:** `submission/simulate` is refused, so no acknowledgement number can be produced by the app; the only reference shown is one the visitor types.
+- **Honest limits:** `localStorage` is readable by any script on the same origin (there is none besides ours) and is removed by *Reset demo data*; visitors are told not to enter real personal information. No regulatory-compliance claim is made.
+
 ## Dependency checks
 
 Run on 2026-12-22 against the environment this repository was developed in:

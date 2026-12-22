@@ -13,22 +13,34 @@ channel to use. Every AI-produced finding is labelled (*verified source*, *AI ge
 
 ## Live demo
 
-> **LIVE DEMO: `<add your Vercel URL here after you deploy; see docs/FREE_DEMO_DEPLOYMENT.md>`**
+> **LIVE DEMO: `<add your Vercel URL here after you deploy; see docs/VERCEL_FRONTEND_DEMO.md>`**
 >
-> No URL is listed because this repository has not been deployed by its author. The deployment files are ready and tested locally; the
-> [free deployment guide](docs/FREE_DEMO_DEPLOYMENT.md) gives the exact dashboard steps (Neon, Render, Vercel, all free plans).
+> No URL is listed because this repository has not been deployed by its author. The demo is a **static frontend only**: import the
+> repo into Vercel, set Root Directory `frontend` and the variable `VITE_DEMO_MODE=true`, press Deploy. No backend, database or API key.
+> Step by step: [docs/VERCEL_FRONTEND_DEMO.md](docs/VERCEL_FRONTEND_DEMO.md).
 
-**How a visitor uses it (3 to 5 minutes, no sign-up):**
+**Two ways to run ResolveAI, and how they differ**
 
-1. Open the site and press **Explore Live Demo**. A private guest session starts; there is no registration and no shared account.
-2. Pick a sample complaint (for example a refund refused for defective headphones; sample company, sample documents, no real personal data).
-3. Press **Start investigation** and watch the eight agents report their real state, duration and a short reasoning summary.
-4. Read the consumer-rights analysis and the routing recommendation. Sources are marked **simulated**; legal references say **needs verification**.
-5. Edit the draft, save it as a new version, and **approve** it. Nothing is submitted anywhere; the app shows how to file on the government portal yourself.
-6. Open the **tracker** and **dashboard**. **Reset demo data** restores the sample. Guest data is deleted automatically after 6 hours.
+| | **Interactive frontend demo** (the live demo above) | **Full backend-enabled app** |
+|---|---|---|
+| Hosting | Vercel Hobby, static files only | FastAPI + PostgreSQL (+ Redis, Qdrant) via Docker Compose, or the optional free Render + Neon path |
+| Agents | Output **recorded from the real backend's mock-mode workflow** and replayed on a schedule in the browser. LangGraph does **not** run in the browser | The real eight-agent LangGraph workflow, with checkpoints, parallel branches, retries and a pause for approval |
+| AI, search, OCR | None. Mock-provider output only, labelled *simulated* | Pluggable real providers (Claude / Qwen, Tavily, Google, Vision, Qdrant, Resend) behind interfaces, switched on with your keys |
+| Evidence | Bundled sample evidence has extraction computed ahead of time; **your uploads are not read** | Real parsing and OCR, deterministic extractors, consistency checks |
+| Accounts and data | Guest only; progress in this browser's `localStorage` | Registration, MFA, per-user isolation, audit log, database |
+| Filing | Guidance only. Nothing is filed and **no confirmation is ever created** | Guidance only, too: ResolveAI never submits to a government portal |
+| Enabled by | `VITE_DEMO_MODE=true` at build time | The default build (`VITE_API_BASE_URL` points at the API) |
 
-The demo runs the **real** FastAPI backend, the **real** LangGraph graph (all eight agents, conditional routing, retries, the approval interrupt) and a **real** PostgreSQL database.
-The AI text, web search and policy sources are **simulated** (deterministic mock providers) and labelled as such, so the demo costs nothing and never calls a paid API.
+**How a visitor uses the frontend demo (3 to 5 minutes, no sign-up):**
+
+1. Open the site; the **DEMO MODE** badge is visible throughout. Press **Start Interactive Demo** (pick one of five fictional scenarios, or enter your own complaint in the six-step wizard) or **Explore Sample Investigation** (opens a finished run).
+2. In the wizard, fill from a sample or type your own; use **Use sample evidence** to attach the bundled documents (the app says plainly that no OCR happens).
+3. Watch the **eight agents** on the workflow graph: status, simulated durations, dependencies; open any agent for its purpose, findings and structured result.
+4. Read the evidence findings, policy findings, consumer-rights analysis (sources *simulated*, legal pointers *need verification*) and the routing recommendation.
+5. Edit the draft, regenerate it as another type, copy it, and **approve** it. Edits are saved in the session; an amount the records cannot support blocks approval.
+6. Open the **tracker**: filing preparation, follow-up schedule, timeline. **Reset demo data** starts over.
+
+Honest limits are stated in the app itself (banner, investigation page, evidence step, tracker). Not legal advice; fictional companies only.
 
 ## Screenshots
 
@@ -48,6 +60,15 @@ Taken from the running app (local stack: PostgreSQL 16, the Render start script,
 | Resolution tracker | Dashboard |
 | ![Mobile landing](docs/screenshots/12-mobile-landing.png) | ![Mobile workspace](docs/screenshots/13-mobile-workspace.png) |
 | Mobile: landing | Mobile: workspace |
+
+**Frontend-only demo (Vercel, no backend):**
+
+| | |
+|---|---|
+| ![Frontend demo landing](docs/screenshots/14-frontend-demo-landing.png) | ![Agent workflow graph](docs/screenshots/15-frontend-demo-agent-graph.png) |
+| Landing with DEMO MODE badge and both entry points | Eight-agent workflow graph with the approval gate and the simulation disclosure |
+| ![Agent detail](docs/screenshots/16-frontend-demo-agent-detail.png) | ![Tracker](docs/screenshots/17-frontend-demo-tracker.png) |
+| One agent: purpose, dependencies, findings, structured result | Tracker: filing preparation only, no portal submission |
 
 ## Architecture
 
@@ -112,9 +133,42 @@ flowchart TD
 
 Evidence, policy and rights run **in parallel**; a non-critical agent that fails degrades the result instead of failing the run; a critical one retries and then fails visibly. The interface shows each agent as *running*, *completed*, *failed* or *skipped / waiting*, with its duration, a one-line reasoning summary (the structured result, not hidden model reasoning), and its sources. See [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md).
 
+## Evidence intelligence
+
+Documents (text, PDF, images) are parsed, and OCR runs when a document is an image. **Deterministic extractors** (not a language model) pull
+amounts, dates, order and transaction references, and refund status, then a consistency check compares them with what the consumer wrote:
+a bank credit that differs from the claimed refund, or an order number that appears differently in two documents, becomes a flagged
+*inconsistency* with the evidence it came from. Each document gets a category and a confidence, and missing evidence (for example no proof of
+the earlier contact) is listed. The drafting agent may state only what traces to these records. In the frontend demo this stage is shown from output precomputed by the same
+extractors on the bundled sample documents and is labelled that way.
+
+## Human-in-the-loop approval
+
+The workflow **pauses** at two points: when blocking information is missing (it asks you), and when a draft has passed validation (it waits for you).
+Nothing is prepared for filing until you press **Approve**, which asks for a second confirmation. A draft whose amounts or dates cannot be traced to
+your records fails validation and cannot be approved. Approval resumes the checkpointed workflow, which only then runs the Filing agent, and even then
+the result is guidance for you to act on. ResolveAI never logs into a portal, never solves a CAPTCHA and does not assume a public NCH or e-Jagriti API.
+
+## Research and RAG architecture
+
+Policy research and consumer-rights analysis are separate on purpose. **Policy research** searches for the company's own terms through a search
+provider, fetches only an allow-listed set of official sources, and stores each finding with its source, retrieval time and a verification label.
+**Consumer-rights analysis** retrieves from a curated, versioned knowledge base: documents are parsed and chunked with page and section tracking,
+embedded, stored in Qdrant, retrieved with metadata filters and re-ranked. The agent may cite only what retrieval returned, and every pointer is
+marked *needs verification*; if the knowledge base has nothing, nothing is cited (no invented sections). In mock mode (and so in the demos) embeddings are
+deterministic and the knowledge base is a small labelled demo table. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md).
+
+## The full application's LangGraph workflow
+
+The real backend compiles the graph shown above with LangGraph: a supervisor node whose `route()` and `validate()` are pure functions of the stored
+state, three research agents that run **in parallel** and write to separate state keys, conditional edges, retry with backoff for each agent, a
+PostgreSQL **checkpointer** so a paused or crashed run resumes where it stopped, cancellation, and an interrupt for approval. The frontend demo does
+not run this graph; it replays what the graph produced.
+
 ## Features
 
-* **Guest demo:** one-click, no registration, per-guest isolation, sample data, guided tour, reset, automatic expiry.
+* **Frontend-only demo:** the whole journey in the browser with no backend (`VITE_DEMO_MODE=true`), five scenarios, workflow graph and per-agent details, honest labelling of everything simulated.
+* **Backend guest demo (optional):** one-click, no registration, per-guest isolation, sample data, guided tour, reset, automatic expiry.
 * Register, log in, protected routes, optional TOTP MFA, refresh-token rotation, account deletion (regular accounts).
 * Six-step new-complaint wizard with evidence upload (text, PDF, images) and strict validation (extension, content signature, size).
 * Evidence vault: extraction of amounts, dates and references, consistency checks, missing-evidence hints, download, reprocess, delete.
@@ -128,7 +182,7 @@ Evidence, policy and rights run **in parallel**; a non-critical agent that fails
 
 React 19 · TypeScript · Vite · Tailwind · Radix-based UI components · TanStack Query · React Hook Form · Zod · Recharts · Lucide  
 FastAPI · SQLAlchemy · Alembic · PostgreSQL / SQLite · JWT · PyMuPDF · **LangGraph** (PostgreSQL checkpointer) · Celery / Redis · Qdrant  
-Docker · GitHub Actions · Pytest · Vitest · Playwright · Vercel · Render · Neon
+Docker · GitHub Actions · Pytest · Vitest · Playwright · Vercel (frontend demo) · Render + Neon (optional backend demo)
 
 ## What is simulated, and what is not verified
 
@@ -183,10 +237,16 @@ python scripts/demo_smoke.py --api-url http://localhost:8000      # 38 HTTP chec
 
 With Docker: `cp .env.example .env && docker compose up --build` (App `:5173`, API `:8000`). The compose setup is unverified; see the development guide.
 
-## Deploy the free live demo
+## Deploy the live demo
 
-Vercel (frontend) + Render (backend) + Neon (PostgreSQL), all free plans, no key needed. Files: [`render.yaml`](render.yaml), [`frontend/vercel.json`](frontend/vercel.json), [`.env.demo.example`](.env.demo.example).
-Follow **[docs/FREE_DEMO_DEPLOYMENT.md](docs/FREE_DEMO_DEPLOYMENT.md)**: 14 numbered steps, troubleshooting, expected free-tier limits and a checklist of what only you can do. Free-tier behaviour a visitor will notice: the first visit after 15 idle minutes waits up to about a minute while Render wakes (the app says so), and the Neon database resumes from sleep in about a second.
+**Frontend-only on Vercel (recommended, free, no backend):** Root Directory `frontend`, Framework Vite, Build Command `npm run build`,
+Output `dist`, environment variable `VITE_DEMO_MODE=true`. Nothing else is required (`VITE_API_BASE_URL` is not needed). Full steps,
+the exact settings table and troubleshooting: **[docs/VERCEL_FRONTEND_DEMO.md](docs/VERCEL_FRONTEND_DEMO.md)**.
+
+**Optional, with the real backend:** Vercel (frontend) + Render (backend) + Neon (PostgreSQL), all free plans, no key needed. Files:
+[`render.yaml`](render.yaml), [`.env.demo.example`](.env.demo.example). Follow [docs/FREE_DEMO_DEPLOYMENT.md](docs/FREE_DEMO_DEPLOYMENT.md). Note that the
+Content-Security-Policy in `frontend/vercel.json` allows only `'self'` for connections (the frontend demo needs nothing else), so for
+this option add your Render origin to `connect-src`. The first visit after 15 idle minutes waits up to about a minute while Render wakes.
 
 ## Example scenarios
 
@@ -231,7 +291,8 @@ What the tests prove and do not prove: [docs/TESTING_GUIDE.md](docs/TESTING_GUID
 
 | Document | Contents |
 |---|---|
-| [docs/FREE_DEMO_DEPLOYMENT.md](docs/FREE_DEMO_DEPLOYMENT.md) | **The free live demo (Vercel + Render + Neon):** the 14 dashboard steps, troubleshooting, free-tier limits, what only you can do |
+| [docs/VERCEL_FRONTEND_DEMO.md](docs/VERCEL_FRONTEND_DEMO.md) | **The frontend-only live demo (Vercel, no backend):** exact settings, how it works, what is simulated, the five scenarios, refreshing fixtures |
+| [docs/FREE_DEMO_DEPLOYMENT.md](docs/FREE_DEMO_DEPLOYMENT.md) | **Optional backend demo (Vercel + Render + Neon):** the 14 dashboard steps, troubleshooting, free-tier limits, what only you can do |
 | [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md) | **Start here before deploying:** implemented and tested / not live-tested / needs credentials / needs outside authorisation / not implemented |
 | [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) | Logs, ids, metrics, operations page, optional tracing, what is not covered |
 | [docs/SECURITY.md](docs/SECURITY.md) | Implemented controls, unverified items, known gaps, deployment checklist |

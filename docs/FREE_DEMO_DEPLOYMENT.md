@@ -1,4 +1,9 @@
-# Free live demo: deployment guide (₹0 per month)
+# Free live demo with the real backend: deployment guide (₹0 per month)
+
+> **Optional path.** For a public demo that needs no backend at all (recommended for a portfolio), use the frontend-only demo:
+> [VERCEL_FRONTEND_DEMO.md](VERCEL_FRONTEND_DEMO.md). This guide is for running the *real* FastAPI + LangGraph + PostgreSQL stack for free. The
+> Content-Security-Policy in `frontend/vercel.json` is now `connect-src 'self'` (the frontend demo needs nothing else), so when you use this path add your Render origin
+> (for example `https://resolveai-api.onrender.com`) to `connect-src` before you deploy the frontend.
 
 This puts ResolveAI on the internet as a real full-stack app that anyone can try without signing up:
 
