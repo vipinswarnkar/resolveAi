@@ -112,6 +112,14 @@ class VectorStore(ABC):
         filters: dict[str, Any] | None = None,
     ) -> list[VectorHit]: ...
 
+    def delete(self, collection: str, filters: dict[str, Any]) -> None:
+        """Delete every point whose payload matches ``filters`` (used to replace a re-ingested document)."""
+        raise NotImplementedError(f"{self.name} does not support delete")
+
+    def count(self, collection: str) -> int:
+        """Number of points in the collection; 0 if it does not exist."""
+        raise NotImplementedError(f"{self.name} does not support count")
+
 
 # ---------------------------------------------------------------- Government
 class SubmissionPreparation(BaseModel):

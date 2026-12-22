@@ -1,5 +1,9 @@
 """Curated Indian consumer-protection knowledge base.
 
+DEMO / MOCK MODE ONLY. In real mode (MOCK_MODE=false) the Rights agent does NOT read this table: it retrieves
+from official documents the operator ingests (see ``app/rag`` and ``knowledge/README.md``). These entries were
+written from model memory in Phase 1 and have never been checked against the official text.
+
 IMPORTANT: Entries are *pointers*, written in neutral wording. They are NOT a substitute for the
 official text. Each entry is therefore marked ``needs_verification`` until a human verifies it
 against the official source (India Code / Department of Consumer Affairs). The system never

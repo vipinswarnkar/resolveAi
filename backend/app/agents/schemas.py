@@ -197,6 +197,12 @@ class RightFinding(BaseModel):
     verification_status: Verification = "needs_verification"
     confidence: float = Field(ge=0, le=1, default=0.5)
     kb_id: str
+    # RAG provenance (Phase 2; absent for the mock demo index): the verbatim passage and where it came from.
+    excerpt: str | None = None
+    section_ref: str | None = None
+    page: int | None = None
+    last_verified: str | None = None
+    notes: list[str] = []
 
 
 class RightsLLMItem(BaseModel):

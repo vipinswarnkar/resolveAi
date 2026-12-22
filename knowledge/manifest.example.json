@@ -1,0 +1,19 @@
+{
+  "documents": [
+    {
+      "file": "example-act.pdf",
+      "doc_id": "example-act",
+      "title": "TITLE AS PRINTED ON THE DOCUMENT",
+      "instrument": "NAME OF THE ACT OR RULES AS PRINTED",
+      "source_url": "https://example.invalid/replace-with-the-official-url",
+      "document_type": "statute",
+      "jurisdiction": "IN",
+      "authority": "official",
+      "publication_date": null,
+      "last_verified_date": "2000-01-01",
+      "verified_by": "YOUR NAME",
+      "categories": ["all"],
+      "ecommerce_only": false
+    }
+  ]
+}

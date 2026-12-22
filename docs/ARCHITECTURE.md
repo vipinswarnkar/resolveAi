@@ -157,3 +157,11 @@ attempts included. Non-retryable provider errors (`retryable=False`, e.g. bad cr
 once. The Supervisor remains deterministic for routing and validation; after validation it requests an optional
 briefing that is checked against the state (amounts, legal references, outcome promises) and replaced by a
 deterministic note if it fails the check or the provider is unavailable. See `INTEGRATION_GUIDE.md`.
+
+## Legal knowledge base (Phase 2, Stage 5)
+
+`app/rag` holds ingestion (`ingest.py`), deterministic chunking with page/section tracking (`chunking.py`), filtered
+retrieval and citation checks (`retrieve.py`) and evaluation (`evaluate.py`). The Rights agent switches on
+`embeddings.is_simulated`: mock embeddings use the labelled demo table, real embeddings use the ingested Qdrant
+collection only. The package contains no legal content; see `INTEGRATION_GUIDE.md` and `knowledge/README.md`.
+

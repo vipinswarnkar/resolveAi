@@ -7,6 +7,8 @@ from app.agents.schemas import (
     SourceRef,
 )
 from app.agents.tools.knowledge import KnowledgeBase
+from app.core.config import get_settings
+from app.rag.retrieve import Retriever, build_context, verification_age_days
 
 
 class ConsumerRightsAgent(BaseAgent[RightsAgentInput, ConsumerRightsResearch]):
@@ -25,6 +27,8 @@ class ConsumerRightsAgent(BaseAgent[RightsAgentInput, ConsumerRightsResearch]):
     critical = False
 
     def run(self, inp: RightsAgentInput, ctx: AgentContext) -> ConsumerRightsResearch:
+        if not ctx.embeddings.is_simulated:
+            return self._run_rag(inp, ctx)  # real mode: ingested official documents only, never the demo table
         p = inp.profile
         kb = KnowledgeBase(ctx.embeddings, ctx.vector_store)
         query = f"{p.category.replace('_', ' ')} {p.summary}"
@@ -75,6 +79,70 @@ class ConsumerRightsAgent(BaseAgent[RightsAgentInput, ConsumerRightsResearch]):
             findings=findings, uncertainties=list(dict.fromkeys(uncertainties)),
             verification_status="needs_verification",
         )
+
+    # ------------------------------------------------------------------ real mode (RAG)
+    def _run_rag(self, inp: RightsAgentInput, ctx: AgentContext) -> ConsumerRightsResearch:
+        cfg, p = get_settings(), inp.profile
+        retriever = Retriever(ctx.embeddings, ctx.vector_store, collection=cfg.rag_collection)
+        passages = retriever.search(
+            f"{p.category.replace('_', ' ')} {p.summary}", categories=[p.category],
+            jurisdiction=cfg.rag_jurisdiction or None, is_ecommerce=p.is_ecommerce,
+            top_k=cfg.rag_top_k, min_score=cfg.rag_min_score)
+        if not passages:
+            return ConsumerRightsResearch(
+                uncertainties=["No legal documents matched. Either the legal knowledge base has not been loaded "
+                               "(see knowledge/README.md) or nothing relevant was found. No legal provisions are "
+                               "suggested; check the official texts manually."],
+                verification_status="needs_verification")
+        context, used = build_context(passages)
+        by_id = {x.chunk_id: x for x in used}
+        llm = ctx.llm.complete_structured(
+            task="rights", system=self.system_prompt(),
+            prompt="Candidate passages (verbatim from official documents):\n" + "\n".join(
+                f"- {x.chunk_id}: {x.citation}: {x.text[:900]}" for x in used) + f"\n\nComplaint: {p.summary}",
+            schema=RightsLLMOutput,
+            context={"category": p.category, "company": p.company,
+                     "candidates": [{"kb_id": x.chunk_id, "title": x.title, "provision": x.citation,
+                                     "summary": x.text[:300]} for x in used], "rag_context": context})
+        findings: list[RightFinding] = []
+        seen: set[str] = set()
+        for item in llm.items:
+            x = by_id.get(item.kb_id)
+            if x is None or x.chunk_id in seen:  # an id we did not retrieve is dropped, never "repaired"
+                continue
+            seen.add(x.chunk_id)
+            notes: list[str] = []
+            age = verification_age_days(x, ctx.today)
+            fresh = age <= cfg.rag_max_verification_age_days
+            if not fresh:
+                notes.append(f"This document was last verified {age} days ago. Re-verify it against the official text.")
+            if x.authority != "official":
+                notes.append("This is not an official publication of the issuing body. Verify against the official text.")
+            if x.publication_date is None:
+                notes.append("The document's publication date was not recorded; check it is the current version.")
+            status = "verified_source" if (x.authority == "official" and fresh) else "needs_verification"
+            conf = round(min(1.0, max(0.0, x.score)), 2)
+            findings.append(RightFinding(
+                concept=x.section_ref or x.title, provision=x.citation, instrument=x.instrument,
+                why_it_may_apply=item.why_it_may_apply, limitations=item.limitations,
+                source=SourceRef(title=x.citation, url=x.source_url, source_type="legal",
+                                 verification_status=status, confidence=conf,
+                                 source_class="official" if x.authority == "official" else "secondary",
+                                 published=x.publication_date.isoformat() if x.publication_date else None,
+                                 excerpt=x.text),
+                verification_status=status, confidence=conf, kb_id=x.chunk_id, excerpt=x.text,
+                section_ref=x.section_ref, page=x.page, last_verified=x.last_verified_date.isoformat(),
+                notes=notes))
+        uncertainties = list(llm.uncertainties)
+        if not findings:
+            uncertainties.append("Passages were retrieved but none was selected as relevant. No legal provisions "
+                                 "are suggested.")
+        uncertainties.append("Whether a provision applies depends on facts that only a Commission can decide. "
+                             "This is not legal advice.")
+        return ConsumerRightsResearch(
+            findings=findings, uncertainties=list(dict.fromkeys(uncertainties)),
+            verification_status="verified_source" if findings and all(
+                f.verification_status == "verified_source" for f in findings) else "needs_verification")
 
     def fallback(self, error: str) -> ConsumerRightsResearch:
         return ConsumerRightsResearch(

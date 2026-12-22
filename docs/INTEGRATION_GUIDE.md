@@ -166,3 +166,26 @@ against a live call.
 | Failures | Some searches failing -> reported in `warnings`. **All** failing -> the agent raises and is shown as degraded; it does not fall back to mock data. No results -> an explicit "no policy documents found" finding list, never filler. |
 
 Tests: `backend/tests/test_search_grounding.py`.
+
+## Legal knowledge base: RAG with Qdrant (Stage 5)
+
+**Status:** ingestion, chunking, retrieval, filters, citation checks, evaluation, the embedding adapter and the Qdrant
+adapter are implemented and tested with a deterministic test embedding, an in-process fake of Qdrant's REST API and a
+**fictional** test corpus. **Not verified:** a real Qdrant server, a real embedding model, and retrieval quality on
+real legal documents. **The repository contains no legal text and the knowledge base is empty until an operator
+ingests documents.**
+
+| Concern | Behaviour |
+|---|---|
+| Source of truth | Documents the operator supplies in `knowledge/` with a manifest (`source_url`, `document_type`, `jurisdiction`, `authority`, `publication_date`, `last_verified_date`, `verified_by`, `categories`). Nothing is generated or summarised into the index. |
+| Real mode vs mock mode | `MOCK_MODE=false`: the Rights agent retrieves only from the ingested collection. If it is empty the agent suggests **no** provisions and says why. The 16-entry hand-written table is used **only** in mock mode and is labelled unverified. |
+| Chunking | Paragraph-packed, up to `RAG_CHUNK_CHARS`, with `RAG_CHUNK_OVERLAP`. A new heading (`Section 5`, `Rule 4`, `Regulation 3`, `Article 12`, numbered clauses) always starts a new chunk. `section_ref` is set only if the heading text literally appears; `page` comes from the PDF page. |
+| Metadata on every chunk | title, instrument, source URL, publication date, last verified date, verified by, document type, jurisdiction, authority, categories, ecommerce flag, section reference, page. A point missing provenance is never returned. |
+| Filters | jurisdiction (`RAG_JURISDICTION`), complaint category (plus `all`), e-commerce-only documents excluded for non-e-commerce complaints, optional document type and authority. Applied in Qdrant (keyword payload indexes created with the collection). |
+| Citations | The LLM may select only retrieved chunk ids; others are dropped. The finding's `excerpt` is the stored chunk text verbatim, with source URL, section and page. `check_citations` validates `[n]` markers against the retrieved set. |
+| `verified_source` means | the document's `authority` is `official` and `last_verified_date` is within `RAG_MAX_VERIFICATION_AGE_DAYS`. It records provenance, not legal correctness or that the provision applies. |
+| Embedding model change | The collection's vector size is compared on every upsert/query and a mismatch is refused: re-ingest into a new `RAG_COLLECTION`. |
+| Evaluation | `python scripts/eval_retrieval.py knowledge/eval.json` reports hit@k and MRR for a labelled question set you write. |
+
+Operator steps are in `knowledge/README.md`.
+

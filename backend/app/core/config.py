@@ -87,6 +87,17 @@ class Settings(BaseSettings):
     embedding_api_key: str = ""
     embedding_base_url: str = ""
     embedding_model: str = ""
+    # RAG (Stage 5)
+    rag_collection: str = "legal_documents"
+    rag_jurisdiction: str = "IN"            # documents must carry this jurisdiction; empty disables the filter
+    rag_top_k: int = 6
+    rag_min_score: float = 0.0              # similarity floor; scores depend on the embedding model, tune with the eval script
+    rag_chunk_chars: int = 1200
+    rag_chunk_overlap: int = 150
+    rag_max_verification_age_days: int = 365  # a document last verified longer ago than this is flagged for re-verification
+    embedding_batch_size: int = 64
+    vector_timeout_seconds: float = 30.0
+    vector_max_retries: int = 2
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: str = ""
     smtp_host: str = ""

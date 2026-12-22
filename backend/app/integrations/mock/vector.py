@@ -44,6 +44,11 @@ class InMemoryVectorStore(VectorStore):
     def count(self, collection: str) -> int:
         return len(self._data.get(collection, {}))
 
+    def delete(self, collection, filters):
+        col = self._data.get(collection, {})
+        for id_ in [i for i, (_, payload) in col.items() if self._match(payload, filters)]:
+            del col[id_]
+
     @staticmethod
     def _match(payload: dict[str, Any], filters: dict[str, Any] | None) -> bool:
         if not filters:

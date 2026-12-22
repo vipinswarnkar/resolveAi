@@ -6,7 +6,6 @@ key) or the response body. **Neither adapter has been run against the live servi
 transport. Results are returned exactly as the provider gave them: no URL, title, date or excerpt is ever filled in.
 """
 
-import logging
 import time
 from datetime import datetime, timezone
 from typing import Any
@@ -14,83 +13,24 @@ from typing import Any
 import httpx
 
 from app.core.config import Settings
-from app.core.errors import (
-    ProviderAuthError, ProviderBadRequestError, ProviderConfigurationError, ProviderError,
-    ProviderOutputError, ProviderRateLimitError, ProviderTimeoutError,
-)
-from app.integrations import usage
+from app.core.errors import ProviderConfigurationError, ProviderError, ProviderOutputError, ProviderRateLimitError
 from app.integrations.base import SearchProvider, SearchResult
+from app.integrations.real._http import RetryingHttp
 from app.integrations.sourcing import csv_domains
 
-logger = logging.getLogger("resolveai.search")
-_MAX_RETRY_AFTER = 10.0
 
+class _HttpSearch(RetryingHttp, SearchProvider):
+    kind = "search"
 
-class _HttpSearch(SearchProvider):
     def __init__(self, s: Settings, client: httpx.Client | None = None, sleep=time.sleep) -> None:
-        self._timeout = s.search_timeout_seconds
-        self._retries = max(0, s.search_max_retries)
-        self._client = client or httpx.Client()
-        self._sleep = sleep
+        self._init_http(timeout=s.search_timeout_seconds, retries=s.search_max_retries, client=client, sleep=sleep)
         self._blocked = csv_domains(s.search_blocked_domains)
 
-    def _call(self, method: str, url: str, **kw: Any) -> dict[str, Any]:
-        started = time.monotonic()
-        err: str | None = None
-        try:
-            return self._call_with_retries(method, url, **kw)
-        except ProviderError as exc:
-            err = type(exc).__name__
-            raise
-        finally:
-            usage.record(usage.ProviderCall(
-                kind="search", task="search", provider=self.name, model=None,
-                latency_ms=int((time.monotonic() - started) * 1000), ok=err is None, error_type=err))
-
-    def _call_with_retries(self, method: str, url: str, **kw: Any) -> dict[str, Any]:
-        last: ProviderError | None = None
-        for attempt in range(self._retries + 1):
-            delay = 0.5 * (2 ** attempt)
-            try:
-                r = self._client.request(method, url, timeout=self._timeout, **kw)
-            except httpx.TimeoutException:
-                last = ProviderTimeoutError(f"{self.name} search timed out.")
-            except httpx.TransportError as exc:  # message omitted on purpose: it can contain the URL
-                last = ProviderError(f"{self.name} search could not connect ({type(exc).__name__}).")
-            else:
-                if r.status_code < 400:
-                    try:
-                        body = r.json()
-                    except ValueError as exc:
-                        raise ProviderOutputError(f"{self.name} returned a response that is not JSON.") from exc
-                    if not isinstance(body, dict):
-                        raise ProviderOutputError(f"{self.name} returned an unexpected response shape.")
-                    return body
-                last = self._error_for(r)
-                if not last.retryable:
-                    raise last
-                ra = r.headers.get("retry-after")
-                if ra:
-                    try:
-                        delay = min(float(ra), _MAX_RETRY_AFTER)
-                    except ValueError:
-                        pass
-            if attempt < self._retries:
-                logger.warning("search_retry provider=%s attempt=%d reason=%s", self.name, attempt + 1,
-                               type(last).__name__)
-                self._sleep(delay)
-        assert last is not None
-        raise last
-
-    def _error_for(self, r: httpx.Response) -> ProviderError:
-        c = r.status_code
-        if c in (401, 403):
-            return ProviderAuthError(f"{self.name} rejected the credentials (HTTP {c}). Check the API key.")
-        if c == 429:
-            return ProviderRateLimitError(f"{self.name} rate limit or quota exceeded (HTTP 429).")
-        if c in (400, 404, 422):
-            return ProviderBadRequestError(f"{self.name} rejected the request (HTTP {c}).")
-        return ProviderError(f"{self.name} returned HTTP {c}.")
+    def _call(self, method: str, url: str, **kw: Any) -> dict[str, Any]:  # type: ignore[override]
+        body = super()._call(method, url, task="search", **kw)
+        if not isinstance(body, dict):
+            raise ProviderOutputError(f"{self.name} returned an unexpected response shape.")
+        return body
 
 
 class TavilySearchProvider(_HttpSearch):
