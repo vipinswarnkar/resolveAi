@@ -7,13 +7,17 @@ last full run recorded in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md); they were 
 
 | Suite | Command (from the repo root) | Needs | Last recorded result |
 |---|---|---|---|
-| Backend, SQLite | `cd backend && .venv/bin/pytest -q -p no:cacheprovider` | nothing (mock providers, SQLite, in-process queue) | 572 passed, 1 skipped |
+| Backend, SQLite | `cd backend && .venv/bin/pytest -q -p no:cacheprovider` | nothing (mock providers, SQLite, in-process queue) | 594 passed, 1 skipped |
 | Backend, PostgreSQL 16 | `TEST_DATABASE_URL=postgresql+psycopg://u:p@host:5432/db TEST_CHECKPOINT_BACKEND=postgres pytest -q -p no:cacheprovider` | a **throwaway** database (it is dropped and recreated per test) | 572 passed, 1 skipped (PostgreSQL 16 with the Postgres checkpointer) |
 | Backend lint | `cd backend && ruff check app tests tests_live migrations scripts` | | all checks passed |
-| Frontend unit and component | `cd frontend && npm test` | | 115 passed (16 files) |
+| Frontend unit and component | `cd frontend && npm test` | | 131 passed (17 files) |
 | Frontend accessibility | included in `npm test` (`src/a11y.test.tsx`, axe-core on 9 screens) | | included above |
 | Frontend types / lint / build | `npm run typecheck && npm run lint && npm run build` | | tsc clean; ESLint 0 errors, 4 warnings; build OK; `npm audit` 0 vulnerabilities |
 | End to end | `cd frontend && npm run e2e` (see §3) | a running mock-mode API + dev server, Chrome or Playwright's Chromium | 2 passed (Chrome, mock-mode stack) |
+| **Demo**: HTTP smoke test | `cd backend && python scripts/demo_smoke.py --api-url http://localhost:8000 [--frontend-origin ...]` | a running API with `DEMO_MODE=true` (PostgreSQL for the full check) | all checks PASS on PostgreSQL 16 through `scripts/start.sh`; also covers CORS, isolation, reset, admin refusal |
+| **Demo**: browser journey | `cd frontend && E2E_DEMO=1 E2E_BASE_URL=<built frontend> npx playwright test e2e/demo.spec.ts` | demo-mode API + `npm run build && npm run preview`; set `SCREENSHOT_DIR` to save screenshots | 3 passed (guest journey with approval and reset, refresh on every route and admin bounce, 375 px mobile); zero page errors, console errors or failed API calls |
+| **Demo**: deployment files | `cd backend && python scripts/check_deploy_config.py` | nothing | all checks pass (render.yaml, vercel.json, start.sh, env templates; loads the Render environment through the real Settings guards) |
+| **Demo**: bundle scan | `cd frontend && npm run build && npm run check:bundle` | nothing | OK; also fails on a build pointing at localhost and on a key-like string (negative-tested) |
 | Backup → restore round trip | `scripts/test_backup_restore.sh` | PostgreSQL client tools and a reachable server (`PG*` variables) | "backup/restore round trip: OK" (PostgreSQL 16) |
 | Workflow syntax | `actionlint` | the `actionlint` binary | clean |
 | Shell scripts | `shellcheck scripts/*.sh` | `shellcheck` | clean |

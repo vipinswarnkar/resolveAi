@@ -73,6 +73,17 @@ access. "Not verified" means written to the vendor's or protocol's documentation
 * **A security review, threat model sign-off, penetration test, or any regulatory assessment.** None has been done, so no
   compliance claim is made.
 
+## The public demo (`DEMO_MODE=true`)
+
+A demo deployment is public and anonymous, so it is configured to hold nothing that matters. Implemented and tested (`backend/tests/test_demo.py`, `scripts/demo_smoke.py`):
+
+- Every visitor is a separate guest user with a random, unusable password; guests cannot log in again, change a password, delete the account, reach `/admin`, or read another user's data (owner-scoped queries, tested across complaints, evidence and investigations).
+- There is no administrator in demo mode (`ADMIN_EMAILS` must be empty, otherwise the app refuses to start) and no shared account; registration is closed.
+- Abuse limits: sign-ups per address per hour, a global hourly sign-up ceiling (does not depend on the client address, which matters behind a shared proxy), an active-guest cap, per-guest caps on complaints, evidence and investigations, upload size limit, reset rate limit. Guests expire (default 6 hours) and everything under them, including stored files and workflow checkpoints, is purged.
+- Startup refuses unsafe combinations: demo with real providers, demo with open registration in production, weak JWT secrets in production.
+- The guest access token is kept in `localStorage` and the refresh cookie is off, because the frontend and the API are on different sites. That is acceptable for fictional sample data; never enter real personal data in the demo (the banner says so). A real deployment uses the HttpOnly cookie mode.
+- Not verified: the per-address limit behind Render's real proxy (the client address it forwards could be shared); the free host's TLS and headers; no independent review.
+
 ## Dependency checks
 
 Run on 2026-12-22 against the environment this repository was developed in:

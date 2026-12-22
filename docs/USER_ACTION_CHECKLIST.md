@@ -6,6 +6,19 @@ remains. Nothing below can be settled by more code in this repository. Work top 
 Legend: **[K]** needs a credential or key · **[A]** needs an account, server or access · **[D]** needs a decision or approval ·
 **[V]** needs real-world verification (run it, look at the result).
 
+## 0. The free live demo (no spending, no keys)
+
+The whole demo deployment is prepared; the only thing missing is your accounts. Follow [FREE_DEMO_DEPLOYMENT.md](FREE_DEMO_DEPLOYMENT.md) (14 steps; its last section is the checklist).
+
+| | Task | How |
+|---|---|---|
+| [A] | Neon project, direct connection string | Steps 1 and 2 |
+| [A] | Render Blueprint service on the **Free** plan with `DATABASE_URL` and `CORS_ORIGINS` | Steps 3 to 8 |
+| [A] | Vercel project (Root Directory `frontend`) with `VITE_API_BASE_URL` | Steps 9 to 11 |
+| [D] | Put the real Vercel address into Render's `CORS_ORIGINS` | Step 12 |
+| [V] | Open it in a private window, finish the guided tour, run `scripts/demo_smoke.py` against the live API | Steps 13 and 14 |
+| [D] | Add the live URL to the README's LIVE DEMO line and your résumé | The README has a placeholder on purpose |
+
 ## 1. First contact with reality (no spending yet)
 
 | | Task | How |

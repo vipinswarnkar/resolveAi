@@ -98,3 +98,31 @@ A second pass by a reviewer who did not trust the earlier reports: a fresh clone
 **Not fixed, by decision** (see PRODUCTION_READINESS.md): four React-Compiler advisory lint warnings; the app does not require an
 approved draft before the user records a filing they made themselves (it records the user's own action; nothing is submitted);
 the PDF cannot render Indian scripts until a Unicode font is bundled.
+
+---
+
+## Phase 5: free live demo and showcase
+
+Goal: a public, zero-cost demo that a recruiter can use without signing up, on Vercel Hobby (frontend), Render Free (backend) and
+Neon Free (PostgreSQL), without removing any production capability. **Nothing has been deployed**; every item below was run locally.
+
+**Built**
+- `DEMO_MODE` (requires `MOCK_MODE=true`, no admin e-mail, no open registration in production): guest sessions (`POST /api/v1/demo/session`), per-guest isolation, sample scenarios, reset, automatic expiry and purge (including files and workflow checkpoints), per-address and global hourly sign-up ceilings, an active-guest cap, per-guest caps (complaints, evidence, investigations, upload size). Migration `0007` (`users.is_demo`, `users.demo_expires_at`, `stored_files`).
+- `STORAGE_BACKEND=database`: evidence in PostgreSQL, because Render's disk is ephemeral. PostgreSQL checkpoints for the LangGraph workflow, so a run waiting for approval survives a restart.
+- Small connection pools and pre-ping for Neon's scale-to-zero; pooled and direct Neon strings both work; `postgres://` is rewritten for psycopg.
+- Frontend: `Explore Live Demo`, guided tour whose steps tick from persisted server state, guest banner with reset and expiry, a "waking the server" notice, "skipped/waiting" and duration display on the agent pipeline, `VITE_API_BASE_URL`, `vercel.json` (SPA rewrite, CSP and security headers).
+- Deployment: `render.yaml`, `backend/scripts/start.sh` (migrate, then serve on `$PORT`), `.env.demo.example` (variable groups A to F), `.github/workflows/demo.yml`, an optional `demo-keepalive.yml` (off until a repository variable is set), `docs/FREE_DEMO_DEPLOYMENT.md`.
+- Checks: `scripts/demo_smoke.py` (HTTP, works against a live URL), `scripts/check_deploy_config.py`, `frontend/scripts/check-bundle.mjs`, Playwright `e2e/demo.spec.ts`.
+
+**Defects found by running the browser journey, and fixed**
+
+| Defect | Fix |
+|---|---|
+| After approval the "How to file" panel never appeared: the filing agent finishes in the background and the submission was not refetched | `useInvestigation` now refetches the complaint's dependent data when a running/pending investigation turns final (with a regression test; an early version of the fix looped forever and was caught by running it) |
+| The investigation page polled `/investigation/events` before any investigation existed, producing a 404 on every first visit | The events query is disabled until the investigation exists |
+| "Leave demo" ended on `/login` because the protected-route redirect won the race | A full page load to `/` after clearing the session |
+| `/demo` had no reset control (it sits outside the app shell) | The guest banner is shown there too |
+
+**Run, with results:** backend 594 passed / 1 skipped (SQLite); `tests/test_demo.py` 22 passed on PostgreSQL 16; frontend 131 passed; ESLint 0 errors; tsc clean; Playwright demo journey 3/3; `demo_smoke.py` all PASS on PostgreSQL 16 through `start.sh` (about 185 MB resident after a full journey; limit 512 MB); restart with a workflow awaiting approval, then approval to completion; expiry purge emptied users, files, complaints and checkpoints; `check_deploy_config.py` and the bundle scan pass; `actionlint` and `shellcheck` clean.
+
+**Not run:** any real Render, Neon or Vercel deploy; Docker image builds; the new GitHub Actions workflows on a real runner; behaviour behind Render's real proxy headers; Neon cold-start timing; the live-provider suite.
