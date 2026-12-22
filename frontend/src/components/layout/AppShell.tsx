@@ -61,7 +61,12 @@ export function AppShell() {
             <Activity className="size-3.5" aria-hidden /> Operations
           </NavLink>
         )}
-        <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => { const guest = user?.is_demo; logout(); nav(guest ? "/" : "/login"); }}>
+        <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => {
+          logout();
+          // A guest goes back to the public landing page. A full page load also guarantees nothing of the guest's session
+          // is left in memory, and avoids the protected-route redirect to /login that a state change would trigger first.
+          if (user?.is_demo) window.location.assign("/"); else nav("/login");
+        }}>
           <LogOut /> {user?.is_demo ? "Leave demo" : "Sign out"}
         </Button>
       </div>

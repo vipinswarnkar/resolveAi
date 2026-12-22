@@ -15,7 +15,7 @@ export function timeLeft(expires: string | null | undefined, now = Date.now()): 
   return mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`;
 }
 
-export function DemoBanner() {
+export function DemoBanner({ hideTour = false }: { hideTour?: boolean }) {
   const { user } = useAuth();
   const reset = useResetDemo();
   const nav = useNavigate();
@@ -42,7 +42,7 @@ export function DemoBanner() {
           <strong>Live demo (guest).</strong> The agents and the workflow are real; the AI, web search and portal guidance are
           simulated and labelled. Sample data only: do not enter real personal information.{left ? ` Your data is deleted in ${left}.` : ""}
         </span>
-        <Button asChild size="sm" variant="outline"><Link to="/demo"><Compass />Guided tour</Link></Button>
+        {!hideTour && <Button asChild size="sm" variant="outline"><Link to="/demo"><Compass />Guided tour</Link></Button>}
         <Button size="sm" variant="outline" onClick={doReset} loading={reset.isPending}><RotateCcw />Reset demo data</Button>
       </div>
       {error && <p role="alert" className="mt-1 text-bad-600">{error}</p>}

@@ -26,11 +26,11 @@ export const qk = {
 };
 
 /** Everything that can change when the workflow moves or the user acts on a complaint. */
-export function invalidateComplaint(qc: QueryClient, id: string) {
+export function invalidateComplaint(qc: QueryClient, id: string, { except }: { except?: readonly unknown[] } = {}) {
   for (const key of [
     qk.complaint(id), qk.timeline(id), qk.investigation(id), qk.events(id), qk.draft(id), qk.drafts(id),
     qk.submission(id), qk.tracker(id), qk.followUps(id), qk.evidence(id), qk.vault, qk.dashboard, ["complaints"],
-  ]) qc.invalidateQueries({ queryKey: key });
+  ]) if (!except || JSON.stringify(key) !== JSON.stringify(except)) qc.invalidateQueries({ queryKey: key });
 }
 
 const notFoundAsNull = async <T,>(p: Promise<T>): Promise<T | null> => {
@@ -141,14 +141,29 @@ export function useEvidenceActions() {
 }
 
 /* --------------------------------------------------------- investigation */
-export const useInvestigation = (complaintId: string) =>
-  useQuery({
+const RUNNING = ["pending", "running"];
+
+export function useInvestigation(complaintId: string) {
+  const qc = useQueryClient();
+  return useQuery({
     queryKey: qk.investigation(complaintId),
-    queryFn: () => notFoundAsNull(api<Investigation>(`/complaints/${complaintId}/investigation`)),
+    queryFn: async () => {
+      const before = qc.getQueryData<Investigation | null>(qk.investigation(complaintId));
+      const now = await notFoundAsNull(api<Investigation>(`/complaints/${complaintId}/investigation`));
+      // The workflow runs in the background. When it stops (for example the filing package right after an approval), what it
+      // wrote (draft, submission, tracker, timeline) appeared after those queries last ran, so they must be fetched again.
+      if (before && now && RUNNING.includes(before.workflow_status) && !RUNNING.includes(now.workflow_status)) {
+        // Not the investigation itself: it is being refreshed right now, and invalidating it from inside its own fetch
+        // would start another fetch that still sees the old status, forever.
+        invalidateComplaint(qc, complaintId, { except: qk.investigation(complaintId) });
+      }
+      return now;
+    },
     enabled: !!complaintId,
     // Poll the real server state while the workflow is executing.
-    refetchInterval: (q) => (q.state.data && ["pending", "running"].includes(q.state.data.workflow_status) ? 2000 : false),
+    refetchInterval: (q) => (q.state.data && RUNNING.includes(q.state.data.workflow_status) ? 2000 : false),
   });
+}
 
 export function useStartInvestigation(complaintId: string) {
   const qc = useQueryClient();
@@ -194,13 +209,13 @@ export interface LiveEvents {
  * records them; the interval only runs while the workflow is pending or running. Nothing here is simulated
  * on the client - every row shown comes from the API.
  */
-export function useInvestigationEvents(complaintId: string, active: boolean) {
+export function useInvestigationEvents(complaintId: string, active: boolean, enabled = true) {
   const store = useRef<{ id: string; events: InvestigationEvent[] }>({ id: complaintId, events: [] });
   if (store.current.id !== complaintId) store.current = { id: complaintId, events: [] };
 
   const query = useQuery({
     queryKey: qk.events(complaintId),
-    enabled: !!complaintId,
+    enabled: !!complaintId && enabled,   // before an investigation exists the endpoint answers 404: do not ask
     queryFn: async (): Promise<LiveEvents> => {
       const s = store.current;
       const last = s.events.length ? s.events[s.events.length - 1].id : 0;

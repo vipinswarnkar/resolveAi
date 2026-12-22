@@ -55,7 +55,7 @@ export function InvestigationPage() {
   const complaint = useComplaint(id);
   const inv = useInvestigation(id);
   const running = !!inv.data && ["pending", "running"].includes(inv.data.workflow_status);
-  const live = useInvestigationEvents(id, running);
+  const live = useInvestigationEvents(id, running, !!inv.data);
   const start = useStartInvestigation(id);
   const cancel = useCancelInvestigation(id);
   const resume = useResumeInvestigation(id);

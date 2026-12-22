@@ -1,6 +1,6 @@
 import type { AuthResponse } from "./types";
 
-const BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+const BASE = ((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "").trim().replace(/\/+$/, ""); // a trailing slash would give //api/v1
 const API = `${BASE}/api/v1`;
 const ACCESS = "resolveai.access";
 const REFRESH = "resolveai.refresh";

@@ -2,7 +2,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { BuilderPage } from "./Builder";
-import { USER, complaint, investigation, mockApi, renderApp, signIn } from "@/test/utils";
+import { USER, complaint, eventsPage, investigation, mockApi, renderApp, signIn } from "@/test/utils";
 
 const draft = (over = {}) => ({
   id: "d1", complaint_id: "c1", version: 1, draft_type: "company_complaint", content: "Subject: Complaint about Acme Electronics Pvt Ltd\n\nI request a refund of Rs 4,999.00.",
@@ -82,4 +82,28 @@ describe("complaint builder", () => {
     expect(await screen.findByText("No draft yet")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Generate draft" })).toBeInTheDocument();
   });
+});
+
+describe("after approval the filing package appears without a reload", () => {
+  it("re-fetches the submission when the background workflow finishes", async () => {
+    signIn();
+    let phase: "running" | "completed" = "running";
+    const approved = { id: "d1", complaint_id: "c1", version: 1, draft_type: "company_grievance", content: "Dear Sir", origin: "ai", validation_status: "pass", validation_warnings: [], references: {}, approved_at: "2026-02-01T10:05:00", created_at: "2026-02-01T10:00:00" };
+    const submission = { id: "s1", status: "prepared", channel: "company_support", reference_number: null, submission_date: null, preparation: { steps: ["Email the grievance officer"] }, is_simulated: true };
+    mockApi({
+      "GET /api/v1/auth/me": USER,
+      "GET /api/v1/complaints/c1": complaint({ status: "investigating" }),
+      "GET /api/v1/complaints/c1/draft": approved,
+      "GET /api/v1/complaints/c1/drafts": [approved],
+      "GET /api/v1/complaints/c1/investigation": () => ({ json: investigation({ workflow_status: phase }) }),
+      "GET /api/v1/complaints/c1/investigation/events": eventsPage("running"),
+      // the filing agent has not written the submission yet while the workflow is still running
+      "GET /api/v1/complaints/c1/submission": () => (phase === "completed" ? { json: submission } : { status: 404, json: { error: { code: "not_found", message: "none" } } }),
+    });
+    renderApp(<BuilderPage />, { url: "/complaints/c1/builder", path: "/complaints/:id/builder" });
+    await screen.findByText(/This version is approved and locked/);
+    expect(screen.queryByText(/How to file:/)).not.toBeInTheDocument();
+    phase = "completed";   // the background worker finishes; the page is still polling the investigation
+    expect(await screen.findByText(/How to file:/, {}, { timeout: 6000 })).toBeInTheDocument();
+  }, 15000);
 });

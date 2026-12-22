@@ -5,6 +5,7 @@ import { ApiError } from "@/api/client";
 import { useDemoInfo, useServerWake, type DemoScenario } from "@/api/demo";
 import { useComplaints, useDraft, useInvestigation } from "@/api/hooks";
 import { useAuth } from "@/auth/AuthContext";
+import { DemoBanner } from "@/components/layout/DemoBanner";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -197,6 +198,7 @@ export function DemoPage() {
           </nav>
         </div>
       </header>
+      <DemoBanner hideTour />
       <main className="mx-auto max-w-5xl space-y-6 px-5 py-10">
         <div className="space-y-2">
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-white px-3 py-1 text-xs font-medium text-accent-700"><Compass className="size-3.5" aria-hidden />Live demo</p>
