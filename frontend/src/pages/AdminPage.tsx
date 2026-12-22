@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAdmin } from "@/api/hooks";
+import { useAdminAudit, useAdminExecutions, useAdminMetrics, useAdminOverview, useAdminUsage } from "@/api/hooks";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, Skeleton } from "@/components/ui/feedback";
@@ -41,11 +41,11 @@ function Counts({ title, rows }: { title: string; rows: { label: string; count: 
 
 export function AdminPage() {
   const [hours, setHours] = useState(24);
-  const overview = useAdmin.overview(true);
-  const executions = useAdmin.executions(true);
-  const usage = useAdmin.usage(true, hours);
-  const metrics = useAdmin.metrics(true);
-  const audit = useAdmin.audit(true);
+  const overview = useAdminOverview(true);
+  const executions = useAdminExecutions(true);
+  const usage = useAdminUsage(true, hours);
+  const metrics = useAdminMetrics(true);
+  const audit = useAdminAudit(true);
   const o = overview.data;
 
   return (

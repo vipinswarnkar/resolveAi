@@ -59,7 +59,27 @@ restart policy. Data services listen on `127.0.0.1` only. The API container appl
 | Frontend unit and component | `cd frontend && npm test` | Vitest and Testing Library, API mocked with `mockApi`. |
 | Type check | `cd frontend && npm run typecheck` | |
 | End to end | `cd frontend && npm run e2e` | Real browser against a real backend in mock mode; see below. |
-| Lint | `cd backend && ruff check app tests migrations scripts` | |
+| Lint (backend) | `cd backend && ruff check app tests migrations scripts` | |
+| Lint (frontend) | `cd frontend && npm run lint` | ESLint. 0 errors; a few React-Compiler advisory rules are set to `warn` (see `eslint.config.js`). |
+| Workflow syntax | `actionlint` (from the repo root) | Optional; install it separately. |
+
+### Running what CI runs
+
+CI is split by concern (`.github/workflows/`, described in [DEPLOYMENT.md](DEPLOYMENT.md)). To reproduce it locally:
+
+```bash
+# backend.yml
+cd backend && ruff check app tests migrations scripts && pytest -q
+alembic upgrade head && alembic check && alembic downgrade base && alembic upgrade head   # on a throwaway database
+python scripts/gen_reference.py --check
+# frontend.yml
+cd ../frontend && npm run lint && npm run typecheck && npm test && npm run build
+python ../backend/scripts/export_openapi.py openapi.json && npm run gen:api && git diff --exit-code openapi.json src/api/schema.d.ts
+# security.yml
+pip-audit --local && npm audit --audit-level=high
+```
+
+CI never has provider credentials, and `backend.yml` fails if one is visible.
 
 ### End-to-end tests
 

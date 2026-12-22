@@ -315,10 +315,8 @@ export const useSecurityActivity = () =>
   useQuery({ queryKey: ["security-activity"], queryFn: () => api<SecurityEvent[]>("/auth/me/activity"), staleTime: 30_000 });
 
 /** Operator monitoring (ADMIN_EMAILS accounts only). Polled gently; each call is metadata only. */
-export const useAdmin = {
-  overview: (on: boolean) => useQuery({ queryKey: ["admin", "overview"], queryFn: () => api<AdminOverview>("/admin/overview"), enabled: on, refetchInterval: 15_000, retry: false }),
-  executions: (on: boolean) => useQuery({ queryKey: ["admin", "executions"], queryFn: () => api<AdminExecution[]>("/admin/executions", { query: { limit: 50 } }), enabled: on, refetchInterval: 15_000, retry: false }),
-  usage: (on: boolean, hours: number) => useQuery({ queryKey: ["admin", "usage", hours], queryFn: () => api<AdminUsage>("/admin/usage", { query: { hours } }), enabled: on, retry: false }),
-  metrics: (on: boolean) => useQuery({ queryKey: ["admin", "metrics"], queryFn: () => api<AdminMetrics>("/admin/metrics"), enabled: on, refetchInterval: 15_000, retry: false }),
-  audit: (on: boolean) => useQuery({ queryKey: ["admin", "audit"], queryFn: () => api<AdminAuditRow[]>("/admin/audit", { query: { limit: 50 } }), enabled: on, retry: false }),
-};
+export const useAdminOverview = (on: boolean) => useQuery({ queryKey: ["admin", "overview"], queryFn: () => api<AdminOverview>("/admin/overview"), enabled: on, refetchInterval: 15_000, retry: false });
+export const useAdminExecutions = (on: boolean) => useQuery({ queryKey: ["admin", "executions"], queryFn: () => api<AdminExecution[]>("/admin/executions", { query: { limit: 50 } }), enabled: on, refetchInterval: 15_000, retry: false });
+export const useAdminUsage = (on: boolean, hours: number) => useQuery({ queryKey: ["admin", "usage", hours], queryFn: () => api<AdminUsage>("/admin/usage", { query: { hours } }), enabled: on, retry: false });
+export const useAdminMetrics = (on: boolean) => useQuery({ queryKey: ["admin", "metrics"], queryFn: () => api<AdminMetrics>("/admin/metrics"), enabled: on, refetchInterval: 15_000, retry: false });
+export const useAdminAudit = (on: boolean) => useQuery({ queryKey: ["admin", "audit"], queryFn: () => api<AdminAuditRow[]>("/admin/audit", { query: { limit: 50 } }), enabled: on, retry: false });

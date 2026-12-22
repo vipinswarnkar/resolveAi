@@ -162,13 +162,12 @@ export function ForgotPasswordPage() {
 /** The token travels in the URL #fragment (never sent to a server or Referer) and is removed from the address bar. */
 function useFragmentToken(): string | null {
   const { hash } = useLocation();
-  const token = new URLSearchParams(hash.replace(/^#/, "")).get("token");
+  // Read once on first render: the fragment is stripped below, so later renders must not depend on it.
+  const [token] = useState(() => new URLSearchParams(hash.replace(/^#/, "")).get("token"));
   useEffect(() => {
     if (token) window.history.replaceState(null, "", window.location.pathname + window.location.search);
   }, [token]);
-  const kept = useRef<string | null>(null);
-  if (token) kept.current = token;
-  return kept.current;
+  return token;
 }
 
 const resetSchema = z.object({ password: passwordSchema, confirm: z.string() })

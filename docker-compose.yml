@@ -124,6 +124,23 @@ services:
     stop_grace_period: 120s
     logging: *logging
 
+  # Scheduler for time-based work (approval reminders, follow-ups due). Run exactly ONE instance: two would double-schedule
+  # (emails are de-duplicated, but the work would still run twice). Without it no reminder email is ever sent.
+  beat:
+    build: ./backend
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    environment: *app-env
+    depends_on:
+      backend: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    volumes: [appdata:/data]
+    command: ["sh", "-c", "exec celery -A app.workflows.tasks.celery_app beat --loglevel=INFO --schedule /tmp/celerybeat-schedule"]
+    logging: *logging
+
   frontend:
     build:
       context: ./frontend

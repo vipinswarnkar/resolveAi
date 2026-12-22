@@ -72,8 +72,9 @@ Run on 2026-12-22 against the environment this repository was developed in:
 
 Commands: `cd backend && pip-audit --local` (after installing requirements) and `cd frontend && npm audit`. The
 requirements files use lower bounds, not exact pins, so `pip-audit -r requirements.txt` cannot be used directly; audit
-the installed environment, and prefer a lock file for production builds. Results change daily; CI should run both
-(Stage 10).
+the installed environment, and prefer a lock file for production builds. Results change daily, so `.github/workflows/security.yml` runs both on dependency changes and weekly
+(written and linted, **not yet run on a real runner**). It ignores the one accepted Pillow advisory above by id; remove that
+ignore when a fixed release exists. Dependabot opens update PRs but merges nothing.
 
 ## Configuration reference
 

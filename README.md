@@ -39,7 +39,7 @@ Please read this before trusting any output.
 | NCH and e-Jagriti | **Not integrated.** There is no assumed public API. The app prepares guidance and you file on the portal yourself, completing login, OTP and CAPTCHA. Mock mode can produce a *simulated* reference number for demonstration. |
 | Real provider adapters (Claude, Qwen, Tavily, Google Search, Google Vision OCR, embeddings, Qdrant, SMTP) | Written to the vendors' documented request shapes, **never run against the live services.** Tests only prove that a missing credential is a clear error. Expect to adjust them. |
 | Email | Verification, password reset and notification emails are implemented (SMTP or Resend, async, rate limited, logged). **Tested against fakes and mocked transports only; no real message has been sent.** Mock mode sends nothing. Reminders need Celery beat or cron. |
-| Docker, nginx image, Celery worker, GitHub Actions workflow | Written but **not run** during development (no Docker daemon, no CI runner). |
+| Docker images, nginx image, GitHub Actions workflows | Written but **not run**: no image was built (registry unreachable from the sandbox) and no workflow ran on a real runner. The workflows pass `actionlint` and their commands were run locally. |
 | Two API endpoints (`GET .../submissions`, `GET .../follow-ups`) | Implemented and tested but not used by the UI, which reads the same data from the tracker endpoint. |
 
 When `MOCK_MODE=false`, a provider with a missing credential fails with HTTP 503 `provider_not_configured`. There is no
@@ -117,6 +117,7 @@ Docker · GitHub Actions · Pytest · Vitest · Playwright
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | Relationships and the generated table reference |
 | [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md) | Provider interfaces, configuration, what is verified, adding a provider |
 | [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) | Running, testing, migrations, keeping contracts in sync, troubleshooting |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | CI workflows, compose deployment, things that are easy to get wrong, upgrades, backups (nothing has been deployed) |
 
 ## Repository layout
 
@@ -124,7 +125,7 @@ Docker · GitHub Actions · Pytest · Vitest · Playwright
 backend/    FastAPI app, agents, LangGraph workflow, integrations, migrations, scripts, tests
 frontend/   React SPA, unit tests, Playwright tests, nginx image
 docs/       Architecture, agent workflow, API, schema, integration and development guides
-.github/    CI (backend, frontend, e2e)
+.github/    CI workflows (backend, frontend, e2e, docker, dependency security) and Dependabot
 ```
 
 ## Security notes

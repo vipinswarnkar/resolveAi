@@ -68,3 +68,11 @@ docker compose down                           # volumes (pgdata, redisdata, appd
 
 Things most likely to need a fix on first run: the Qdrant health check (the image may lack `bash`), the worker
 health check (`celery inspect ping` host name), and the nginx `wget` check. Report any failure and it will be fixed.
+
+## CI image checks (added in Stage 10) - also not yet run
+
+`.github/workflows/docker.yml` builds both images (no push, no registry login) and smoke-tests them: backend health,
+security headers, non-root user; frontend CSP header, nosniff and SPA fallback. It passes `actionlint` but **has not run
+on a real runner**, so the first run is the first real test of the Dockerfiles and may fail. The `beat` service was added
+to `docker-compose.yml`; `celery beat` itself was started locally against a temporary Redis and scheduled normally, but
+the container was not.

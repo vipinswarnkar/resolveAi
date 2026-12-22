@@ -1,0 +1,88 @@
+name: Docker images
+
+# Builds both images and smoke-tests them. NOTHING is pushed to a registry and nothing is deployed: `push: false`, no
+# registry login, no secrets. The compose file is only validated, never started against real infrastructure.
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", "frontend/**", "docker-compose.yml", ".github/workflows/docker.yml"]
+  pull_request:
+    paths: ["backend/**", "frontend/**", "docker-compose.yml", ".github/workflows/docker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compose-config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker-compose.yml is valid
+        run: docker compose -f docker-compose.yml config -q
+
+  backend-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build backend image (not pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          push: false
+          load: true
+          tags: resolveai-backend:ci
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,scope=backend,mode=max
+      - name: Smoke test (mock mode, SQLite, no credentials)
+        run: |
+          docker run -d --name api -p 8000:8000 \
+            -e MOCK_MODE=true -e TASK_RUNNER=background -e DATABASE_URL=sqlite:////tmp/ci.db \
+            -e CHECKPOINT_BACKEND=sqlite -e CHECKPOINT_SQLITE_PATH=/tmp/cp.sqlite -e STORAGE_DIR=/tmp/storage \
+            resolveai-backend:ci sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+          for i in $(seq 1 40); do curl -sf localhost:8000/health/ready && break || sleep 2; done
+          curl -sf localhost:8000/health/ready
+          echo
+          curl -s -D headers.txt -o /dev/null localhost:8000/health && cat headers.txt
+          grep -qi '^x-content-type-options: nosniff' headers.txt
+          grep -qi '^x-request-id:' headers.txt
+          test "$(docker exec api id -u)" != "0"   # runs unprivileged
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs api || true
+
+  frontend-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build frontend image (not pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          push: false
+          load: true
+          tags: resolveai-frontend:ci
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,scope=frontend,mode=max
+      - name: Smoke test (nginx config loads, SPA and headers served)
+        run: |
+          # nginx resolves the `backend` upstream at start-up; point it at localhost so the config can be tested alone.
+          docker run -d --name web --add-host backend:127.0.0.1 -p 8080:80 resolveai-frontend:ci
+          for i in $(seq 1 20); do curl -sf localhost:8080/ >/dev/null && break || sleep 1; done
+          curl -s -D headers.txt -o /dev/null localhost:8080/ && cat headers.txt
+          grep -qi '^content-security-policy:' headers.txt
+          grep -qi '^x-content-type-options: nosniff' headers.txt
+          curl -sf localhost:8080/some/client/route | grep -q '<div id="root">'   # SPA fallback
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs web || true
