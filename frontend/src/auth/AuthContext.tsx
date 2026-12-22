@@ -12,6 +12,8 @@ interface AuthValue {
   login: (email: string, password: string) => Promise<{ mfaToken: string | null }>;
   completeMfa: (mfaToken: string, code: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
+  /** Public demo only: starts an isolated guest session with a sample complaint. Resolves to that complaint's id. */
+  startDemo: (scenario?: string) => Promise<string>;
   logout: () => void;
 }
 
@@ -54,11 +56,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     accept(await api<AuthResponse>("/auth/register", { method: "POST", body: { name, email, password }, auth: false }));
   }, [accept]);
 
+  const startDemo = useCallback(async (scenario?: string) => {
+    const r = await api<AuthResponse & { complaint_id: string }>("/demo/session", { method: "POST", body: scenario ? { scenario } : {}, auth: false });
+    qc.clear();
+    accept(r);
+    return r.complaint_id;
+  }, [accept, qc]);
+
   const value = useMemo<AuthValue>(() => ({
     user: hasToken ? (me.data ?? null) : null,
     loading: hasToken && me.isPending,
-    login, completeMfa, register, logout,
-  }), [hasToken, me.data, me.isPending, login, completeMfa, register, logout]);
+    login, completeMfa, register, startDemo, logout,
+  }), [hasToken, me.data, me.isPending, login, completeMfa, register, startDemo, logout]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

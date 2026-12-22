@@ -329,6 +329,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/demo/info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is this the public demo, and what are its limits? */
+        get: operations["info_api_v1_demo_info_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/demo/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a guest session with a sample complaint (no sign-up) */
+        post: operations["start_session_api_v1_demo_session_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/demo/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Delete this guest's data and restore the starting sample complaint */
+        post: operations["reset_api_v1_demo_reset_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/demo/samples": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add another sample complaint (within the guest's limits) */
+        post: operations["add_sample_api_v1_demo_samples_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/overview": {
         parameters: {
             query?: never;
@@ -1169,6 +1237,11 @@ export interface components {
              */
             updated_at: string;
         };
+        /** ComplaintRef */
+        ComplaintRef: {
+            /** Complaint Id */
+            complaint_id: string;
+        };
         /** ComplaintUpdate */
         ComplaintUpdate: {
             /** Title */
@@ -1230,6 +1303,68 @@ export interface components {
         DeleteAccountRequest: {
             /** Password */
             password: string;
+        };
+        /** DemoInfoOut */
+        DemoInfoOut: {
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Session Ttl Hours
+             * @default 0
+             */
+            session_ttl_hours: number;
+            /**
+             * Max Complaints
+             * @default 0
+             */
+            max_complaints: number;
+            /**
+             * Max Evidence Per Complaint
+             * @default 0
+             */
+            max_evidence_per_complaint: number;
+            /**
+             * Max Upload Kb
+             * @default 0
+             */
+            max_upload_kb: number;
+            /**
+             * Scenarios
+             * @default []
+             */
+            scenarios: components["schemas"]["DemoScenarioOut"][];
+            /**
+             * Default Scenario
+             * @default defective_refund_rejected
+             */
+            default_scenario: string;
+        };
+        /** DemoScenarioOut */
+        DemoScenarioOut: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Company Name */
+            company_name: string;
+            /** Category */
+            category: string;
+            /** Summary */
+            summary: string;
+            /** Evidence Files */
+            evidence_files: string[];
+        };
+        /** DemoSessionOut */
+        DemoSessionOut: {
+            user: components["schemas"]["UserOut"];
+            tokens: components["schemas"]["TokenResponse"];
+            /** Complaint Id */
+            complaint_id: string;
+        };
+        /** DemoSessionRequest */
+        DemoSessionRequest: {
+            /** Scenario */
+            scenario?: string | null;
         };
         /** DraftEditRequest */
         DraftEditRequest: {
@@ -2013,6 +2148,13 @@ export interface components {
              */
             is_admin: boolean;
             /**
+             * Is Demo
+             * @default false
+             */
+            is_demo: boolean;
+            /** Demo Expires At */
+            demo_expires_at?: string | null;
+            /**
              * Mfa Enabled
              * @default false
              */
@@ -2690,6 +2832,125 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SecurityEventOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    info_api_v1_demo_info_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoInfoOut"];
+                };
+            };
+        };
+    };
+    start_session_api_v1_demo_session_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoSessionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoSessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_api_v1_demo_reset_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoSessionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComplaintRef"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_sample_api_v1_demo_samples_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoSessionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComplaintRef"];
                 };
             };
             /** @description Validation Error */

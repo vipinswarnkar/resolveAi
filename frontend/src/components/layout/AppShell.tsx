@@ -7,6 +7,7 @@ import { useHealth } from "@/api/hooks";
 import { useAuth } from "@/auth/AuthContext";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { DemoBanner } from "./DemoBanner";
 import { Logo } from "./Logo";
 
 const NAV = [
@@ -29,7 +30,7 @@ export function AppShell() {
     <nav aria-label="Primary" className="flex h-full flex-col">
       <div className="flex h-16 items-center px-5"><Logo to="/dashboard" /></div>
       <ul className="flex-1 space-y-0.5 px-3 py-2">
-        {NAV.map(({ to, label, icon: Icon, end }) => (
+        {NAV.filter((n) => !(user?.is_demo && n.to === "/settings")).map(({ to, label, icon: Icon, end }) => (
           <li key={to}>
             <NavLink
               to={to}
@@ -60,8 +61,8 @@ export function AppShell() {
             <Activity className="size-3.5" aria-hidden /> Operations
           </NavLink>
         )}
-        <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => { logout(); nav("/login"); }}>
-          <LogOut /> Sign out
+        <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => { const guest = user?.is_demo; logout(); nav(guest ? "/" : "/login"); }}>
+          <LogOut /> {user?.is_demo ? "Leave demo" : "Sign out"}
         </Button>
       </div>
     </nav>
@@ -86,7 +87,8 @@ export function AppShell() {
           <Logo to="/dashboard" />
         </header>
 
-        {health.data?.mock_mode && (
+        <DemoBanner />
+        {health.data?.mock_mode && !user?.is_demo && (
           <div className="flex items-center gap-2 border-b border-[#d4cbef] bg-sim-50 px-4 py-2 text-xs text-[#3d2a80] sm:px-8" role="status">
             <FlaskConical className="size-3.5 shrink-0" aria-hidden />
             <span>

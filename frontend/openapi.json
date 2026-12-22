@@ -811,6 +811,160 @@
     }
    }
   },
+  "/api/v1/demo/info": {
+   "get": {
+    "tags": [
+     "Public demo"
+    ],
+    "summary": "Is this the public demo, and what are its limits?",
+    "operationId": "info_api_v1_demo_info_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DemoInfoOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demo/session": {
+   "post": {
+    "tags": [
+     "Public demo"
+    ],
+    "summary": "Start a guest session with a sample complaint (no sign-up)",
+    "operationId": "start_session_api_v1_demo_session_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DemoSessionRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DemoSessionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demo/reset": {
+   "post": {
+    "tags": [
+     "Public demo"
+    ],
+    "summary": "Delete this guest's data and restore the starting sample complaint",
+    "operationId": "reset_api_v1_demo_reset_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DemoSessionRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComplaintRef"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/demo/samples": {
+   "post": {
+    "tags": [
+     "Public demo"
+    ],
+    "summary": "Add another sample complaint (within the guest's limits)",
+    "operationId": "add_sample_api_v1_demo_samples_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DemoSessionRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComplaintRef"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
   "/api/v1/admin/overview": {
    "get": {
     "tags": [
@@ -4244,6 +4398,19 @@
     ],
     "title": "ComplaintOut"
    },
+   "ComplaintRef": {
+    "properties": {
+     "complaint_id": {
+      "type": "string",
+      "title": "Complaint Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "complaint_id"
+    ],
+    "title": "ComplaintRef"
+   },
    "ComplaintUpdate": {
     "properties": {
      "title": {
@@ -4506,6 +4673,132 @@
      "password"
     ],
     "title": "DeleteAccountRequest"
+   },
+   "DemoInfoOut": {
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled"
+     },
+     "session_ttl_hours": {
+      "type": "integer",
+      "title": "Session Ttl Hours",
+      "default": 0
+     },
+     "max_complaints": {
+      "type": "integer",
+      "title": "Max Complaints",
+      "default": 0
+     },
+     "max_evidence_per_complaint": {
+      "type": "integer",
+      "title": "Max Evidence Per Complaint",
+      "default": 0
+     },
+     "max_upload_kb": {
+      "type": "integer",
+      "title": "Max Upload Kb",
+      "default": 0
+     },
+     "scenarios": {
+      "items": {
+       "$ref": "#/components/schemas/DemoScenarioOut"
+      },
+      "type": "array",
+      "title": "Scenarios",
+      "default": []
+     },
+     "default_scenario": {
+      "type": "string",
+      "title": "Default Scenario",
+      "default": "defective_refund_rejected"
+     }
+    },
+    "type": "object",
+    "required": [
+     "enabled"
+    ],
+    "title": "DemoInfoOut"
+   },
+   "DemoScenarioOut": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "company_name": {
+      "type": "string",
+      "title": "Company Name"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "evidence_files": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Evidence Files"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "title",
+     "company_name",
+     "category",
+     "summary",
+     "evidence_files"
+    ],
+    "title": "DemoScenarioOut"
+   },
+   "DemoSessionOut": {
+    "properties": {
+     "user": {
+      "$ref": "#/components/schemas/UserOut"
+     },
+     "tokens": {
+      "$ref": "#/components/schemas/TokenResponse"
+     },
+     "complaint_id": {
+      "type": "string",
+      "title": "Complaint Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "user",
+     "tokens",
+     "complaint_id"
+    ],
+    "title": "DemoSessionOut"
+   },
+   "DemoSessionRequest": {
+    "properties": {
+     "scenario": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scenario"
+     }
+    },
+    "type": "object",
+    "title": "DemoSessionRequest"
    },
    "DraftEditRequest": {
     "properties": {
@@ -6558,6 +6851,23 @@
       "type": "boolean",
       "title": "Is Admin",
       "default": false
+     },
+     "is_demo": {
+      "type": "boolean",
+      "title": "Is Demo",
+      "default": false
+     },
+     "demo_expires_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Demo Expires At"
      },
      "mfa_enabled": {
       "type": "boolean",

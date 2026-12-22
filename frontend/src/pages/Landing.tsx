@@ -1,8 +1,9 @@
 import {
   ArrowRight, BadgeCheck, Bot, ClipboardCheck, FileSearch, FileText, FolderLock, Gavel, Route, ScanSearch, ShieldCheck,
-  UserCheck, Waypoints, FlaskConical, ShieldQuestion,
+  UserCheck, Waypoints, FlaskConical, ShieldQuestion, Compass,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useDemoInfo } from "@/api/demo";
 import { useAuth } from "@/auth/AuthContext";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,8 @@ const STEPS = [
 
 export function LandingPage() {
   const { user } = useAuth();
+  const demo = useDemoInfo();
+  const demoOn = demo.data?.enabled === true;
   return (
     <div className="min-h-screen bg-white">
       <header className="border-b border-line">
@@ -37,8 +40,14 @@ export function LandingPage() {
               <Button asChild><Link to="/dashboard">Open dashboard</Link></Button>
             ) : (
               <>
-                <Button asChild variant="ghost"><Link to="/login">Sign in</Link></Button>
-                <Button asChild><Link to="/register">Get started</Link></Button>
+                {demoOn ? (
+                  <Button asChild><Link to="/demo"><Compass />Explore Live Demo</Link></Button>
+                ) : (
+                  <>
+                    <Button asChild variant="ghost"><Link to="/login">Sign in</Link></Button>
+                    <Button asChild><Link to="/register">Get started</Link></Button>
+                  </>
+                )}
               </>
             )}
           </nav>
@@ -59,9 +68,14 @@ export function LandingPage() {
               only states what your records support. You stay in control of every submission.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg"><Link to={user ? "/complaints/new" : "/register"}>Start a complaint <ArrowRight /></Link></Button>
+              {demoOn && !user ? (
+                <Button asChild size="lg"><Link to="/demo"><Compass />Explore Live Demo<ArrowRight /></Link></Button>
+              ) : (
+                <Button asChild size="lg"><Link to={user ? "/complaints/new" : "/register"}>Start a complaint <ArrowRight /></Link></Button>
+              )}
               <Button asChild size="lg" variant="outline"><a href="#how-it-works">How it works</a></Button>
             </div>
+            {demoOn && !user && <p className="text-sm text-ink-600">No sign-up: you get a private guest workspace with a sample complaint. Takes about 4 minutes.</p>}
             <p className="text-sm text-ink-500">Not a law firm and not legal advice. ResolveAI helps you prepare; it does not file for you.</p>
           </div>
 
@@ -133,7 +147,7 @@ export function LandingPage() {
       <section className="bg-ink-950">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-12">
           <h2 className="max-w-lg text-2xl font-semibold text-white">Ready to put your complaint in order?</h2>
-          <Button asChild size="lg"><Link to={user ? "/complaints/new" : "/register"}>Start a complaint <ArrowRight /></Link></Button>
+          <Button asChild size="lg"><Link to={user ? "/complaints/new" : demoOn ? "/demo" : "/register"}>{demoOn && !user ? "Explore Live Demo" : "Start a complaint"} <ArrowRight /></Link></Button>
         </div>
       </section>
       <footer className="border-t border-line px-5 py-6 text-center text-xs text-ink-500">

@@ -27,6 +27,8 @@ export function agentStates(executions: AgentExecution[], events: InvestigationE
       state = workflowStatus === "running" ? "running" : routed ? "completed" : "pending";
     }
     if (state === "pending" && workflowStatus === "running" && currentAgent === a.key) state = "running";
+    // An agent that never ran in a workflow that has ended (cancelled, failed, or finished without needing it) was skipped.
+    if (state === "pending" && workflowStatus && ["cancelled", "failed", "completed"].includes(workflowStatus)) state = "skipped";
     out[a.key] = { state, execution: latest };
   }
   return out;
@@ -39,6 +41,14 @@ const ICON: Record<AgentState, { icon: React.ElementType; cls: string; label: st
   failed: { icon: AlertTriangle, cls: "text-bad-600", label: "Failed" },
   skipped: { icon: MinusCircle, cls: "text-ink-300", label: "Skipped" },
 };
+
+/** "1.2 s" / "340 ms" for a finished run, or null while it has not finished. */
+export function durationLabel(e?: AgentExecution): string | null {
+  if (!e?.completed_at) return null;
+  const ms = new Date(e.completed_at).getTime() - new Date(e.started_at).getTime();
+  if (!Number.isFinite(ms) || ms < 0) return null;
+  return ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
+}
 
 export function AgentPipeline({ states }: { states: ReturnType<typeof agentStates> }) {
   return (
@@ -54,6 +64,7 @@ export function AgentPipeline({ states }: { states: ReturnType<typeof agentState
                 <p className="text-sm font-medium text-ink-900">{a.label}</p>
                 <span className={cn("text-xs", s.state === "failed" ? "text-bad-600" : "text-ink-500")}>
                   {label}{s.execution && s.execution.attempt > 1 ? ` · attempt ${s.execution.attempt}` : ""}
+                  {durationLabel(s.execution) ? ` · ${durationLabel(s.execution)}` : ""}
                 </span>
               </div>
               <p className="text-xs text-ink-500">{s.execution?.output_summary ?? s.execution?.error_message ?? a.role}</p>
