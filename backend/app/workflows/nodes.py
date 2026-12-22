@@ -43,7 +43,9 @@ from app.agents.schemas import (
 )
 from app.agents.supervisor import MAX_AGENT_ATTEMPTS, MAX_REGENERATIONS, SupervisorAgent
 from app.db.session import session_scope
+from app.core.context import bind
 from app.integrations import usage
+from app.observability.metrics import metrics
 from app.models.enums import ComplaintStatus
 from app.workflows import inputs, recorder
 from app.workflows.context import build_agent_context
@@ -83,6 +85,12 @@ class Spec:
         self.before = before
 
 
+def _observe(agent: str, status: str, t0: float, attempt: int) -> None:
+    ms = int((time.monotonic() - t0) * 1000)
+    metrics.agent_run(agent, status, ms)
+    logger.info("agent_run agent=%s status=%s attempt=%d ms=%d", agent, status, attempt, ms)
+
+
 def agent_node(spec: Spec) -> Callable[[WorkflowState], dict[str, Any]]:
     agent = spec.agent
 
@@ -98,7 +106,8 @@ def agent_node(spec: Spec) -> Callable[[WorkflowState], dict[str, Any]]:
             exec_id = recorder.start_execution(inv, agent.name, spec.summarize_in(view), attempt)
             recorder.emit(inv, "agent_started", f"{agent.title} started"
                           + (f" (attempt {attempt})" if attempt > 1 else ""), agent.name)
-            with usage.collect() as calls:
+            t0 = time.monotonic()
+            with usage.collect() as calls, bind(investigation_id=inv, execution_id=str(exec_id), agent=agent.name):
                 try:
                     result = agent.run(spec.build(view), ctx)
                     out = result.model_dump(mode="json")
@@ -106,6 +115,7 @@ def agent_node(spec: Spec) -> Callable[[WorkflowState], dict[str, Any]]:
                     summary = spec.summarize_out(out)
                     totals = usage.summarize(calls)
                     recorder.finish_execution(exec_id, "completed", summary, usage=totals)
+                    _observe(agent.name, "completed", t0, attempt)
                     recorder.emit(inv, "agent_completed", f"{agent.title} finished: {summary}",
                                   agent.name, {"summary": summary, **_usage_payload(totals)})
                     return {
@@ -119,6 +129,7 @@ def agent_node(spec: Spec) -> Callable[[WorkflowState], dict[str, Any]]:
                     logger.warning("agent_failed agent=%s attempt=%s error=%s", agent.name, attempt, last_error)
                     # Failed calls can still have cost tokens, so their usage is stored as well.
                     recorder.finish_execution(exec_id, "failed", error=last_error, usage=usage.summarize(calls))
+                    _observe(agent.name, "failed", t0, attempt)
                     if getattr(exc, "retryable", True) is False:
                         break  # e.g. a rejected API key: three identical attempts only add noise and cost
                     if attempt < MAX_AGENT_ATTEMPTS:
@@ -342,7 +353,7 @@ def validate_node(state: WorkflowState) -> dict[str, Any]:
                 "regen_count": state.get("regen_count", 0) + 1}
     # Optional plain-language briefing. Written after the deterministic result is final and unable to change it.
     # No agent-execution row is added (the pipeline list stays the six agents); its usage rides on the result.
-    with usage.collect() as calls:
+    with usage.collect() as calls, bind(investigation_id=state["investigation_id"], agent="supervisor"):
         briefing, source = make_briefing(dict(state), result, build_agent_context(date.fromisoformat(state["today"])))
     result.briefing, result.briefing_source = briefing, source  # type: ignore[assignment]
     result.briefing_usage = usage.summarize(calls)

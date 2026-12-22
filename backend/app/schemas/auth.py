@@ -63,6 +63,7 @@ class UserOut(BaseModel):
     name: str
     email: EmailStr
     email_verified: bool = False
+    is_admin: bool = False
     phone: str | None = None
     notification_prefs: NotificationPrefs
     created_at: datetime

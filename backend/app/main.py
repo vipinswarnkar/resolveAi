@@ -5,6 +5,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import (
+    admin,
     auth,
     complaints,
     dashboard,
@@ -24,11 +25,14 @@ logger = logging.getLogger("resolveai")
 
 def create_app() -> FastAPI:
     s = get_settings()
-    configure_logging(s.log_level)
+    configure_logging(s.log_level, s.log_format)
+    from app.observability.tracing import configure_tracing
+
+    tracing = configure_tracing(s)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
-        logger.info("startup env=%s mock_mode=%s", s.app_env, s.mock_mode)
+        logger.info("startup env=%s mock_mode=%s tracing=%s", s.app_env, s.mock_mode, tracing.enabled)
         from app.workflows.checkpointer import init_workflow_runtime
 
         init_workflow_runtime()  # fail fast on a bad checkpoint config; avoids first-request DDL
@@ -73,6 +77,7 @@ def create_app() -> FastAPI:
 
     api = APIRouter(prefix=s.api_v1_prefix)
     api.include_router(auth.router)
+    api.include_router(admin.router)
     api.include_router(complaints.router)
     api.include_router(evidence.router)
     api.include_router(dashboard.router)

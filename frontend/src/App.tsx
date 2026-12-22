@@ -1,6 +1,8 @@
 import { Suspense, lazy } from "react";
 import { Route, Routes } from "react-router-dom";
-import { ProtectedRoute, PublicOnlyRoute } from "@/auth/ProtectedRoute";
+import { AdminRoute, ProtectedRoute, PublicOnlyRoute } from "@/auth/ProtectedRoute";
+import { AdminShell } from "@/components/layout/AdminShell";
+import { AdminPage } from "@/pages/AdminPage";
 import { AppShell } from "@/components/layout/AppShell";
 import { Spinner } from "@/components/ui/feedback";
 import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage, VerifyEmailPage } from "@/pages/AuthPages";
@@ -34,6 +36,11 @@ export function App() {
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         </Route>
         <Route element={<ProtectedRoute />}>
+          <Route element={<AdminRoute />}>
+            <Route element={<AdminShell />}>
+              <Route path="/admin" element={<AdminPage />} />
+            </Route>
+          </Route>
           <Route element={<AppShell />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/complaints" element={<ComplaintsPage />} />

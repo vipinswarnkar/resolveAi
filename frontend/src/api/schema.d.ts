@@ -227,6 +227,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Runtime configuration summary and counts */
+        get: operations["overview_api_v1_admin_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/executions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recent agent executions (durations, tokens, cost) */
+        get: operations["executions_api_v1_admin_executions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** LLM usage and estimated cost by provider/model (from the database) */
+        get: operations["usage_api_v1_admin_usage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** In-process request, provider and agent metrics (this process only) */
+        get: operations["get_metrics_api_v1_admin_metrics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recent audit events across all users */
+        get: operations["audit_events_api_v1_admin_audit_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/complaints": {
         parameters: {
             query?: never;
@@ -667,6 +752,40 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdminMetrics */
+        AdminMetrics: {
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /** Scope */
+            scope: string;
+            /** Provider Calls */
+            provider_calls: components["schemas"]["ProviderMetric"][];
+            /** Http */
+            http: components["schemas"]["RouteMetric"][];
+            /** Agents */
+            agents: components["schemas"]["AgentMetric"][];
+        };
+        /** AdminOverview */
+        AdminOverview: {
+            runtime: components["schemas"]["RuntimeInfo"];
+            /** Users Total */
+            users_total: number;
+            /** Users Verified */
+            users_verified: number;
+            /** Complaints By Status */
+            complaints_by_status: components["schemas"]["CountRow"][];
+            /** Investigations By Status */
+            investigations_by_status: components["schemas"]["CountRow"][];
+            /** Evidence By Status */
+            evidence_by_status: components["schemas"]["CountRow"][];
+            /** Emails 7D */
+            emails_7d: components["schemas"]["CountRow"][];
+            /** Audit 24H */
+            audit_24h: components["schemas"]["CountRow"][];
+        };
         /** AgentExecutionOut */
         AgentExecutionOut: {
             /**
@@ -715,6 +834,19 @@ export interface components {
             /** Cost Usd */
             cost_usd?: number | null;
         };
+        /** AgentMetric */
+        AgentMetric: {
+            /** Agent */
+            agent: string;
+            /** Status */
+            status: string;
+            /** Count */
+            count: number;
+            /** Avg Ms */
+            avg_ms: number;
+            /** P95 Ms */
+            p95_ms: number;
+        };
         /** AnswersRequest */
         AnswersRequest: {
             /** Answers */
@@ -732,6 +864,24 @@ export interface components {
         ApproveDraftRequest: {
             /** Draft Id */
             draft_id?: string | null;
+        };
+        /** AuditRow */
+        AuditRow: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Event */
+            event: string;
+            /** Outcome */
+            outcome: string;
+            /** User */
+            user?: string | null;
+            /** Ip */
+            ip?: string | null;
+            /** Request Id */
+            request_id?: string | null;
         };
         /** AuthResponse */
         AuthResponse: {
@@ -914,6 +1064,13 @@ export interface components {
             /** Status */
             status?: string | null;
         };
+        /** CountRow */
+        CountRow: {
+            /** Label */
+            label: string;
+            /** Count */
+            count: number;
+        };
         /** DashboardSummary */
         DashboardSummary: {
             /** Total Complaints */
@@ -1078,6 +1235,44 @@ export interface components {
         EvidenceUpdate: {
             /** Category */
             category: string;
+        };
+        /** ExecutionRow */
+        ExecutionRow: {
+            /** Id */
+            id: string;
+            /** Investigation Id */
+            investigation_id: string;
+            /** Agent Name */
+            agent_name: string;
+            /** Status */
+            status: string;
+            /** Attempt */
+            attempt: number;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Duration Ms */
+            duration_ms?: number | null;
+            /** Llm Provider */
+            llm_provider?: string | null;
+            /** Llm Model */
+            llm_model?: string | null;
+            /** Llm Calls */
+            llm_calls: number;
+            /** Llm Failed Calls */
+            llm_failed_calls: number;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Output Tokens */
+            output_tokens: number;
+            /** Cost Usd */
+            cost_usd?: number | null;
+            /** Llm Latency Ms */
+            llm_latency_ms: number;
+            /** Has Error */
+            has_error: boolean;
         };
         /** ExtractedInfo */
         ExtractedInfo: {
@@ -1286,6 +1481,33 @@ export interface components {
             /** Page Size */
             page_size: number;
         };
+        /** ProviderMetric */
+        ProviderMetric: {
+            /** Kind */
+            kind: string;
+            /** Provider */
+            provider: string;
+            /** Task */
+            task: string;
+            /** Outcome */
+            outcome: string;
+            /** Count */
+            count: number;
+            /** Retries */
+            retries: number;
+            /** Avg Ms */
+            avg_ms: number;
+            /** P50 Ms */
+            p50_ms: number;
+            /** P95 Ms */
+            p95_ms: number;
+            /** Max Ms */
+            max_ms: number;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Output Tokens */
+            output_tokens: number;
+        };
         /** RecentActivity */
         RecentActivity: {
             /** Complaint Id */
@@ -1350,6 +1572,46 @@ export interface components {
             token: string;
             /** New Password */
             new_password: string;
+        };
+        /** RouteMetric */
+        RouteMetric: {
+            /** Method */
+            method: string;
+            /** Route */
+            route: string;
+            /** Status Class */
+            status_class: string;
+            /** Count */
+            count: number;
+            /** Avg Ms */
+            avg_ms: number;
+            /** P95 Ms */
+            p95_ms: number;
+        };
+        /** RuntimeInfo */
+        RuntimeInfo: {
+            /** Environment */
+            environment: string;
+            /** Mock Mode */
+            mock_mode: boolean;
+            /** Task Runner */
+            task_runner: string;
+            /** Log Format */
+            log_format: string;
+            /** Providers */
+            providers: {
+                [key: string]: string;
+            };
+            tracing: components["schemas"]["TracingInfo"];
+            /** Malware Scan */
+            malware_scan: string;
+            /** Refresh Cookie */
+            refresh_cookie: boolean;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
         };
         /** SecurityEventOut */
         SecurityEventOut: {
@@ -1453,6 +1715,15 @@ export interface components {
              */
             token_type: string;
         };
+        /** TracingInfo */
+        TracingInfo: {
+            /** Enabled */
+            enabled: boolean;
+            /** Content Hidden */
+            content_hidden: boolean;
+            /** Reason */
+            reason?: string | null;
+        };
         /** TrackerOut */
         TrackerOut: {
             /**
@@ -1487,6 +1758,32 @@ export interface components {
             phone?: string | null;
             notification_prefs?: components["schemas"]["NotificationPrefs"] | null;
         };
+        /** UsageReport */
+        UsageReport: {
+            /** Window Hours */
+            window_hours: number;
+            /** Rows */
+            rows: components["schemas"]["UsageRow"][];
+        };
+        /** UsageRow */
+        UsageRow: {
+            /** Provider */
+            provider: string;
+            /** Model */
+            model?: string | null;
+            /** Calls */
+            calls: number;
+            /** Failed Calls */
+            failed_calls: number;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Output Tokens */
+            output_tokens: number;
+            /** Cost Usd */
+            cost_usd?: number | null;
+            /** Cost Complete */
+            cost_complete: boolean;
+        };
         /** UserOut */
         UserOut: {
             /**
@@ -1506,6 +1803,11 @@ export interface components {
              * @default false
              */
             email_verified: boolean;
+            /**
+             * Is Admin
+             * @default false
+             */
+            is_admin: boolean;
             /** Phone */
             phone?: string | null;
             notification_prefs: components["schemas"]["NotificationPrefs"];
@@ -1980,6 +2282,139 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SecurityEventOut"][];
+                };
+            };
+        };
+    };
+    overview_api_v1_admin_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOverview"];
+                };
+            };
+        };
+    };
+    executions_api_v1_admin_executions_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExecutionRow"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    usage_api_v1_admin_usage_get: {
+        parameters: {
+            query?: {
+                hours?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_metrics_api_v1_admin_metrics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminMetrics"];
+                };
+            };
+        };
+    };
+    audit_events_api_v1_admin_audit_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditRow"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

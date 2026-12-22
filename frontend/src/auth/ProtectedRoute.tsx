@@ -17,3 +17,10 @@ export function PublicOnlyRoute() {
   if (user) return <Navigate to="/dashboard" replace />;
   return <Outlet />;
 }
+
+/** Operator pages. The server enforces this too (403); this only keeps non-admins from landing on a dead page. */
+export function AdminRoute() {
+  const { user } = useAuth();
+  if (!user?.is_admin) return <Navigate to="/dashboard" replace />;
+  return <Outlet />;
+}

@@ -26,3 +26,12 @@ class User(UUIDPk, Timestamps, Base):
     @property
     def email_verified(self) -> bool:
         return self.email_verified_at is not None
+
+    @property
+    def is_admin(self) -> bool:
+        """Listed in ADMIN_EMAILS. In production the address must also be verified: anyone can register any address, so
+        an unverified match proves nothing."""
+        from app.core.config import get_settings
+
+        s = get_settings()
+        return self.email.lower() in s.admin_email_set and (self.email_verified or not s.is_production)

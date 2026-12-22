@@ -1,5 +1,5 @@
 import {
-  FilePlus2, FolderLock, LayoutDashboard, ListChecks, LogOut, Menu, Route, Scale, Settings, X, FlaskConical,
+  FilePlus2, FolderLock, LayoutDashboard, ListChecks, LogOut, Menu, Route, Scale, Settings, X, FlaskConical, Activity,
 } from "lucide-react";
 import { useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -55,6 +55,11 @@ export function AppShell() {
             <p className="truncate text-xs text-ink-500">{user?.email}</p>
           </div>
         </div>
+        {user?.is_admin && (
+          <NavLink to="/admin" className="mb-1 flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium text-ink-500 hover:bg-surface-2 hover:text-ink-900">
+            <Activity className="size-3.5" aria-hidden /> Operations
+          </NavLink>
+        )}
         <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => { logout(); nav("/login"); }}>
           <LogOut /> Sign out
         </Button>

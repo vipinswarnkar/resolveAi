@@ -2,7 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClie
 import { useCallback, useRef } from "react";
 import { ApiError, api, health } from "./client";
 import type {
-  Approval, Complaint, ComplaintCreate, ComplaintEvent, ComplaintPage, ComplaintUpdate, Dashboard, Draft, Evidence,
+  AdminAuditRow, AdminExecution, AdminMetrics, AdminOverview, AdminUsage, Approval, Complaint, ComplaintCreate, ComplaintEvent, ComplaintPage, ComplaintUpdate, Dashboard, Draft, Evidence,
   EvidenceDetail, EventsPage, FollowUp, Investigation, InvestigationEvent, Submission, Tracker, User, VaultItem,
 } from "./types";
 
@@ -313,3 +313,12 @@ export const authLinks = {
 export type SecurityEvent = { event: string; outcome: string; created_at: string; ip?: string | null };
 export const useSecurityActivity = () =>
   useQuery({ queryKey: ["security-activity"], queryFn: () => api<SecurityEvent[]>("/auth/me/activity"), staleTime: 30_000 });
+
+/** Operator monitoring (ADMIN_EMAILS accounts only). Polled gently; each call is metadata only. */
+export const useAdmin = {
+  overview: (on: boolean) => useQuery({ queryKey: ["admin", "overview"], queryFn: () => api<AdminOverview>("/admin/overview"), enabled: on, refetchInterval: 15_000, retry: false }),
+  executions: (on: boolean) => useQuery({ queryKey: ["admin", "executions"], queryFn: () => api<AdminExecution[]>("/admin/executions", { query: { limit: 50 } }), enabled: on, refetchInterval: 15_000, retry: false }),
+  usage: (on: boolean, hours: number) => useQuery({ queryKey: ["admin", "usage", hours], queryFn: () => api<AdminUsage>("/admin/usage", { query: { hours } }), enabled: on, retry: false }),
+  metrics: (on: boolean) => useQuery({ queryKey: ["admin", "metrics"], queryFn: () => api<AdminMetrics>("/admin/metrics"), enabled: on, refetchInterval: 15_000, retry: false }),
+  audit: (on: boolean) => useQuery({ queryKey: ["admin", "audit"], queryFn: () => api<AdminAuditRow[]>("/admin/audit", { query: { limit: 50 } }), enabled: on, retry: false }),
+};

@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     mock_mode: bool = True
     log_level: str = "INFO"
+    log_format: str = "text"                # text | json (json recommended in containers)
     api_v1_prefix: str = "/api/v1"
     cors_origins: str = "http://localhost:5173,http://localhost:3000"
 
@@ -32,6 +33,14 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 7
+
+    # Observability (Stage 9)
+    admin_emails: str = ""                  # comma-separated; those accounts see /admin (verified email required in production)
+    langsmith_tracing: bool = False         # optional LangSmith tracing of the LangGraph workflow
+    langsmith_api_key: str = ""
+    langsmith_project: str = "resolveai"
+    langsmith_endpoint: str = ""
+    tracing_include_content: bool = False   # False: inputs and outputs are hidden from traces (only ids, timings, names)
 
     # Hardening (Stage 8)
     trusted_proxy_hops: int = 0             # number of reverse proxies in front; 0 = never trust X-Forwarded-For
@@ -157,9 +166,15 @@ class Settings(BaseSettings):
                 raise ValueError("CORS_ORIGINS must list explicit origins in production (no '*')")
         if self.jwt_algorithm not in ("HS256", "HS384", "HS512"):
             raise ValueError("JWT_ALGORITHM must be an HMAC algorithm (HS256/HS384/HS512)")
+        if self.log_format not in ("text", "json"):
+            raise ValueError("LOG_FORMAT must be 'text' or 'json'")
         if self.malware_scan not in ("off", "clamav"):
             raise ValueError("MALWARE_SCAN must be 'off' or 'clamav'")
         return self
+
+    @property
+    def admin_email_set(self) -> frozenset[str]:
+        return frozenset(e.strip().lower() for e in self.admin_emails.split(",") if e.strip())
 
     @property
     def is_production(self) -> bool:

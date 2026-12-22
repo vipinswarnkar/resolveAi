@@ -31,7 +31,7 @@ export function mockApi(routes: Record<string, Handler | unknown>) {
 
 export const USER = {
   id: "u1", name: "Asha Rao", email: "asha@example.com", phone: null,
-  notification_prefs: { email_updates: true, follow_up_reminders: true }, email_verified: true, created_at: "2026-01-01T00:00:00",
+  notification_prefs: { email_updates: true, follow_up_reminders: true }, email_verified: true, is_admin: false, created_at: "2026-01-01T00:00:00",
 };
 
 export function signIn() {

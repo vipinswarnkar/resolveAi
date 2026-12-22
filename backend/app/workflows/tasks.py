@@ -19,7 +19,13 @@ celery_app.conf.broker_connection_retry_on_startup = True
 
 @worker_process_init.connect
 def _init_worker(**_: object) -> None:
+    from app.core.logging import configure_logging
+    from app.observability.tracing import configure_tracing
     from app.workflows.checkpointer import init_workflow_runtime
+
+    s = get_settings()
+    configure_logging(s.log_level, s.log_format)
+    configure_tracing(s)
 
     init_workflow_runtime()
 

@@ -109,6 +109,7 @@ Docker · GitHub Actions · Pytest · Vitest · Playwright
 
 | Document | Contents |
 |---|---|
+| [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) | Logs, ids, metrics, operations page, optional tracing, what is not covered |
 | [docs/SECURITY.md](docs/SECURITY.md) | Implemented controls, unverified items, known gaps, deployment checklist |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, design decisions, frontend layout, security and known limits |
 | [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md) | The graph, each agent, routing rules, checkpoints, retries, anti-hallucination controls |

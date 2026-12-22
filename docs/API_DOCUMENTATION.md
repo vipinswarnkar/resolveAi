@@ -67,6 +67,11 @@ rejected otherwise.
 | POST | `/api/v1/auth/verify-email` | public | VerifyEmailRequest | 204 none | Confirm an email address using an emailed token |
 | GET | `/api/v1/auth/me/export` | Bearer JWT | - | 200 file | Download everything held about me as JSON |
 | GET | `/api/v1/auth/me/activity` | Bearer JWT | - | 200 SecurityEventOut[] | My recent security events |
+| GET | `/api/v1/admin/overview` | Bearer JWT | - | 200 AdminOverview | Runtime configuration summary and counts |
+| GET | `/api/v1/admin/executions` | Bearer JWT | - | 200 ExecutionRow[] | Recent agent executions (durations, tokens, cost) (query: limit) |
+| GET | `/api/v1/admin/usage` | Bearer JWT | - | 200 UsageReport | LLM usage and estimated cost by provider/model (from the database) (query: hours) |
+| GET | `/api/v1/admin/metrics` | Bearer JWT | - | 200 AdminMetrics | In-process request, provider and agent metrics (this process only) |
+| GET | `/api/v1/admin/audit` | Bearer JWT | - | 200 AuditRow[] | Recent audit events across all users (query: limit) |
 | POST | `/api/v1/complaints` | Bearer JWT | ComplaintCreate | 201 ComplaintOut | Create a complaint |
 | GET | `/api/v1/complaints` | Bearer JWT | - | 200 Page | List my complaints (search, filter, sort, paginate) (query: q, status, category, sort, order, page, page_size) |
 | GET | `/api/v1/complaints/{complaint_id}` | Bearer JWT | - | 200 ComplaintOut | Get a complaint |

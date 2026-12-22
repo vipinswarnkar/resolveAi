@@ -31,6 +31,7 @@ class ProviderCall:
     ok: bool = True
     error_type: str | None = None
     request_id: str | None = None
+    retries: int = 0               # extra attempts made by our own HTTP retry loop (SDK-internal LLM retries are not visible)
 
 
 _collector: ContextVar[list[ProviderCall] | None] = ContextVar("provider_usage_collector", default=None)
@@ -51,11 +52,15 @@ def record(call: ProviderCall) -> None:
     sink = _collector.get()
     if sink is not None:
         sink.append(call)
+    from app.observability.metrics import metrics
+
+    metrics.provider_call(call.kind, call.provider, call.task, call.ok, call.latency_ms,
+                          retries=call.retries, tin=call.input_tokens, tout=call.output_tokens)
     logger.info(
-        "provider_call kind=%s task=%s provider=%s model=%s in=%d out=%d cost_usd=%s ms=%d ok=%s error=%s request_id=%s",
+        "provider_call kind=%s task=%s provider=%s model=%s in=%d out=%d cost_usd=%s ms=%d ok=%s error=%s retries=%d request_id=%s",
         call.kind, call.task, call.provider, call.model, call.input_tokens, call.output_tokens,
         "n/a" if call.cost_usd is None else f"{call.cost_usd:.6f}", call.latency_ms, call.ok,
-        call.error_type or "-", call.request_id or "-",
+        call.error_type or "-", call.retries, call.request_id or "-",
     )
 
 

@@ -31,6 +31,9 @@ access. "Not verified" means written to the vendor's or protocol's documentation
 | Refresh cookie + CSRF (opt-in) | `AUTH_REFRESH_COOKIE=true`: HttpOnly, `SameSite=Strict`, `Secure` in production, path-scoped; cookie refresh needs the `X-Requested-With: resolveai` header and an allowed `Origin` | `test_cookie_*` and `client.test.ts` |
 | Secrets in logs | Redaction filter; vendor SDK loggers pinned to WARNING; provider errors never contain URLs or bodies; tokens and reset links never logged | `test_usage_tracking.py`, `test_email.py`, `test_audit_*` |
 
+| Operator access | `/admin` API and page need an `ADMIN_EMAILS` account (verified email in production); everyone else gets 403; responses carry metadata only and no secrets or user content; viewing the audit list is audited | `test_admin_*` in `test_observability.py` |
+| Trace content | LangSmith tracing is off by default and, when on, hides inputs/outputs unless `TRACING_INCLUDE_CONTENT=true` (checked against a local capture server, not the real service) | `test_trace_content_leaves_the_process_only_when_included` |
+
 ### Implemented, not verified against the real thing
 
 * **ClamAV adapter** (`security/malware.py`): tested against a fake clamd socket that speaks INSTREAM. Not run against a
@@ -86,6 +89,8 @@ the installed environment, and prefer a lock file for production builds. Results
 | `AUTH_REFRESH_COOKIE`, `COOKIE_SECURE` | `false`, production-only | Refresh token in an HttpOnly cookie |
 | `MALWARE_SCAN`, `CLAMAV_*`, `MALWARE_SCAN_FAIL_CLOSED` | `off`, ..., `true` | Upload scanning |
 | `CORS_ORIGINS` | localhost dev origins | Explicit origins only in production |
+| `ADMIN_EMAILS` | empty | Accounts allowed to open the operations pages |
+| `LANGSMITH_TRACING`, `TRACING_INCLUDE_CONTENT` | `false`, `false` | Optional tracing; including content sends complaint text to LangSmith |
 
 ## Handling personal data
 

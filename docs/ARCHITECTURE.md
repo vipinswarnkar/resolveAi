@@ -170,3 +170,11 @@ Models `EmailToken` and `EmailDelivery` (migration `0003`) hold hashed tokens an
 hooks: `AuthService` (verification, reset, password changed), `runner._after_run` (approval ready), `finalize_node`
 (investigation completed) and `SubmissionService.update` (status update). Hooks never raise into the request or the
 workflow. See `INTEGRATION_GUIDE.md` for modes, limits and the unverified-live caveat.
+
+## Observability (Phase 2, Stage 9)
+
+Request, investigation, execution and agent ids are context variables stamped onto every log record
+(`core/context.py`, `core/logging.py`); JSON logging is optional. `observability/metrics.py` keeps bounded in-process
+histograms fed by `usage.record` (provider calls), the ASGI middleware (routes) and the agent node (agent runs).
+`observability/tracing.py` maps settings to LangSmith environment variables and hides content by default. `/api/v1/admin/*`
+and the `/admin` page expose metadata and aggregates to `ADMIN_EMAILS` accounts. Details and limits: `docs/OBSERVABILITY.md`.

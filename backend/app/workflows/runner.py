@@ -1,6 +1,7 @@
 """Executes and resumes workflows, and dispatches them to the configured task runner."""
 
 import logging
+import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
@@ -10,6 +11,8 @@ from langgraph.types import Command
 from app.core.config import get_settings
 from app.core.errors import ProviderError
 from app.models.enums import ComplaintStatus
+from app.core.context import bind
+from app.observability.tracing import trace_metadata
 from app.workflows import recorder
 from app.workflows.checkpointer import get_graph
 
@@ -18,13 +21,23 @@ _executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="workflow")
 
 
 def _config(investigation_id) -> dict[str, Any]:
-    return {"configurable": {"thread_id": str(investigation_id)}, "recursion_limit": 80}
+    return {
+        "configurable": {"thread_id": str(investigation_id)}, "recursion_limit": 80,
+        "run_name": "resolveai_investigation", "tags": ["resolveai"],
+        "metadata": trace_metadata(str(investigation_id), get_settings().mock_mode),
+    }
 
 
 def execute(investigation_id: str, command: dict[str, Any]) -> None:
     """Run (or resume) the graph until it finishes or hits a human checkpoint."""
     inv = str(investigation_id)
+    with bind(investigation_id=inv):
+        _execute(inv, command)
+
+
+def _execute(inv: str, command: dict[str, Any]) -> None:
     cfg = _config(inv)
+    started = time.monotonic()
     try:
         graph = get_graph()
         if command["kind"] == "start":
@@ -32,6 +45,7 @@ def execute(investigation_id: str, command: dict[str, Any]) -> None:
         else:
             graph.invoke(Command(resume=command["value"]), cfg)
         _after_run(graph, inv, cfg)
+        logger.info("workflow_run_finished kind=%s ms=%d", command["kind"], int((time.monotonic() - started) * 1000))
     except Exception as exc:  # noqa: BLE001 - never leave an investigation stuck in 'running'
         logger.exception("workflow_crashed investigation=%s type=%s", inv, type(exc).__name__)
         msg = f"Unexpected workflow error ({type(exc).__name__})"

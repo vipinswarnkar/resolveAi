@@ -193,3 +193,9 @@ export interface FilingPreparation {
 export function asResult<T>(value: unknown): T | null {
   return value && typeof value === "object" ? (value as T) : null;
 }
+
+export type AdminOverview = S["AdminOverview"];
+export type AdminExecution = S["ExecutionRow"];
+export type AdminUsage = S["UsageReport"];
+export type AdminMetrics = S["AdminMetrics"];
+export type AdminAuditRow = S["AuditRow"];

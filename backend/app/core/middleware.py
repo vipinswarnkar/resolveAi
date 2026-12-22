@@ -3,7 +3,9 @@
 Pure ASGI (not ``BaseHTTPMiddleware``) so streaming and file responses are untouched and context variables propagate.
 """
 
+import logging
 import re
+import time
 import uuid
 
 from starlette.datastructures import Headers, MutableHeaders
@@ -11,6 +13,9 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.core.config import get_settings
 from app.core.context import client_ip_var, request_id_var
+from app.observability.metrics import metrics
+
+access_log = logging.getLogger("resolveai.access")
 
 _REQUEST_ID = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
 _DOC_PATHS = ("/docs", "/redoc", "/openapi.json")
@@ -50,9 +55,13 @@ class SecurityMiddleware:
         t2 = client_ip_var.set(resolve_client_ip(scope, headers, s.trusted_proxy_hops))
         path = scope.get("path", "")
         is_doc = path in _DOC_PATHS
+        started = time.monotonic()
+        status_code = 500
 
         async def send_wrapper(message: Message) -> None:
+            nonlocal status_code
             if message["type"] == "http.response.start":
+                status_code = message["status"]
                 h = MutableHeaders(scope=message)
                 h["X-Request-ID"] = rid
                 h["X-Content-Type-Options"] = "nosniff"
@@ -70,5 +79,11 @@ class SecurityMiddleware:
         try:
             await self.app(scope, receive, send_wrapper)
         finally:
+            ms = int((time.monotonic() - started) * 1000)
+            # Route *template* (e.g. /complaints/{id}), never the raw path or query string: bounded label space, no ids.
+            route = getattr(scope.get("route"), "path", None) or "unmatched"
+            metrics.http_request(scope.get("method", "?"), route, status_code, ms)
+            if path != "/health":  # probes would drown everything else
+                access_log.info("request method=%s route=%s status=%d ms=%d", scope.get("method"), route, status_code, ms)
             request_id_var.reset(t1)
             client_ip_var.reset(t2)

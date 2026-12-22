@@ -34,19 +34,23 @@ class RetryingHttp:
     def _call(self, method: str, url: str, *, task: str | None = None, **kw: Any) -> Any:
         started = time.monotonic()
         err: str | None = None
+        attempts = [0]
         try:
-            return self._call_with_retries(method, url, **kw)
+            return self._call_with_retries(method, url, _attempts=attempts, **kw)
         except ProviderError as exc:
             err = type(exc).__name__
             raise
         finally:
             usage.record(usage.ProviderCall(
                 kind=self.kind, task=task or self.kind, provider=self.name, model=None,
-                latency_ms=int((time.monotonic() - started) * 1000), ok=err is None, error_type=err))
+                latency_ms=int((time.monotonic() - started) * 1000), ok=err is None, error_type=err,
+                retries=max(0, attempts[0] - 1)))
 
-    def _call_with_retries(self, method: str, url: str, **kw: Any) -> Any:
+    def _call_with_retries(self, method: str, url: str, _attempts: list[int] | None = None, **kw: Any) -> Any:
         last: ProviderError | None = None
         for attempt in range(self._retries + 1):
+            if _attempts is not None:
+                _attempts[0] = attempt + 1
             delay = 0.5 * (2 ** attempt)
             try:
                 r = self._client.request(method, url, timeout=self._timeout, **kw)
