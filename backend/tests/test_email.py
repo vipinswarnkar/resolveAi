@@ -493,25 +493,65 @@ def resend(handler):
         return handler(req, len(seen))
 
     s = Settings(_env_file=None, resend_api_key="re_SECRET", email_from="ResolveAI <noreply@resolveai.example>")
-    return ResendNotificationProvider(s, httpx.Client(transport=httpx.MockTransport(h)), sleep=lambda x: None), seen
+    sleeps: list[float] = []
+    p = ResendNotificationProvider(s, httpx.Client(transport=httpx.MockTransport(h)), sleep=sleeps.append)
+    p.sleeps = sleeps
+    return p, seen
 
 
-def test_resend_request_shape_and_secret_handling():
+def test_resend_sdk_request_shape_idempotency_and_secret_handling():
     import json
 
     p, seen = resend(lambda req, n: httpx.Response(200, json={"id": "1"}))
     p.send_email(MSG)
     r = seen[0]
-    assert r.url == "https://api.resend.com/emails" and r.headers["authorization"] == "Bearer re_SECRET"
+    assert str(r.url) == "https://api.resend.com/emails" and r.headers["authorization"] == "Bearer re_SECRET"
+    assert r.headers["idempotency-key"]
     body = json.loads(r.content)
     assert body["to"] == ["asha@example.com"] and body["html"] and body["text"] and body["from"].startswith("ResolveAI")
-    p, _ = resend(lambda req, n: httpx.Response(401, text="re_SECRET"))
+    p, _ = resend(lambda req, n: httpx.Response(401, json={"statusCode": 401, "name": "invalid_api_key",
+                                                           "message": "re_SECRET is invalid"}))
     with pytest.raises(ProviderAuthError) as e:
         p.send_email(MSG)
-    assert "SECRET" not in e.value.message
-    p, seen = resend(lambda req, n: httpx.Response(429) if n == 1 else httpx.Response(200, json={}))
+    assert "SECRET" not in e.value.message and e.value.retryable is False
+
+
+def test_resend_retries_429_and_5xx_with_the_same_idempotency_key():
+    p, seen = resend(lambda req, n: httpx.Response(429, json={"statusCode": 429, "name": "rate_limit_exceeded",
+                                                              "message": "slow"}) if n == 1 else httpx.Response(200, json={"id": "x"}))
     p.send_email(MSG)
-    assert len(seen) == 2
+    assert len(seen) == 2 and seen[0].headers["idempotency-key"] == seen[1].headers["idempotency-key"]
+    assert p.sleeps == [0.5]
+    p, seen = resend(lambda req, n: httpx.Response(500, json={"statusCode": 500, "name": "application_error", "message": "x"}))
+    with pytest.raises(ProviderError):
+        p.send_email(MSG)
+    assert len(seen) == 2  # one try + one retry
+
+
+def test_resend_validation_error_is_not_retried_and_non_json_is_typed():
+    p, seen = resend(lambda req, n: httpx.Response(422, json={"statusCode": 422, "name": "validation_error", "message": "bad to"}))
+    with pytest.raises(ProviderBadRequestError):
+        p.send_email(MSG)
+    assert len(seen) == 1
+    p, _ = resend(lambda req, n: httpx.Response(502, text="<html>bad gateway</html>"))
+    with pytest.raises(ProviderError):
+        p.send_email(MSG)
+
+
+def test_resend_timeout_is_typed_and_recorded():
+    from app.integrations import usage
+
+    def boom(req, n):
+        raise httpx.ReadTimeout("slow", request=req)
+
+    p, _ = resend(boom)
+    with usage.collect() as calls:
+        with pytest.raises(ProviderError):
+            p.send_email(MSG)
+    assert calls[0].kind == "email" and calls[0].ok is False and calls[0].retries == 1
+
+
+def test_resend_requires_config():
     with pytest.raises(ProviderConfigurationError):
         ResendNotificationProvider(Settings(_env_file=None, resend_api_key=""))
 

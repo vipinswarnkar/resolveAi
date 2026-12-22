@@ -108,10 +108,10 @@ def get_ocr(s: Settings | None = None) -> OCRProvider:
     def build() -> OCRProvider:
         if s.mock_mode:
             return MockOCRProvider()
-        from app.integrations.real.ocr import RealOCRProvider
+        from app.integrations.real.ocr import RealOCRProvider, TesseractOCRProvider
 
-        _require("OCR", s.ocr_provider, ("real",))
-        return RealOCRProvider(s)
+        _require("OCR", s.ocr_provider, ("real", "tesseract"))
+        return TesseractOCRProvider(s) if s.ocr_provider == "tesseract" else RealOCRProvider(s)
 
     return _once("ocr", build)  # type: ignore[return-value]
 

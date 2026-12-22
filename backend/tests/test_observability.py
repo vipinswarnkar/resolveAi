@@ -11,7 +11,6 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import httpx
 import pytest
 from sqlalchemy import select, update
 
@@ -23,7 +22,6 @@ from app.integrations import usage
 from app.models import AgentExecution, AuditEvent, User
 from app.observability.metrics import BUCKETS_MS, MAX_SERIES, Registry, Stat, metrics
 from app.observability.tracing import configure_tracing, trace_metadata
-from app.integrations.real.search import TavilySearchProvider
 from tests.conftest import API, COMPLAINT, headers_for, register
 
 ADMIN = "boss@example.com"
@@ -161,23 +159,26 @@ def test_provider_calls_feed_metrics_with_tokens_and_outcome():
 
 
 def _tavily(handler, retries=2):
-    s = Settings(_env_file=None, tavily_api_key="tvly-x", search_max_retries=retries)
-    return TavilySearchProvider(s, httpx.Client(transport=httpx.MockTransport(handler)), sleep=lambda _: None)
+    from tests.test_search_grounding import tavily
+
+    return tavily(handler, search_max_retries=retries)[0]
 
 
 def test_http_adapter_reports_retries_and_failures():
+    from tests.test_search_grounding import Resp
+
     n = {"i": 0}
 
-    def flaky(req):
+    def flaky(req, i):
         n["i"] += 1
-        return httpx.Response(503) if n["i"] < 3 else httpx.Response(200, json={"results": []})
+        return Resp(503) if n["i"] < 3 else Resp(200, {"results": []})
     _tavily(flaky).search("acme refund policy")
     row = next(r for r in metrics.snapshot()["provider_calls"] if r["kind"] == "search")
     assert row["outcome"] == "ok" and row["retries"] == 2 and n["i"] == 3
 
     metrics.reset()
     with pytest.raises(Exception):
-        _tavily(lambda req: httpx.Response(503), retries=1).search("x")
+        _tavily(lambda req, i: Resp(503), retries=1).search("x")
     row = next(r for r in metrics.snapshot()["provider_calls"] if r["kind"] == "search")
     assert row["outcome"] == "error" and row["retries"] == 1
 

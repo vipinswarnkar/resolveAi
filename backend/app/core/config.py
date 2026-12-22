@@ -100,7 +100,9 @@ class Settings(BaseSettings):
     # Provider selection (real mode)
     llm_provider: str = "claude"
     search_provider: str = "tavily"
-    ocr_provider: str = "real"
+    ocr_provider: str = "real"              # real (Google Vision) | tesseract (local binary)
+    tesseract_lang: str = "eng"             # e.g. "eng+hin"; the language packs must be installed
+    tesseract_cmd: str = ""                 # path to the tesseract binary if it is not on PATH
     embedding_provider: str = "real"
     vector_store_provider: str = "qdrant"
     gov_provider: str = "guided"

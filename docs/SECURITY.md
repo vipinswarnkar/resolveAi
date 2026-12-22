@@ -67,7 +67,7 @@ Run on 2026-12-22 against the environment this repository was developed in:
 
 | Tool | Result |
 |---|---|
-| `pip-audit` on the pinned `backend/requirements.lock` (the versions the image installs) and on the installed test environment | **1 advisory**: `pillow 13.0.0`, CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 (crash in `ImageMath` integer divide/modulo on a crafted mode-`I` TIFF). **No fixed version was listed.** Pillow arrives only through `reportlab` (PDF export); this code does not import PIL and never calls `ImageMath`, so the vulnerable path is not reachable from the application. Re-check and upgrade when a fix ships. |
+| `pip-audit` on the pinned `backend/requirements.lock` (the versions the image installs) and on the installed test environment | **1 advisory**: `pillow 13.0.0`, CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 (crash in `ImageMath` integer divide/modulo on a crafted mode-`I` TIFF). **No fixed version was listed.** Pillow arrives through `reportlab` (PDF export) and is imported directly only by the local Tesseract OCR adapter, which calls `Image.open`/`load`/`convert` and never `ImageMath`, so the vulnerable path is not reachable from the application. Re-check and upgrade when a fix ships. |
 | `npm audit` (all dependencies) | 0 vulnerabilities |
 
 Commands: `pip-audit -r backend/requirements.lock --no-deps --disable-pip` and `cd frontend && npm audit`.

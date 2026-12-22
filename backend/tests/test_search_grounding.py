@@ -1,12 +1,11 @@
 """Stage 4: web-search adapters (mocked transport), source classification and policy grounding.
 
-No test here touches the network. The adapters are exercised through ``httpx.MockTransport``; **live verification
+No test here touches the network. The adapters run the *real* official SDKs (tavily-python, google-api-python-client) over a fake transport; **live verification
 against Tavily and Google is pending credentials.**
 """
 
 from datetime import datetime, timedelta, timezone
 
-import httpx
 import pytest
 
 from app.agents.policy import PolicyResearchAgent
@@ -32,20 +31,70 @@ def settings(**kw):
     return Settings(_env_file=None, **base)
 
 
-def client(handler):
-    seen: list[httpx.Request] = []
+class Resp:
+    """What a fake transport answers with."""
 
-    def wrapped(req):
-        seen.append(req)
-        return handler(req, len(seen))
+    def __init__(self, status=200, json=None, text=None, headers=None):
+        self.status, self.json, self.text, self.headers = status, json, text, headers or {}
 
-    return httpx.Client(transport=httpx.MockTransport(wrapped)), seen
+    @property
+    def body(self) -> bytes:
+        import json as _json
+        return (self.text if self.text is not None else _json.dumps(self.json)).encode()
+
+
+class _Seen:
+    """Records each outgoing request, then answers via ``handler(req, n)`` (or raises what the handler raises)."""
+
+    def __init__(self, handler):
+        self.handler, self.seen = handler, []
+
+    def answer(self, req):
+        self.seen.append(req)
+        return self.handler(req, len(self.seen))
+
+
+def _requests_session(seen: _Seen):
+    """A real requests.Session whose transport is the fake: the Tavily SDK runs its own request/error code."""
+    import requests
+    from requests.adapters import BaseAdapter
+
+    class Adapter(BaseAdapter):
+        def send(self, request, **kw):
+            r = seen.answer(request)
+            out = requests.Response()
+            out.status_code, out._content, out.headers = r.status, r.body, requests.structures.CaseInsensitiveDict(r.headers)
+            out.request = request
+            return out
+
+        def close(self):
+            pass
+
+    s = requests.Session()
+    s.mount("https://", Adapter())
+    return s
 
 
 def tavily(handler, **kw):
-    c, seen = client(handler)
-    sleeps: list[float] = []
-    return TavilySearchProvider(settings(**kw), c, sleep=sleeps.append), seen, sleeps
+    from tavily import TavilyClient
+
+    seen, sleeps = _Seen(handler), []
+    st = settings(**kw)
+    sdk = TavilyClient(api_key=st.tavily_api_key, session=_requests_session(seen))
+    return TavilySearchProvider(st, sdk, sleep=sleeps.append), seen.seen, sleeps
+
+
+def google(handler, **kw):
+    import httplib2
+
+    seen, sleeps = _Seen(handler), []
+
+    class FakeHttp(httplib2.Http):
+        def request(self, uri, method="GET", body=None, headers=None, **k):
+            r = seen.answer(type("Req", (), {"url": uri, "method": method})())
+            return httplib2.Response({"status": str(r.status), "content-type": "application/json", **r.headers}), r.body
+
+    return GoogleSearchProvider(settings(**kw), sleep=sleeps.append, http=FakeHttp()), seen.seen, sleeps
 
 
 OK_BODY = {"results": [
@@ -55,39 +104,36 @@ OK_BODY = {"results": [
     {"title": "Odd score", "url": "https://blog.example.org/acme", "content": "y", "score": "high"}]}
 
 
-# ------------------------------------------------------------------------------ adapters
+# ------------------------------------------------------------------------------ adapters (official SDKs)
 def test_tavily_request_and_parsing_keeps_only_provider_data():
-    p, seen, _ = tavily(lambda req, n: httpx.Response(200, json=OK_BODY), search_blocked_domains="spam.com")
+    p, seen, _ = tavily(lambda req, n: Resp(200, OK_BODY), search_blocked_domains="spam.com")
     res = p.search("acme return policy", company="Acme", max_results=3)
     req = seen[0]
-    assert req.url == "https://api.tavily.com/search" and req.headers["authorization"] == "Bearer tvly-SECRET-KEY"
+    assert req.url == "https://api.tavily.com/search" and req.headers["Authorization"] == "Bearer tvly-SECRET-KEY"
     import json
-    sent = json.loads(req.content)
+    sent = json.loads(req.body)
     assert sent["query"] == "acme return policy" and sent["max_results"] == 3 and sent["exclude_domains"] == ["spam.com"]
     assert [r.url for r in res] == ["https://www.acme.com/returns", "https://blog.example.org/acme"]  # no-URL item dropped
     assert res[0].confidence == 0.91 and res[0].published == "2026-03-01"
     assert res[1].confidence == 0.5  # unreadable score falls back, it is not invented as high
 
 
-def test_tavily_retries_429_honouring_retry_after_then_succeeds():
-    def h(req, n):
-        return httpx.Response(429, headers={"retry-after": "3"}) if n < 3 else httpx.Response(200, json=OK_BODY)
-
-    p, seen, sleeps = tavily(h)
-    assert len(p.search("q")) == 2 and len(seen) == 3 and sleeps == [3.0, 3.0]
-
-
-def test_tavily_rate_limit_exhaustion_is_typed():
-    p, seen, _ = tavily(lambda req, n: httpx.Response(429))
+def test_tavily_rate_limit_is_retried_then_typed():
+    p, seen, sleeps = tavily(lambda req, n: Resp(429, {"detail": {"error": "limit"}}))
     with pytest.raises(ProviderRateLimitError):
         p.search("q")
-    assert len(seen) == 3  # 1 try + 2 retries
+    assert len(seen) == 3 and sleeps == [0.5, 1.0]  # 1 try + 2 retries, exponential backoff
 
 
-@pytest.mark.parametrize("status,exc", [(401, ProviderAuthError), (403, ProviderAuthError),
+def test_tavily_recovers_after_a_transient_failure():
+    p, seen, sleeps = tavily(lambda req, n: Resp(503) if n < 3 else Resp(200, OK_BODY))
+    assert len(p.search("q")) == 2 and len(seen) == 3 and len(sleeps) == 2
+
+
+@pytest.mark.parametrize("status,exc", [(401, ProviderAuthError), (403, ProviderAuthError), (432, ProviderAuthError),
                                         (400, ProviderBadRequestError)])
 def test_tavily_fails_fast_on_client_errors(status, exc):
-    p, seen, sleeps = tavily(lambda req, n: httpx.Response(status, text="tvly-SECRET-KEY echoed"))
+    p, seen, sleeps = tavily(lambda req, n: Resp(status, text='{"detail":{"error":"tvly-SECRET-KEY echoed"}}'))
     with pytest.raises(exc) as e:
         p.search("q")
     assert len(seen) == 1 and not sleeps and e.value.retryable is False
@@ -95,58 +141,76 @@ def test_tavily_fails_fast_on_client_errors(status, exc):
 
 
 def test_tavily_5xx_retries_then_raises():
-    p, seen, _ = tavily(lambda req, n: httpx.Response(503))
+    p, seen, _ = tavily(lambda req, n: Resp(503))
     with pytest.raises(ProviderError) as e:
         p.search("q")
     assert len(seen) == 3 and "503" in e.value.message
 
 
 def test_timeout_and_connection_errors_are_typed_and_do_not_leak_the_url():
+    import requests
+
     def boom_timeout(req, n):
-        raise httpx.ReadTimeout("slow", request=req)
+        raise requests.exceptions.ReadTimeout("slow")
 
     p, _, _ = tavily(boom_timeout, search_max_retries=0)
     with pytest.raises(ProviderTimeoutError):
         p.search("q")
 
     def boom_conn(req, n):
-        raise httpx.ConnectError("could not reach https://x/?key=g-SECRET-KEY", request=req)
+        raise requests.exceptions.ConnectionError("could not reach https://x/?key=tvly-SECRET-KEY")
 
-    c, _ = client(boom_conn)
-    g = GoogleSearchProvider(settings(search_max_retries=0), c, sleep=lambda s: None)
+    p, _, _ = tavily(boom_conn, search_max_retries=0)
     with pytest.raises(ProviderError) as e:
+        p.search("q")
+    assert "SECRET" not in e.value.message
+
+    def g_conn(req, n):
+        raise ConnectionRefusedError("could not reach https://x/?key=g-SECRET-KEY")
+
+    g, _, _ = google(g_conn, search_max_retries=0)
+    with pytest.raises(ProviderError) as e2:
         g.search("q")
-    assert "SECRET" not in e.value.message and "ConnectError" in e.value.message
+    assert "SECRET" not in e2.value.message and "ConnectionRefusedError" in e2.value.message
 
 
-def test_non_json_and_wrong_shape_responses_are_output_errors():
-    for resp in (httpx.Response(200, text="<html>"), httpx.Response(200, json=[1, 2])):
-        p, _, _ = tavily(lambda req, n, r=resp: r)
-        with pytest.raises(ProviderOutputError):
-            p.search("q")
+def test_wrong_shape_responses_are_output_errors():
+    p, _, _ = tavily(lambda req, n: Resp(200, [1, 2]))
+    with pytest.raises(ProviderOutputError):
+        p.search("q")
 
 
 def test_google_request_parsing_and_quota_403():
+    from urllib.parse import parse_qs, urlparse
+
     body = {"items": [{"title": "T1", "link": "https://acme.com/a", "snippet": "s1"},
                       {"title": "T2", "link": "https://acme.com/b", "snippet": "s2"}, {"title": "no link"}]}
-    c, seen = client(lambda req, n: httpx.Response(200, json=body))
-    g = GoogleSearchProvider(settings(search_blocked_domains="spam.com"), c, sleep=lambda s: None)
+    g, seen, _ = google(lambda req, n: Resp(200, body), search_blocked_domains="spam.com")
     res = g.search("acme refund", max_results=20)
-    q = seen[0].url.params
-    assert q["cx"] == "cx-1" and q["num"] == "10" and q["q"] == "acme refund -site:spam.com"
+    u = urlparse(seen[0].url)
+    q = {k: v[0] for k, v in parse_qs(u.query).items()}
+    assert u.path == "/customsearch/v1" and q["cx"] == "cx-1" and q["num"] == "10" and q["q"] == "acme refund -site:spam.com"
+    assert q["key"] == "g-SECRET-KEY"  # the SDK sends the key; it must never reach our errors or logs
     assert [r.url for r in res] == ["https://acme.com/a", "https://acme.com/b"]
     assert res[0].confidence > res[1].confidence  # rank-derived, documented as not a provider score
 
-    c2, _ = client(lambda req, n: httpx.Response(403, text='{"error":{"errors":[{"reason":"dailyLimitExceeded"}]}}'))
+    g2, _, _ = google(lambda req, n: Resp(403, {"error": {"code": 403, "message": "Quota", "errors": [
+        {"reason": "dailyLimitExceeded", "domain": "usageLimits"}]}}), search_max_retries=0)
     with pytest.raises(ProviderRateLimitError):
-        GoogleSearchProvider(settings(search_max_retries=0), c2).search("q")
-    c3, _ = client(lambda req, n: httpx.Response(403, text='{"error":{"errors":[{"reason":"forbidden"}]}}'))
-    with pytest.raises(ProviderAuthError):
-        GoogleSearchProvider(settings(), c3).search("q")
+        g2.search("q")
+    g3, _, _ = google(lambda req, n: Resp(403, {"error": {"code": 403, "message": "no", "errors": [{"reason": "forbidden"}]}}))
+    with pytest.raises(ProviderAuthError) as e:
+        g3.search("q")
+    assert "SECRET" not in e.value.message
+
+
+def test_google_retries_5xx_and_honours_retry_after():
+    g, seen, sleeps = google(lambda req, n: Resp(503, headers={"retry-after": "3"}) if n < 3 else Resp(200, {"items": []}))
+    assert g.search("q") == [] and len(seen) == 3 and sleeps == [3.0, 3.0]
 
 
 def test_search_calls_are_recorded_without_polluting_llm_totals():
-    p, _, _ = tavily(lambda req, n: httpx.Response(200, json=OK_BODY))
+    p, _, _ = tavily(lambda req, n: Resp(200, OK_BODY))
     with usage.collect() as calls:
         p.search("q")
     assert [c.kind for c in calls] == ["search"] and calls[0].ok

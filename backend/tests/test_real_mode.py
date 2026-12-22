@@ -79,7 +79,7 @@ def test_unknown_provider_names_fail():
 def test_single_implementation_selectors_reject_unknown_values():
     """OCR/embedding/vector/gov each have one real adapter; a typo must fail, not be silently ignored."""
     with pytest.raises(ProviderConfigurationError, match="(?i)supported"):
-        factory.get_ocr(real(ocr_provider="tesseract", ocr_api_key="k"))
+        factory.get_ocr(real(ocr_provider="textract", ocr_api_key="k"))
     with pytest.raises(ProviderConfigurationError, match="(?i)supported"):
         factory.get_embeddings(real(embedding_provider="x", embedding_api_key="k", embedding_base_url="http://e", embedding_model="m"))
     with pytest.raises(ProviderConfigurationError, match="(?i)supported"):
@@ -127,3 +127,12 @@ def test_investigation_in_real_mode_without_keys_fails_visibly(client, auth, com
         monkeypatch.setenv("MOCK_MODE", "true")
         cfg.reset_settings_cache()
         factory.clear_overrides()
+
+
+@pytest.mark.skipif(__import__("shutil").which("tesseract") is None, reason="tesseract binary not installed")
+def test_tesseract_ocr_needs_no_api_key():
+    from app.integrations.real.ocr import TesseractOCRProvider
+
+    factory.clear_overrides()
+    assert isinstance(factory.get_ocr(real(ocr_provider="tesseract", ocr_api_key="")), TesseractOCRProvider)
+    factory.clear_overrides()

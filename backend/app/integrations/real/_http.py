@@ -81,11 +81,15 @@ class RetryingHttp:
         raise last
 
     def _error_for(self, r: httpx.Response) -> ProviderError:
-        c = r.status_code
-        if c in (401, 403):
-            return ProviderAuthError(f"{self.name} rejected the credentials (HTTP {c}). Check the API key.")
-        if c == 429:
-            return ProviderRateLimitError(f"{self.name} rate limit or quota exceeded (HTTP 429).")
-        if c in (400, 404, 422):
-            return ProviderBadRequestError(f"{self.name} rejected the request (HTTP {c}).")
-        return ProviderError(f"{self.name} returned HTTP {c}.")
+        return error_for_status(self.name, r.status_code)
+
+
+def error_for_status(name: str, c: int) -> ProviderError:
+    """The typed, safe-to-show error for an HTTP status (no URL, no body)."""
+    if c in (401, 403):
+        return ProviderAuthError(f"{name} rejected the credentials (HTTP {c}). Check the API key.")
+    if c == 429:
+        return ProviderRateLimitError(f"{name} rate limit or quota exceeded (HTTP 429).")
+    if c in (400, 404, 422):
+        return ProviderBadRequestError(f"{name} rejected the request (HTTP {c}).")
+    return ProviderError(f"{name} returned HTTP {c}.")

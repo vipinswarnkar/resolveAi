@@ -1,12 +1,8 @@
-"""Stage 6: OCR adapter (mocked transport), per-page extraction, document intelligence, background processing.
+"""Stage 6: OCR adapters (Vision SDK with protobuf responses, Tesseract), per-page extraction, document intelligence, background processing.
 
 No test calls a real OCR service. **Live Google Vision verification is pending credentials.**
 """
 
-import base64
-import json
-
-import httpx
 import pymupdf
 import pytest
 
@@ -14,6 +10,7 @@ from app.core import config
 from app.core.config import Settings
 from app.core.errors import (
     ProviderAuthError, ProviderBadRequestError, ProviderConfigurationError, ProviderError, ProviderRateLimitError,
+    ProviderTimeoutError,
 )
 from app.integrations.base import OCRProvider, OCRResult
 from app.integrations.real.ocr import RealOCRProvider, mean_word_confidence
@@ -27,71 +24,113 @@ def cfg(**kw):
     return Settings(_env_file=None, **{"ocr_api_key": "ocr-SECRET", "ocr_max_retries": 1, **kw})
 
 
-def vision(handler, **kw):
-    seen: list[httpx.Request] = []
-
-    def h(req):
-        seen.append(req)
-        return handler(req, len(seen))
-
-    return RealOCRProvider(cfg(**kw), httpx.Client(transport=httpx.MockTransport(h)), sleep=lambda s: None), seen
-
-
 def words(*confs):
     return {"pages": [{"blocks": [{"paragraphs": [{"words": [{"confidence": c} for c in confs]}]}]}]}
 
 
+class FakeVision:
+    """Stands in for ``ImageAnnotatorClient``: returns real ``AnnotateImageResponse`` protobuf messages (or raises the
+    SDK's own exceptions), so the adapter's parsing runs against the real message types."""
+
+    def __init__(self, behaviour):
+        self.behaviour, self.calls, self.kwargs = behaviour, 0, []
+
+    def document_text_detection(self, image=None, **kw):
+        self.calls += 1
+        self.kwargs.append((image, kw))
+        out = self.behaviour(self.calls)
+        if isinstance(out, Exception):
+            raise out
+        return out
+
+
+def response(text="", confs=(), error_code=0):
+    from google.cloud import vision
+
+    words_ = [vision.Word(confidence=c) for c in confs]
+    annotation = vision.TextAnnotation(text=text, pages=[vision.Page(blocks=[vision.Block(
+        paragraphs=[vision.Paragraph(words=words_)])])]) if (text or confs) else vision.TextAnnotation()
+    err = {"code": error_code, "message": "ocr-SECRET bad image"} if error_code else {}
+    return vision.AnnotateImageResponse(full_text_annotation=annotation, error=err)
+
+
+def vision(behaviour, **kw):
+    fake = FakeVision(behaviour)
+    return RealOCRProvider(cfg(**kw), fake, sleep=lambda s: None), fake
+
+
 # -------------------------------------------------------------------------------- adapter
 def test_vision_request_response_and_mean_confidence():
-    body = {"responses": [{"fullTextAnnotation": {"text": "TAX INVOICE Total Rs 100", **words(0.9, 0.7, 0.8)}}]}
-    p, seen = vision(lambda req, n: httpx.Response(200, json=body))
+    p, fake = vision(lambda n: response("TAX INVOICE Total Rs 100", (0.9, 0.7, 0.8)))
     r = p.extract_text(PNG, "image/png", "inv.png", hints={"company_name": "Acme Secret Corp"})
     assert r.text.startswith("TAX INVOICE") and r.confidence == pytest.approx(0.8) and r.engine == "google-vision"
-    req = seen[0]
-    assert req.headers["x-goog-api-key"] == "ocr-SECRET" and "ocr-SECRET" not in str(req.url) and "key=" not in str(req.url)
-    sent = json.loads(req.content)
-    assert base64.b64decode(sent["requests"][0]["image"]["content"]) == PNG
-    assert "Acme Secret Corp" not in req.content.decode()  # complaint hints are never sent to the OCR service
+    image, kw = fake.kwargs[0]
+    assert image.content == PNG and kw["retry"] is None and kw["timeout"] == 60.0  # our retry loop is the only one
+    assert "Acme Secret Corp" not in repr(fake.kwargs)  # complaint hints are never sent to the OCR service
+
+
+def test_vision_sdk_builds_a_rest_client_with_the_key_in_client_options(monkeypatch):
+    from google.cloud import vision
+
+    seen = {}
+
+    class Spy:
+        def __init__(self, **kw):
+            seen.update(kw)
+
+    monkeypatch.setattr(vision, "ImageAnnotatorClient", Spy)
+    RealOCRProvider(cfg())
+    assert seen == {"client_options": {"api_key": "ocr-SECRET"}, "transport": "rest"}
 
 
 def test_confidence_is_none_when_the_engine_reports_none():
-    body = {"responses": [{"fullTextAnnotation": {"text": "hello", "pages": [{"blocks": []}]}}]}
-    p, _ = vision(lambda req, n: httpx.Response(200, json=body))
+    p, _ = vision(lambda n: response("hello", (0.0, 0.0)))  # protobuf cannot tell absent from 0.0
     assert p.extract_text(PNG, "image/png", "x.png").confidence is None
     assert mean_word_confidence({}) is None and mean_word_confidence(words("bad", None)) is None
+    assert mean_word_confidence(words(0.5, 1.0)) == 0.75  # the dict form is still understood
 
 
 def test_empty_text_has_no_confidence():
-    p, _ = vision(lambda req, n: httpx.Response(200, json={"responses": [{}]}))
+    p, _ = vision(lambda n: response())
     r = p.extract_text(PNG, "image/png", "x.png")
     assert r.text == "" and r.confidence is None
 
 
-def test_error_inside_http_200_is_an_error_without_leaking_detail():
-    p, _ = vision(lambda req, n: httpx.Response(200, json={"responses": [{"error": {"code": 3, "message": "ocr-SECRET bad image"}}]}))
+def test_error_inside_a_successful_call_is_an_error_without_leaking_detail():
+    p, _ = vision(lambda n: response(error_code=3))
     with pytest.raises(ProviderError) as e:
         p.extract_text(PNG, "image/png", "x.png")
     assert "code 3" in e.value.message and "SECRET" not in e.value.message
 
 
-def test_http_errors_are_typed_and_retried_appropriately():
-    p, seen = vision(lambda req, n: httpx.Response(403, text="ocr-SECRET"))
-    with pytest.raises(ProviderAuthError):
+def test_sdk_errors_are_typed_and_retried_appropriately():
+    from google.api_core import exceptions as ge
+
+    p, fake = vision(lambda n: ge.PermissionDenied("ocr-SECRET denied https://vision.googleapis.com/?key=ocr-SECRET"))
+    with pytest.raises(ProviderAuthError) as e:
         p.extract_text(PNG, "image/png", "x.png")
-    assert len(seen) == 1
-    p, seen = vision(lambda req, n: httpx.Response(429))
+    assert fake.calls == 1 and "SECRET" not in e.value.message
+    p, fake = vision(lambda n: ge.ResourceExhausted("quota"))
     with pytest.raises(ProviderRateLimitError):
         p.extract_text(PNG, "image/png", "x.png")
-    assert len(seen) == 2
+    assert fake.calls == 2
+    p, fake = vision(lambda n: ge.ServiceUnavailable("down") if n == 1 else response("ok", (0.9,)))
+    assert p.extract_text(PNG, "image/png", "x.png").text == "ok" and fake.calls == 2
+    p, _ = vision(lambda n: ge.DeadlineExceeded("slow"), ocr_max_retries=0)
+    with pytest.raises(ProviderTimeoutError):
+        p.extract_text(PNG, "image/png", "x.png")
+    p, _ = vision(lambda n: ge.InvalidArgument("bad"), ocr_max_retries=0)
+    with pytest.raises(ProviderBadRequestError):
+        p.extract_text(PNG, "image/png", "x.png")
 
 
 def test_unsupported_type_oversize_and_bad_shape_rejected_before_or_after_the_call():
-    p, seen = vision(lambda req, n: httpx.Response(200, json={"responses": []}), ocr_max_image_bytes=100)
+    p, fake = vision(lambda n: object(), ocr_max_image_bytes=100)
     with pytest.raises(ProviderBadRequestError, match="support"):
         p.extract_text(b"x", "application/pdf", "x.pdf")
     with pytest.raises(ProviderBadRequestError, match="limit"):
         p.extract_text(b"x" * 101, "image/png", "x.png")
-    assert not seen
+    assert fake.calls == 0
     with pytest.raises(ProviderError, match="unexpected"):
         p.extract_text(b"x", "image/png", "x.png")
 
@@ -99,6 +138,104 @@ def test_unsupported_type_oversize_and_bad_shape_rejected_before_or_after_the_ca
 def test_ocr_requires_key():
     with pytest.raises(ProviderConfigurationError):
         RealOCRProvider(cfg(ocr_api_key=""))
+
+
+# ----------------------------------------------------------------------------- tesseract
+def _png(text="INVOICE 1234", size=(420, 90)):
+    from PIL import Image, ImageDraw, ImageFont
+
+    img = Image.new("RGB", size, "white")
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 40)
+    except OSError:
+        font = ImageFont.load_default()
+    ImageDraw.Draw(img).text((10, 20), text, fill="black", font=font)
+    buf = __import__("io").BytesIO()
+    img.save(buf, "PNG")
+    return buf.getvalue()
+
+
+class FakeTess:
+    """The slice of pytesseract the adapter uses, returning Tesseract's real TSV-dict shape."""
+
+    Output = type("Output", (), {"DICT": "dict"})
+
+    class TesseractError(RuntimeError):
+        pass
+
+    def __init__(self, data=None, exc=None):
+        self.data, self.exc, self.calls = data, exc, []
+
+    def image_to_data(self, img, lang, output_type, timeout):
+        self.calls.append((img.size, lang, timeout))
+        if self.exc:
+            raise self.exc
+        return self.data
+
+
+TSV = {"text": ["", "TAX", "INVOICE", "", "Total", "Rs", "100", "junk"], "conf": [-1, 96, 92.5, -1, 88, 80, 90, -1],
+       "block_num": [1, 1, 1, 1, 1, 1, 1, 2], "par_num": [1] * 8, "line_num": [0, 1, 1, 0, 2, 2, 2, 3]}
+
+
+def test_tesseract_rebuilds_lines_and_scales_confidence():
+    from app.integrations.real.ocr import TesseractOCRProvider
+
+    fake = FakeTess(TSV)
+    p = TesseractOCRProvider(cfg(tesseract_lang="eng+hin"), fake)
+    r = p.extract_text(_png(), "image/png", "inv.png", hints={"company_name": "Acme Secret"})
+    assert r.text == "TAX INVOICE\nTotal Rs 100" and r.engine == "tesseract"
+    assert r.confidence == pytest.approx((0.96 + 0.925 + 0.88 + 0.80 + 0.90) / 5, abs=1e-3)
+    assert fake.calls[0][1] == "eng+hin"
+
+
+def test_tesseract_no_words_means_no_confidence_and_bad_inputs_are_rejected():
+    from app.integrations.real.ocr import TesseractOCRProvider
+
+    p = TesseractOCRProvider(cfg(), FakeTess({"text": [""], "conf": [-1], "block_num": [0], "par_num": [0], "line_num": [0]}))
+    r = p.extract_text(_png(), "image/png", "x.png")
+    assert r.text == "" and r.confidence is None
+    with pytest.raises(ProviderBadRequestError, match="readable image"):
+        p.extract_text(b"not an image", "image/png", "x.png")
+    with pytest.raises(ProviderBadRequestError, match="support"):
+        p.extract_text(b"x", "application/pdf", "x.pdf")
+
+
+def test_tesseract_errors_are_typed():
+    from app.integrations.real.ocr import TesseractOCRProvider
+
+    t = FakeTess(exc=RuntimeError("Tesseract process timeout"))
+    with pytest.raises(ProviderError, match="timed out"):
+        TesseractOCRProvider(cfg(), t).extract_text(_png(), "image/png", "x.png")
+    t = FakeTess(exc=FakeTess.TesseractError("Failed loading language 'hin'"))
+    with pytest.raises(ProviderConfigurationError, match="language data"):
+        TesseractOCRProvider(cfg(), t).extract_text(_png(), "image/png", "x.png")
+
+
+def test_tesseract_missing_binary_is_a_configuration_error(monkeypatch):
+    import pytesseract
+
+    from app.integrations.real.ocr import TesseractOCRProvider
+
+    monkeypatch.setattr(pytesseract.pytesseract, "tesseract_cmd", "/nonexistent/tesseract")
+    with pytest.raises(ProviderConfigurationError, match="tesseract binary"):
+        TesseractOCRProvider(cfg(tesseract_cmd="/nonexistent/tesseract"))
+
+
+@pytest.mark.skipif(__import__("shutil").which("tesseract") is None, reason="tesseract binary not installed")
+def test_tesseract_reads_a_real_rendered_image_with_the_real_binary():
+    from app.integrations.real.ocr import TesseractOCRProvider
+
+    r = TesseractOCRProvider(cfg()).extract_text(_png("INVOICE 1234"), "image/png", "inv.png")
+    assert "INVOICE" in r.text.upper() and "1234" in r.text and r.confidence and r.confidence > 0.5
+
+
+def test_factory_selects_tesseract_and_rejects_unknown_ocr_providers():
+    from app.integrations import factory
+
+    factory.clear_overrides()
+    s = Settings(_env_file=None, mock_mode=False, ocr_provider="bogus")
+    with pytest.raises(ProviderConfigurationError, match="tesseract"):
+        factory.get_ocr(s)
 
 
 # ------------------------------------------------------------------------------ extraction
