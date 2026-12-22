@@ -165,6 +165,11 @@ class SubmissionService:
                 sub.status = "company_responded"
         self.db.commit()
         self.db.refresh(sub)
+        if data.status:  # after the commit, in its own session; a mail problem never fails the update
+            from app.notifications import service as mail
+
+            mail.notify_complaint(c.id, "status_update", {"status": data.status.replace("_", " ")},
+                                  f"status:{sub.id}:{data.status}")
         return sub
 
     # -------------------------------------------------------------- follow-ups

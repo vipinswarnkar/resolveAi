@@ -165,9 +165,21 @@ class GovernmentComplaintProvider(ABC):
 
 
 # ------------------------------------------------------------- Notifications
+class OutgoingEmail(BaseModel):
+    to: str
+    subject: str
+    text: str
+    html: str | None = None
+
+
 class NotificationProvider(ABC):
     name: str = "base"
     is_simulated: bool = False
 
     @abstractmethod
-    def send(self, to_email: str, subject: str, body: str) -> None: ...
+    def send_email(self, msg: OutgoingEmail) -> None:
+        """Deliver one message. Raises ProviderError (retryable) or a non-retryable subclass; never returns a status."""
+
+    def send(self, to_email: str, subject: str, body: str) -> None:
+        """Plain-text convenience kept for callers written before HTML support."""
+        self.send_email(OutgoingEmail(to=to_email, subject=subject, text=body))

@@ -7,6 +7,7 @@ from app.models.investigation import (
     InvestigationEvent,
     ResearchSource,
 )
+from app.models.notification import EmailDelivery, EmailToken
 from app.models.user import User
 
 __all__ = [
@@ -14,6 +15,8 @@ __all__ = [
     "Complaint",
     "ComplaintDraft",
     "ComplaintEvent",
+    "EmailDelivery",
+    "EmailToken",
     "Evidence",
     "FollowUp",
     "Investigation",

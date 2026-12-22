@@ -114,6 +114,36 @@ Composite unique constraints: `uq_draft_version`.
 | `created_at` | DATETIME | no |  |
 | `updated_at` | DATETIME | no |  |
 
+### `email_deliveries`
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `user_id` | CHAR(32) | yes | FK -> `users.id`, ON DELETE CASCADE; indexed |
+| `template` | VARCHAR(40) | no |  |
+| `to_masked` | VARCHAR(120) | no |  |
+| `to_hash` | VARCHAR(64) | no |  |
+| `status` | VARCHAR(20) | no |  |
+| `attempts` | INTEGER | no |  |
+| `error` | VARCHAR(200) | yes |  |
+| `provider` | VARCHAR(30) | yes |  |
+| `dedupe_key` | VARCHAR(120) | yes | unique |
+| `context` | JSON | yes |  |
+| `created_at` | DATETIME | no |  |
+| `sent_at` | DATETIME | yes |  |
+| `id` | CHAR(32) | no | PK |
+
+### `email_tokens`
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `user_id` | CHAR(32) | no | FK -> `users.id`, ON DELETE CASCADE; indexed |
+| `purpose` | VARCHAR(30) | no |  |
+| `token_hash` | VARCHAR(64) | no | unique |
+| `expires_at` | DATETIME | no |  |
+| `used_at` | DATETIME | yes |  |
+| `created_at` | DATETIME | no |  |
+| `id` | CHAR(32) | no | PK |
+
 ### `evidence`
 
 | Column | Type | Null | Notes |
@@ -215,6 +245,7 @@ Composite unique constraints: `uq_draft_version`.
 | `email` | VARCHAR(254) | no | unique; indexed |
 | `hashed_password` | VARCHAR(128) | no |  |
 | `phone` | VARCHAR(20) | yes |  |
+| `email_verified_at` | DATETIME | yes |  |
 | `notification_prefs` | JSON | no |  |
 | `id` | CHAR(32) | no | PK |
 | `created_at` | DATETIME | no |  |

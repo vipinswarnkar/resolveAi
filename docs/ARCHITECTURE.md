@@ -165,3 +165,11 @@ retrieval and citation checks (`retrieve.py`) and evaluation (`evaluate.py`). Th
 `embeddings.is_simulated`: mock embeddings use the labelled demo table, real embeddings use the ingested Qdrant
 collection only. The package contains no legal content; see `INTEGRATION_GUIDE.md` and `knowledge/README.md`.
 
+## Email and notifications (Phase 2, Stage 7)
+
+`app/notifications` has `templates.py` (eight responsive HTML plus plain-text templates, escaped variables, http(s)-only
+links), `service.py` (tokens, queueing, preference/rate/dedupe rules, delivery with retry, dispatch) and `reminders.py`.
+Models `EmailToken` and `EmailDelivery` (migration `0003`) hold hashed tokens and the delivery log. Triggers are thin
+hooks: `AuthService` (verification, reset, password changed), `runner._after_run` (approval ready), `finalize_node`
+(investigation completed) and `SubmissionService.update` (status update). Hooks never raise into the request or the
+workflow. See `INTEGRATION_GUIDE.md` for modes, limits and the unverified-live caveat.

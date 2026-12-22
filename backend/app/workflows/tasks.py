@@ -38,6 +38,28 @@ def extract_evidence(self, evidence_id: str) -> None:
     process_evidence(evidence_id)
 
 
+@celery_app.task(name="resolveai.deliver_email", bind=True, max_retries=0)
+def deliver_email(self, delivery_id: str) -> None:
+    """Send one queued email; a retryable failure re-queues itself with exponential backoff (the row tracks attempts)."""
+    from app.notifications.service import deliver
+
+    delay = deliver(delivery_id)
+    if delay is not None:
+        self.apply_async(args=[delivery_id], countdown=delay)
+
+
+@celery_app.task(name="resolveai.send_reminders")
+def send_reminders() -> dict:
+    from app.notifications.reminders import run_due
+
+    return run_due()
+
+
+celery_app.conf.beat_schedule = {
+    "send-reminders-hourly": {"task": "resolveai.send_reminders", "schedule": 3600.0},
+}
+
+
 @worker_ready.connect
 def _recover_stale_runs(**_: object) -> None:
     """A worker (re)started: fail runs whose previous worker died. Only stale runs, so live siblings are untouched."""

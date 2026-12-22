@@ -1,9 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { ApiError } from "@/api/client";
+import { authLinks, useHealth } from "@/api/hooks";
 import { useAuth } from "@/auth/AuthContext";
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ export function LoginPage() {
   const nav = useNavigate();
   const loc = useLocation();
   const [error, setError] = useState<string | null>(null);
+  const notice = (loc.state as { notice?: string } | null)?.notice;
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
   const onSubmit = handleSubmit(async (v) => {
@@ -47,6 +49,7 @@ export function LoginPage() {
       footer={<>New to ResolveAI? <Link className="font-medium text-accent-600 hover:underline" to="/register">Create an account</Link></>}
     >
       <form onSubmit={onSubmit} noValidate className="space-y-4">
+        {notice && <Alert tone="success">{notice}</Alert>}
         {error && <Alert tone="error">{error}</Alert>}
         <Field label="Email" htmlFor="email" error={errors.email?.message}>
           <Input id="email" type="email" autoComplete="email" aria-invalid={!!errors.email} {...register("email")} />
@@ -119,29 +122,110 @@ export function RegisterPage() {
 
 const forgotSchema = z.object({ email: z.string().min(1, "Enter your email").email("Enter a valid email address") });
 
-/** UI only: the backend has no password-reset endpoint or email delivery yet, and this page says so. */
 export function ForgotPasswordPage() {
-  const [done, setDone] = useState(false);
-  const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof forgotSchema>>({ resolver: zodResolver(forgotSchema) });
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const health = useHealth();
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof forgotSchema>>({ resolver: zodResolver(forgotSchema) });
+  const onSubmit = handleSubmit(async (v) => {
+    setError(null);
+    try {
+      setMessage((await authLinks.forgot(v.email)).message);
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not reach the server. Check your connection and try again.");
+    }
+  });
   return (
     <AuthLayout
       title="Reset your password"
       subtitle="Enter the email you registered with."
       footer={<Link className="font-medium text-accent-600 hover:underline" to="/login">Back to sign in</Link>}
     >
-      {done ? (
-        <Alert tone="info" title="Password reset is not available yet">
-          Self-service reset by email is not implemented in this release, so no message has been sent. If you are signed in
-          elsewhere you can change your password under Settings; otherwise ask the administrator of this deployment to reset it.
-        </Alert>
+      {message ? (
+        <div className="space-y-3">
+          <Alert tone="success" title="Check your inbox">{message} The link works once and expires in 30 minutes.</Alert>
+          {health.data?.mock_mode && <Alert tone="warn">This is a demo deployment: no email is actually sent.</Alert>}
+        </div>
       ) : (
-        <form onSubmit={handleSubmit(() => setDone(true))} noValidate className="space-y-4">
+        <form onSubmit={onSubmit} noValidate className="space-y-4">
+          {error && <Alert tone="error">{error}</Alert>}
           <Field label="Email" htmlFor="email" error={errors.email?.message}>
             <Input id="email" type="email" autoComplete="email" aria-invalid={!!errors.email} {...register("email")} />
           </Field>
-          <Button type="submit" className="w-full">Request reset</Button>
+          <Button type="submit" className="w-full" loading={isSubmitting}>Email me a reset link</Button>
         </form>
       )}
+    </AuthLayout>
+  );
+}
+
+/** The token travels in the URL #fragment (never sent to a server or Referer) and is removed from the address bar. */
+function useFragmentToken(): string | null {
+  const { hash } = useLocation();
+  const token = new URLSearchParams(hash.replace(/^#/, "")).get("token");
+  useEffect(() => {
+    if (token) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }, [token]);
+  const kept = useRef<string | null>(null);
+  if (token) kept.current = token;
+  return kept.current;
+}
+
+const resetSchema = z.object({ password: passwordSchema, confirm: z.string() })
+  .refine((v) => v.password === v.confirm, { path: ["confirm"], message: "Passwords do not match" });
+
+export function ResetPasswordPage() {
+  const token = useFragmentToken();
+  const nav = useNavigate();
+  const [error, setError] = useState<string | null>(null);
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof resetSchema>>({ resolver: zodResolver(resetSchema) });
+  const onSubmit = handleSubmit(async (v) => {
+    setError(null);
+    try {
+      await authLinks.reset(token ?? "", v.password);
+      nav("/login", { replace: true, state: { notice: "Password changed. Sign in with your new password." } });
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not reach the server. Check your connection and try again.");
+    }
+  });
+  return (
+    <AuthLayout title="Choose a new password" subtitle="Use at least 8 characters, with a letter and a number."
+      footer={<Link className="font-medium text-accent-600 hover:underline" to="/forgot-password">Request a new link</Link>}>
+      {!token ? (
+        <Alert tone="error" title="This link is incomplete">Open the link from your email again, or request a new one.</Alert>
+      ) : (
+        <form onSubmit={onSubmit} noValidate className="space-y-4">
+          {error && <Alert tone="error">{error}</Alert>}
+          <Field label="New password" htmlFor="password" error={errors.password?.message}>
+            <Input id="password" type="password" autoComplete="new-password" aria-invalid={!!errors.password} {...register("password")} />
+          </Field>
+          <Field label="Confirm new password" htmlFor="confirm" error={errors.confirm?.message}>
+            <Input id="confirm" type="password" autoComplete="new-password" aria-invalid={!!errors.confirm} {...register("confirm")} />
+          </Field>
+          <Button type="submit" className="w-full" loading={isSubmitting}>Change password</Button>
+        </form>
+      )}
+    </AuthLayout>
+  );
+}
+
+export function VerifyEmailPage() {
+  const token = useFragmentToken();
+  const [state, setState] = useState<"working" | "ok" | "error">(token ? "working" : "error");
+  const [message, setMessage] = useState<string | null>(token ? null : "This link is incomplete. Open the link from your email again.");
+  const started = useRef(false);
+  useEffect(() => {
+    if (!token || started.current) return;
+    started.current = true;
+    authLinks.verify(token)
+      .then(() => setState("ok"))
+      .catch((e) => { setState("error"); setMessage(e instanceof ApiError ? e.message : "Could not reach the server. Try again."); });
+  }, [token]);
+  return (
+    <AuthLayout title="Confirm your email" subtitle="" footer={<Link className="font-medium text-accent-600 hover:underline" to="/dashboard">Go to ResolveAI</Link>}>
+      {state === "working" && <p role="status" className="text-sm text-ink-600">Confirming your address…</p>}
+      {state === "ok" && <Alert tone="success" title="Email confirmed">You will now receive updates you have turned on in Settings.</Alert>}
+      {state === "error" && <Alert tone="error" title="Could not confirm this address">{message} You can request a new link from Settings after signing in.</Alert>}
     </AuthLayout>
   );
 }

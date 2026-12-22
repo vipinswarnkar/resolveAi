@@ -38,7 +38,7 @@ Please read this before trusting any output.
 | Limitation periods, jurisdiction limits, 7-day and 30-day wait rules | Indicative figures and product heuristics, flagged as such. They are not legal deadlines. |
 | NCH and e-Jagriti | **Not integrated.** There is no assumed public API. The app prepares guidance and you file on the portal yourself, completing login, OTP and CAPTCHA. Mock mode can produce a *simulated* reference number for demonstration. |
 | Real provider adapters (Claude, Qwen, Tavily, Google Search, Google Vision OCR, embeddings, Qdrant, SMTP) | Written to the vendors' documented request shapes, **never run against the live services.** Tests only prove that a missing credential is a clear error. Expect to adjust them. |
-| Email | **Not implemented.** Notification preferences are saved, but no flow sends email. "Forgot password" is a UI-only screen that says so. |
+| Email | Verification, password reset and notification emails are implemented (SMTP or Resend, async, rate limited, logged). **Tested against fakes and mocked transports only; no real message has been sent.** Mock mode sends nothing. Reminders need Celery beat or cron. |
 | Docker, nginx image, Celery worker, GitHub Actions workflow | Written but **not run** during development (no Docker daemon, no CI runner). |
 | Two API endpoints (`GET .../submissions`, `GET .../follow-ups`) | Implemented and tested but not used by the UI, which reads the same data from the tracker endpoint. |
 

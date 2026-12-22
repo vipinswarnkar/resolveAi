@@ -68,6 +68,9 @@ def _after_run(graph, inv: str, cfg: dict[str, Any]) -> None:
         recorder.set_complaint_status(cid, ComplaintStatus.AWAITING_APPROVAL.value,
                                       ("awaiting_approval", "Draft ready: waiting for your approval"))
         recorder.emit(inv, "workflow_paused", "Draft ready. Waiting for your approval", "supervisor", payload)
+        from app.notifications import service as mail
+
+        mail.notify_complaint(cid, "approval_ready", dedupe_key=f"approval_ready:{inv}")
 
 
 def _safe_execute(investigation_id: str, command: dict[str, Any]) -> None:

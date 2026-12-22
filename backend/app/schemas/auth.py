@@ -60,6 +60,7 @@ class UserOut(BaseModel):
     id: uuid.UUID
     name: str
     email: EmailStr
+    email_verified: bool = False
     phone: str | None = None
     notification_prefs: NotificationPrefs
     created_at: datetime
@@ -88,3 +89,25 @@ class ChangePasswordRequest(BaseModel):
 
 class DeleteAccountRequest(BaseModel):
     password: str
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str = Field(min_length=20, max_length=200)
+    new_password: str
+
+    @field_validator("new_password")
+    @classmethod
+    def _pw(cls, v: str) -> str:
+        return _strong(v)
+
+
+class VerifyEmailRequest(BaseModel):
+    token: str = Field(min_length=20, max_length=200)
+
+
+class MessageResponse(BaseModel):
+    message: str

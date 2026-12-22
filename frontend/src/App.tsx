@@ -3,7 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { ProtectedRoute, PublicOnlyRoute } from "@/auth/ProtectedRoute";
 import { AppShell } from "@/components/layout/AppShell";
 import { Spinner } from "@/components/ui/feedback";
-import { ForgotPasswordPage, LoginPage, RegisterPage } from "@/pages/AuthPages";
+import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage, VerifyEmailPage } from "@/pages/AuthPages";
 import { LandingPage } from "@/pages/Landing";
 import { NotFoundPage } from "@/pages/NotFound";
 
@@ -26,6 +26,8 @@ export function App() {
     <Suspense fallback={<div className="grid min-h-screen place-items-center"><Spinner label="Loading" /></div>}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route element={<PublicOnlyRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />

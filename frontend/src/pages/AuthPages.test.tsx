@@ -1,7 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { ForgotPasswordPage, LoginPage, RegisterPage, passwordSchema } from "./AuthPages";
+import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage, VerifyEmailPage, passwordSchema } from "./AuthPages";
 import { USER, mockApi, renderApp, signIn } from "@/test/utils";
 import { ProtectedRoute } from "@/auth/ProtectedRoute";
 import { Route, Routes } from "react-router-dom";
@@ -72,13 +72,96 @@ describe("register form", () => {
 });
 
 describe("forgot password", () => {
-  it("is honest that no reset email is sent", async () => {
-    const api = mockApi({});
+  const MSG = "If that address has an account, a reset link has been sent.";
+
+  it("asks the server and shows its generic answer", async () => {
+    const api = mockApi({ "POST /api/v1/auth/forgot-password": { json: { message: MSG } }, "GET /health": { json: { status: "ok", mock_mode: false, environment: "production" } } });
     renderApp(<ForgotPasswordPage />);
     await userEvent.type(screen.getByLabelText("Email"), "asha@example.com");
-    await userEvent.click(screen.getByRole("button", { name: "Request reset" }));
-    expect(await screen.findByText("Password reset is not available yet")).toBeInTheDocument();
-    expect(screen.getByText(/no message has been sent/i)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Email me a reset link" }));
+    expect(await screen.findByText(/a reset link has been sent/i)).toBeInTheDocument();
+    expect(api.calls.find((c) => c.key === "POST /api/v1/auth/forgot-password")?.body).toEqual({ email: "asha@example.com" });
+    expect(screen.queryByText(/no email is actually sent/i)).not.toBeInTheDocument();
+  });
+
+  it("says plainly when this is a demo deployment that sends no email", async () => {
+    mockApi({ "POST /api/v1/auth/forgot-password": { json: { message: MSG } }, "GET /health": { json: { status: "ok", mock_mode: true, environment: "development" } } });
+    renderApp(<ForgotPasswordPage />);
+    await userEvent.type(screen.getByLabelText("Email"), "asha@example.com");
+    await userEvent.click(screen.getByRole("button", { name: "Email me a reset link" }));
+    expect(await screen.findByText(/no email is actually sent/i)).toBeInTheDocument();
+  });
+
+  it("validates the address before calling the API", async () => {
+    const api = mockApi({});
+    renderApp(<ForgotPasswordPage />);
+    await userEvent.click(screen.getByRole("button", { name: "Email me a reset link" }));
+    expect(await screen.findByText("Enter your email")).toBeInTheDocument();
+    expect(api.calls.filter((c) => c.key.startsWith("POST"))).toHaveLength(0);
+  });
+});
+
+describe("reset password", () => {
+  const TOKEN = "t".repeat(43);
+
+  it("reads the token from the URL fragment, posts it, and removes it from the address bar", async () => {
+    const api = mockApi({ "POST /api/v1/auth/reset-password": { status: 204 } });
+    renderApp(<ResetPasswordPage />, { url: `/reset-password#token=${TOKEN}`, path: "/reset-password" });
+    await userEvent.type(screen.getByLabelText("New password"), "BrandNew123");
+    await userEvent.type(screen.getByLabelText("Confirm new password"), "BrandNew123");
+    await userEvent.click(screen.getByRole("button", { name: "Change password" }));
+    await waitFor(() => expect(screen.getByTestId("elsewhere")).toBeInTheDocument());
+    expect(api.calls.find((c) => c.key === "POST /api/v1/auth/reset-password")?.body).toEqual({ token: TOKEN, new_password: "BrandNew123" });
+  });
+
+  it("shows the server's message for an expired link", async () => {
+    mockApi({ "POST /api/v1/auth/reset-password": { status: 422, json: { error: { code: "validation_error", message: "This link is invalid or has expired. Request a new one." } } } });
+    renderApp(<ResetPasswordPage />, { url: `/reset-password#token=${TOKEN}`, path: "/reset-password" });
+    await userEvent.type(screen.getByLabelText("New password"), "BrandNew123");
+    await userEvent.type(screen.getByLabelText("Confirm new password"), "BrandNew123");
+    await userEvent.click(screen.getByRole("button", { name: "Change password" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("invalid or has expired");
+  });
+
+  it("does not show the form when the link has no token", () => {
+    mockApi({});
+    renderApp(<ResetPasswordPage />, { url: "/reset-password", path: "/reset-password" });
+    expect(screen.getByText("This link is incomplete")).toBeInTheDocument();
+    expect(screen.queryByLabelText("New password")).not.toBeInTheDocument();
+  });
+
+  it("enforces the password rules locally", async () => {
+    const api = mockApi({});
+    renderApp(<ResetPasswordPage />, { url: `/reset-password#token=${TOKEN}`, path: "/reset-password" });
+    await userEvent.type(screen.getByLabelText("New password"), "short");
+    await userEvent.type(screen.getByLabelText("Confirm new password"), "other");
+    await userEvent.click(screen.getByRole("button", { name: "Change password" }));
+    expect(await screen.findByText("Use at least 8 characters")).toBeInTheDocument();
+    expect(api.calls.filter((c) => c.key.startsWith("POST"))).toHaveLength(0);
+  });
+});
+
+describe("verify email", () => {
+  const TOKEN = "v".repeat(43);
+
+  it("confirms once on load", async () => {
+    const api = mockApi({ "POST /api/v1/auth/verify-email": { status: 204 } });
+    renderApp(<VerifyEmailPage />, { url: `/verify-email#token=${TOKEN}`, path: "/verify-email" });
+    expect(await screen.findByText("Email confirmed")).toBeInTheDocument();
+    expect(api.calls.filter((c) => c.key === "POST /api/v1/auth/verify-email")).toHaveLength(1);
+  });
+
+  it("reports an invalid link without claiming success", async () => {
+    mockApi({ "POST /api/v1/auth/verify-email": { status: 422, json: { error: { code: "validation_error", message: "This link is invalid or has expired. Request a new one." } } } });
+    renderApp(<VerifyEmailPage />, { url: `/verify-email#token=${TOKEN}`, path: "/verify-email" });
+    expect(await screen.findByText("Could not confirm this address")).toBeInTheDocument();
+    expect(screen.queryByText("Email confirmed")).not.toBeInTheDocument();
+  });
+
+  it("does not call the API without a token", () => {
+    const api = mockApi({});
+    renderApp(<VerifyEmailPage />, { url: "/verify-email", path: "/verify-email" });
+    expect(screen.getByText("Could not confirm this address")).toBeInTheDocument();
     expect(api.calls).toHaveLength(0);
   });
 });

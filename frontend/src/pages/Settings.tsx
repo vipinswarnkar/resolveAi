@@ -52,11 +52,25 @@ export function SettingsPage() {
               </div>
               <Button type="submit" loading={acct.updateProfile.isPending}>Save profile</Button>
             </form>
+            <div className="mt-4 border-t border-line pt-4 text-sm" data-testid="email-verification">
+              {user?.email_verified ? (
+                <p className="text-ink-700">Your email address is confirmed.</p>
+              ) : (
+                <div className="space-y-2">
+                  <Alert tone="warn">Your email address is not confirmed, so update and reminder emails are not sent to it.</Alert>
+                  {health.data?.mock_mode && <p className="text-xs text-ink-500">This is a demo deployment: no email is actually sent.</p>}
+                  <Button variant="outline" size="sm" loading={acct.requestVerification.isPending}
+                    onClick={() => { setErr(null); acct.requestVerification.mutate(undefined, { onSuccess: (r) => flash(r.message), onError: fail }); }}>
+                    Send confirmation email
+                  </Button>
+                </div>
+              )}
+            </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader><div><CardTitle>Notifications</CardTitle><CardDescription>Your preferences are saved, but this version does not send email yet. They apply once email delivery is added.</CardDescription></div></CardHeader>
+          <CardHeader><div><CardTitle>Notifications</CardTitle><CardDescription>Updates and reminders are emailed only to a confirmed address. Password and verification emails are always sent.</CardDescription></div></CardHeader>
           <CardContent className="space-y-3">
             {([["email_updates", "Email me about complaint updates"], ["follow_up_reminders", "Email me when a follow-up is due"]] as const).map(([k, label]) => (
               <label key={k} className="flex items-center gap-3 text-sm">

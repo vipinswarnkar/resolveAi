@@ -294,5 +294,15 @@ export function useAccountActions() {
     deleteAccount: useMutation({
       mutationFn: (password: string) => api<void>("/auth/me", { method: "DELETE", body: { password } }),
     }),
+    requestVerification: useMutation({
+      mutationFn: () => api<{ message: string }>("/auth/verify-email/request", { method: "POST" }),
+    }),
   };
 }
+
+/** Public (no session) calls for the emailed-link flows. */
+export const authLinks = {
+  forgot: (email: string) => api<{ message: string }>("/auth/forgot-password", { method: "POST", body: { email } }),
+  reset: (token: string, new_password: string) => api<void>("/auth/reset-password", { method: "POST", body: { token, new_password } }),
+  verify: (token: string) => api<void>("/auth/verify-email", { method: "POST", body: { token } }),
+};

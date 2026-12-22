@@ -1,16 +1,18 @@
 import logging
 
-from app.integrations.base import NotificationProvider
+from app.integrations.base import NotificationProvider, OutgoingEmail
 
 logger = logging.getLogger("resolveai.notify")
 
-OUTBOX: list[dict] = []  # inspectable in tests / dev
+OUTBOX: list[dict] = []  # inspectable in tests / dev ONLY. Never exposed by the API: it can hold one-time links.
 
 
 class MockNotificationProvider(NotificationProvider):
+    """Records messages in memory. Nothing leaves the process."""
+
     name = "mock-notifications"
     is_simulated = True
 
-    def send(self, to_email: str, subject: str, body: str) -> None:
-        OUTBOX.append({"to": to_email, "subject": subject, "body": body})
-        logger.info("mock_notification subject=%r (not actually sent)", subject)
+    def send_email(self, msg: OutgoingEmail) -> None:
+        OUTBOX.append({"to": msg.to, "subject": msg.subject, "body": msg.text, "html": msg.html})
+        logger.info("mock_notification (not actually sent)")  # no subject, address or body in logs

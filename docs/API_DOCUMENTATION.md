@@ -59,6 +59,10 @@ rejected otherwise.
 | DELETE | `/api/v1/auth/me` | Bearer JWT | DeleteAccountRequest | 204 none | Delete my account and data |
 | PATCH | `/api/v1/auth/me` | Bearer JWT | UpdateProfileRequest | 200 UserOut | Update profile / notification preferences |
 | POST | `/api/v1/auth/change-password` | Bearer JWT | ChangePasswordRequest | 204 none | Change password |
+| POST | `/api/v1/auth/forgot-password` | public | ForgotPasswordRequest | 202 MessageResponse | Email a password-reset link |
+| POST | `/api/v1/auth/reset-password` | public | ResetPasswordRequest | 204 none | Set a new password using an emailed token |
+| POST | `/api/v1/auth/verify-email/request` | Bearer JWT | - | 202 MessageResponse | Email me a verification link |
+| POST | `/api/v1/auth/verify-email` | public | VerifyEmailRequest | 204 none | Confirm an email address using an emailed token |
 | POST | `/api/v1/complaints` | Bearer JWT | ComplaintCreate | 201 ComplaintOut | Create a complaint |
 | GET | `/api/v1/complaints` | Bearer JWT | - | 200 Page | List my complaints (search, filter, sort, paginate) (query: q, status, category, sort, order, page, page_size) |
 | GET | `/api/v1/complaints/{complaint_id}` | Bearer JWT | - | 200 ComplaintOut | Get a complaint |

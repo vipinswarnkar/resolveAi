@@ -112,6 +112,19 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
     smtp_from: str = ""
+    smtp_security: str = "starttls"          # starttls | ssl | none ('none' is refused when SMTP_USER is set)
+    notify_provider: str = "smtp"           # smtp | resend (used when MOCK_MODE=false)
+    resend_api_key: str = ""
+    email_from: str = ""                    # sender for the HTTP provider; falls back to SMTP_FROM
+    # Mock mode never sends. This opt-in allows SMTP to a LOOPBACK host only (e.g. a local Mailpit) for manual testing.
+    notify_in_mock_mode: bool = False
+    frontend_base_url: str = "http://localhost:5173"   # links in emails point here (token in the #fragment)
+    verify_token_hours: int = 24
+    reset_token_minutes: int = 30
+    email_max_attempts: int = 4
+    email_rate_per_hour: int = 3            # security emails (verify/reset) per recipient per hour
+    email_daily_cap: int = 20               # all emails per recipient per 24 h
+    approval_reminder_hours: int = 24
 
     @field_validator("app_env")
     @classmethod

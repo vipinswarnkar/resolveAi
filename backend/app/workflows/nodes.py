@@ -388,4 +388,7 @@ def finalize_node(state: WorkflowState) -> dict[str, Any]:
     recorder.emit(inv, "workflow_completed", "Investigation complete: filing package is ready", None, final)
     recorder.complaint_event(state["complaint_id"], "investigation_completed",
                              "Investigation complete; filing package prepared")
+    from app.notifications import service as mail
+
+    mail.notify_complaint(state["complaint_id"], "investigation_completed", dedupe_key=f"completed:{inv}")
     return {"workflow_status": "completed"}

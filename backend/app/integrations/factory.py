@@ -163,10 +163,20 @@ def get_notifier(s: Settings | None = None) -> NotificationProvider:
     s = s or get_settings()
 
     def build() -> NotificationProvider:
-        if s.mock_mode:
-            return MockNotificationProvider()
-        from app.integrations.real.notify import SMTPNotificationProvider
+        from app.integrations.real.notify import (
+            ResendNotificationProvider, SMTPNotificationProvider, is_loopback,
+        )
 
-        return SMTPNotificationProvider(s)
+        if s.mock_mode:
+            # Mock mode never sends mail. The one exception is an explicit opt-in to SMTP on a loopback host
+            # (a local test inbox such as Mailpit), so a demo can never mail a real person by accident.
+            if s.notify_in_mock_mode and s.smtp_host and is_loopback(s.smtp_host):
+                return SMTPNotificationProvider(s)
+            return MockNotificationProvider()
+        if s.notify_provider == "smtp":
+            return SMTPNotificationProvider(s)
+        if s.notify_provider == "resend":
+            return ResendNotificationProvider(s)
+        raise _unknown("notification", s.notify_provider)
 
     return _once("notifier", build)  # type: ignore[return-value]

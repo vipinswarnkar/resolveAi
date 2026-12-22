@@ -1,4 +1,6 @@
-from sqlalchemy import JSON, String
+from datetime import datetime
+
+from sqlalchemy import JSON, DateTime, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, Timestamps, UUIDPk
@@ -11,6 +13,7 @@ class User(UUIDPk, Timestamps, Base):
     email: Mapped[str] = mapped_column(String(254), unique=True, index=True, nullable=False)
     hashed_password: Mapped[str] = mapped_column(String(128), nullable=False)
     phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     notification_prefs: Mapped[dict] = mapped_column(
         JSON, default=lambda: {"email_updates": True, "follow_up_reminders": True}
     )
@@ -18,3 +21,7 @@ class User(UUIDPk, Timestamps, Base):
     complaints = relationship(
         "Complaint", back_populates="user", cascade="all, delete-orphan", passive_deletes=True
     )
+
+    @property
+    def email_verified(self) -> bool:
+        return self.email_verified_at is not None

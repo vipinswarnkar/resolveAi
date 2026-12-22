@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime, timezone
 
 from sqlalchemy.orm import Session
 
@@ -10,6 +11,7 @@ from app.core.security import (
     verify_password,
 )
 from app.models import User
+from app.notifications import service as mail
 from app.repositories.user import UserRepository
 from app.schemas.auth import (
     ChangePasswordRequest,
@@ -34,6 +36,7 @@ def _tokens(user: User) -> TokenResponse:
 
 class AuthService:
     def __init__(self, db: Session):
+        self.db = db
         self.users = UserRepository(db)
 
     def register(self, data: RegisterRequest) -> tuple[User, TokenResponse]:
@@ -44,6 +47,7 @@ class AuthService:
             User(name=data.name, email=email, hashed_password=hash_password(data.password))
         )
         logger.info("user_registered user_id=%s", user.id)
+        mail.notify_user(user.id, "verify_email")
         return user, _tokens(user)
 
     def login(self, data: LoginRequest) -> tuple[User, TokenResponse]:
@@ -77,6 +81,41 @@ class AuthService:
         user.hashed_password = hash_password(data.new_password)
         self.users.save(user)
         logger.info("password_changed user_id=%s", user.id)
+        mail.notify_user(user.id, "password_changed")
+
+    # ---------------------------------------------------------------- email verification / password reset
+    def request_verification(self, user: User) -> bool:
+        """Send a verification email. Returns False if the address is already verified."""
+        if user.email_verified_at is not None:
+            return False
+        mail.notify_user(user.id, "verify_email")
+        return True
+
+    def verify_email(self, token: str) -> None:
+        user_id = mail.consume_token(self.db, token, "verify_email")
+        user = self.users.get(user_id)
+        if user is None:
+            raise ValidationAppError("This link is invalid or has expired. Request a new one.")
+        user.email_verified_at = datetime.now(timezone.utc)
+        self.users.save(user)
+        logger.info("email_verified user_id=%s", user.id)
+
+    def forgot_password(self, email: str) -> None:
+        """Always returns normally: the caller must not reveal whether the address has an account."""
+        user = self.users.get_by_email(email.lower())
+        if user:
+            mail.notify_user(user.id, "reset_password")
+
+    def reset_password(self, token: str, new_password: str) -> None:
+        user_id = mail.consume_token(self.db, token, "reset_password")
+        user = self.users.get(user_id)
+        if user is None:
+            raise ValidationAppError("This link is invalid or has expired. Request a new one.")
+        user.hashed_password = hash_password(new_password)
+        mail.revoke_tokens(self.db, user.id, "reset_password")
+        self.users.save(user)
+        logger.info("password_reset user_id=%s", user.id)
+        mail.notify_user(user.id, "password_changed")
 
     def delete_account_with_files(self, user: User, password: str, evidence_service) -> None:
         """Delete the account; uploaded files are removed from storage first, DB rows cascade."""
