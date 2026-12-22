@@ -15,6 +15,8 @@ ALLOWED = {
     ".txt": ("text/plain", "text"),
     ".csv": ("text/csv", "text"),
     ".eml": ("message/rfc822", "email"),
+    ".html": ("text/html", "html"),  # a saved order-confirmation page or e-mail; read as text, never rendered
+    ".htm": ("text/html", "html"),
 }
 
 

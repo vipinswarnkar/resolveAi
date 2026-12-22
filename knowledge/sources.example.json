@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "doc_id": "example-act",
+      "url": "https://example.invalid/replace-with-the-official-https-url-on-a-gov.in-or-nic.in-host",
+      "title": "TITLE AS PRINTED ON THE DOCUMENT",
+      "instrument": "NAME OF THE ACT OR RULES AS PRINTED",
+      "document_type": "statute",
+      "jurisdiction": "IN",
+      "authority": "official",
+      "publication_date": null,
+      "categories": ["all"],
+      "ecommerce_only": false
+    }
+  ]
+}

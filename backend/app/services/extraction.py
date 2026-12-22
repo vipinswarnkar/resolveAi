@@ -10,6 +10,7 @@ import pymupdf
 from app.core.config import get_settings
 from app.core.errors import ProviderError
 from app.integrations.base import OCRProvider
+from app.utils.htmltext import html_to_text
 
 logger = logging.getLogger("resolveai.extraction")
 
@@ -29,7 +30,11 @@ def _extract_eml(data: bytes) -> str:
     head = [f"{h}: {msg[h]}" for h in ("From", "To", "Date", "Subject") if msg[h]]
     body_part = msg.get_body(preferencelist=("plain", "html"))
     body = body_part.get_content() if body_part else ""
-    return "\n".join(head) + "\n\n" + str(body)
+    if body_part is not None and body_part.get_content_type() == "text/html":
+        body = html_to_text(str(body))  # an HTML-only mail: keep the words, drop markup and scripts
+    attachments = [a.get_filename() for a in msg.iter_attachments() if a.get_filename()]
+    tail = f"\n\n[Attachments not read: {', '.join(attachments[:10])}]" if attachments else ""
+    return "\n".join(head) + "\n\n" + str(body) + tail
 
 
 def _mean(values: list[float | None]) -> float | None:
@@ -144,6 +149,9 @@ def extract(
     if kind == "email":
         meta["method"] = "eml"
         text = _extract_eml(data)
+    elif kind == "html":
+        meta["method"] = "html"
+        text = html_to_text(_decode(data))
     else:
         meta["method"] = "text"
         text = _decode(data)

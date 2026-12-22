@@ -6,14 +6,19 @@ from datetime import date
 from pydantic import ValidationError
 
 from app.integrations.base import EmbeddingProvider, VectorStore
+from app.rag import rerank as _rerank
 from app.rag.models import Passage
 
 CITATION = re.compile(r"\[(\d+)\]")
 
 
 class Retriever:
-    def __init__(self, embeddings: EmbeddingProvider, store: VectorStore, *, collection: str) -> None:
+    def __init__(self, embeddings: EmbeddingProvider, store: VectorStore, *, collection: str,
+                 rerank: str = "none", rerank_weight: float = 0.5, pool_factor: int = 3) -> None:
+        if rerank not in ("none", "lexical"):
+            raise ValueError("rerank must be 'none' or 'lexical'")
         self.embeddings, self.store, self.collection = embeddings, store, collection
+        self.rerank, self.rerank_weight, self.pool_factor = rerank, rerank_weight, max(1, pool_factor)
 
     def search(self, query: str, *, categories: list[str] | None = None, jurisdiction: str | None = None,
                document_types: list[str] | None = None, authority: str | None = None,
@@ -34,7 +39,8 @@ class Retriever:
         if is_ecommerce is False:
             filters["ecommerce_only"] = [False]
         vector = self.embeddings.embed([query])[0]
-        hits = self.store.query(self.collection, vector, top_k=top_k, filters=filters or None)
+        pool = top_k * self.pool_factor if self.rerank != "none" else top_k
+        hits = self.store.query(self.collection, vector, top_k=pool, filters=filters or None)
         out: list[Passage] = []
         for h in hits:
             if h.score < min_score:
@@ -45,7 +51,10 @@ class Retriever:
             except (KeyError, ValidationError):
                 continue  # a point without full provenance is never shown as a citation
         out.sort(key=lambda p: p.score, reverse=True)
-        return out
+        if self.rerank == "lexical" and len(out) > 1:
+            order = _rerank.fuse(len(out), _rerank.bm25(query, [p.text for p in out]), weight=self.rerank_weight)
+            out = [out[i] for i in order]
+        return out[:top_k]
 
 
 def build_context(passages: list[Passage], *, max_chars: int = 6000) -> tuple[str, list[Passage]]:

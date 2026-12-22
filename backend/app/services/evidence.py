@@ -171,6 +171,7 @@ class EvidenceService:
             ev.extracted_text = text
             try:
                 meta["intel"] = document_intel.analyze(text, meta, ev.category)
+                document_intel.link(meta["intel"], self._hints(complaint))
             except Exception:  # noqa: BLE001 - classification is a bonus; never lose the extracted text
                 logger.warning("document_intel_failed id=%s", ev.id)
             ev.meta = meta

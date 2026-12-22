@@ -83,7 +83,8 @@ class ConsumerRightsAgent(BaseAgent[RightsAgentInput, ConsumerRightsResearch]):
     # ------------------------------------------------------------------ real mode (RAG)
     def _run_rag(self, inp: RightsAgentInput, ctx: AgentContext) -> ConsumerRightsResearch:
         cfg, p = get_settings(), inp.profile
-        retriever = Retriever(ctx.embeddings, ctx.vector_store, collection=cfg.rag_collection)
+        retriever = Retriever(ctx.embeddings, ctx.vector_store, collection=cfg.rag_collection,
+                              rerank=cfg.rag_rerank, rerank_weight=cfg.rag_rerank_weight)
         passages = retriever.search(
             f"{p.category.replace('_', ' ')} {p.summary}", categories=[p.category],
             jurisdiction=cfg.rag_jurisdiction or None, is_ecommerce=p.is_ecommerce,

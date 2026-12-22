@@ -153,6 +153,8 @@ class Settings(BaseSettings):
     rag_jurisdiction: str = "IN"            # documents must carry this jurisdiction; empty disables the filter
     rag_top_k: int = 6
     rag_min_score: float = 0.0              # similarity floor; scores depend on the embedding model, tune with the eval script
+    rag_rerank: str = "none"               # none | lexical (BM25 fused with the vector order; measure with eval_retrieval --compare)
+    rag_rerank_weight: float = 0.5          # 0 = vector order only, 1 = lexical order only
     rag_chunk_chars: int = 1200
     rag_chunk_overlap: int = 150
     rag_max_verification_age_days: int = 365  # a document last verified longer ago than this is flagged for re-verification
@@ -194,6 +196,10 @@ class Settings(BaseSettings):
                 raise ValueError("JWT_SECRET_KEY must be at least 32 characters in production")
             if "*" in self.cors_origins:
                 raise ValueError("CORS_ORIGINS must list explicit origins in production (no '*')")
+        if self.rag_rerank not in ("none", "lexical"):
+            raise ValueError("RAG_RERANK must be 'none' or 'lexical'")
+        if not 0.0 <= self.rag_rerank_weight <= 1.0:
+            raise ValueError("RAG_RERANK_WEIGHT must be between 0 and 1")
         if self.jwt_algorithm not in ("HS256", "HS384", "HS512"):
             raise ValueError("JWT_ALGORITHM must be an HMAC algorithm (HS256/HS384/HS512)")
         if self.log_format not in ("text", "json"):

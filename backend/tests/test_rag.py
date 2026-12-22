@@ -141,10 +141,10 @@ def test_reingest_replaces_instead_of_duplicating(kb):
 
 def test_read_pages_and_manifest_safety(tmp_path):
     (tmp_path / "a.txt").write_text("Section 1 Hello\n\nBody text here.", encoding="utf-8")
-    (tmp_path / "b.docx").write_text("x")
+    (tmp_path / "b.rtf").write_text("x")
     assert read_pages(tmp_path / "a.txt")[0][1].startswith("Section 1")
     with pytest.raises(ValidationAppError, match="Unsupported"):
-        read_pages(tmp_path / "b.docx")
+        read_pages(tmp_path / "b.rtf")
     m = meta().model_dump(mode="json")
     (tmp_path / "manifest.json").write_text(json.dumps({"documents": [{**m, "file": "a.txt"}]}))
     docs = load_manifest(tmp_path / "manifest.json")

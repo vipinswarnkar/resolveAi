@@ -12,6 +12,7 @@ from app.core.errors import ValidationAppError
 from app.integrations.base import EmbeddingProvider, VectorStore
 from app.rag.chunking import chunk_document
 from app.rag.models import DocumentMeta
+from app.rag.parsers import read_pages  # noqa: F401 - re-exported: scripts and tests import it from here
 
 logger = logging.getLogger("resolveai.rag")
 
@@ -23,25 +24,6 @@ class IngestReport:
     pages: int
     sections: int          # chunks that carry a section reference found in the text
     replaced: bool
-
-
-def read_pages(path: Path) -> list[tuple[int | None, str]]:
-    """Text of a document as [(page, text)]. PDFs need an embedded text layer; scanned PDFs must be OCR'd first."""
-    suffix = path.suffix.lower()
-    if suffix in (".txt", ".md"):
-        return [(None, path.read_text(encoding="utf-8"))]
-    if suffix == ".pdf":
-        try:
-            import pymupdf as fitz  # PyMuPDF, already a dependency for evidence extraction
-        except ImportError:  # older releases only expose the legacy name
-            import fitz
-
-        with fitz.open(path) as pdf:
-            pages = [(i + 1, page.get_text("text")) for i, page in enumerate(pdf)]
-        if not any(t.strip() for _, t in pages):
-            raise ValidationAppError(f"{path.name} has no text layer (scanned PDF). OCR it and ingest the text.")
-        return pages
-    raise ValidationAppError(f"Unsupported document type '{suffix}'. Use .pdf, .txt or .md.")
 
 
 def ingest_document(meta: DocumentMeta, pages: list[tuple[int | None, str]], embeddings: EmbeddingProvider,
