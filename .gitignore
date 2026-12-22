@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 !.env.production.example
+!.env.demo.example
+!frontend/.env.production.example
 *.pem
 *.key
 

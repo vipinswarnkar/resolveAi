@@ -1,0 +1,149 @@
+name: Free demo
+
+# Checks that the free live-demo deployment (Render + Neon + Vercel) is internally consistent and works end to end against a
+# real PostgreSQL. No credentials, no hosting accounts, nothing is deployed from here.
+#   config   - render.yaml / vercel.json / start.sh are valid and accepted by the app's own Settings guards
+#   frontend - production build with a VITE_API_BASE_URL, then a scan of the bundle for loopback URLs and secrets
+#   journey  - starts the backend exactly as Render does (scripts/start.sh, DEMO_MODE) on PostgreSQL, runs the HTTP smoke test
+#              (guest -> upload -> 8 agents -> approval -> tracker -> isolation -> reset), then the browser journey
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "render.yaml"
+      - "frontend/**"
+      - "backend/**"
+      - ".env.demo.example"
+      - ".github/workflows/demo.yml"
+  pull_request:
+    paths:
+      - "render.yaml"
+      - "frontend/**"
+      - "backend/**"
+      - ".env.demo.example"
+      - ".github/workflows/demo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*
+      - run: pip install -r backend/requirements.lock
+      - name: Deployment files are valid and accepted by the application settings
+        working-directory: backend
+        run: python scripts/check_deploy_config.py
+      - name: start.sh is valid shell
+        run: sh -n backend/scripts/start.sh
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Production build as Vercel makes it
+        env:
+          VITE_API_BASE_URL: https://resolveai-api.example.onrender.com
+        run: npm run build
+      - name: Bundle has the API URL, no loopback URLs, no secrets
+        run: node scripts/check-bundle.mjs dist --expect-api-url https://resolveai-api.example.onrender.com
+
+  journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: resolveai
+          POSTGRES_PASSWORD: resolveai
+          POSTGRES_DB: resolveai
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U resolveai" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # The same variables render.yaml sets, with a throwaway database and a throwaway secret. `postgres://` on purpose:
+      # that is the form Neon hands out and the app must rewrite it.
+      DATABASE_URL: postgres://resolveai:resolveai@localhost:5432/resolveai
+      CORS_ORIGINS: http://localhost:4173
+      JWT_SECRET_KEY: ci-only-secret-not-for-production-0123456789abcdef
+      APP_ENV: production
+      MOCK_MODE: "true"
+      DEMO_MODE: "true"
+      STORAGE_BACKEND: database
+      CHECKPOINT_BACKEND: postgres
+      TASK_RUNNER: background
+      RATE_LIMIT_BACKEND: memory
+      AUTH_REFRESH_COOKIE: "false"
+      TRUSTED_PROXY_HOPS: "0"
+      MALWARE_SCAN: "off"
+      LOG_FORMAT: json
+      PORT: "8011"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r backend/requirements.lock
+      - name: Start the API with the Render start script (migrations, then uvicorn)
+        working-directory: backend
+        run: |
+          nohup sh scripts/start.sh > api.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8011/health && break || sleep 1; done
+          curl -sf localhost:8011/health | grep -q '"demo_mode":true'
+      - name: HTTP smoke test of the whole guest journey
+        working-directory: backend
+        run: python scripts/demo_smoke.py --api-url http://localhost:8011 --frontend-origin http://localhost:4173
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Browser journey against the built frontend
+        working-directory: frontend
+        env:
+          VITE_API_BASE_URL: http://localhost:8011
+          E2E_DEMO: "1"
+          E2E_BASE_URL: http://localhost:4173
+        run: |
+          npm run build
+          nohup npx vite preview --port 4173 --strictPort > preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:4173 >/dev/null && break || sleep 1; done
+          npx playwright test e2e/demo.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: demo-diagnostics
+          path: |
+            frontend/test-results
+            backend/api.log
+            frontend/preview.log

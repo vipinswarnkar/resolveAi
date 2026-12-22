@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "gen:api": "openapi-typescript openapi.json -o src/api/schema.d.ts",
     "e2e": "playwright test",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:bundle": "node scripts/check-bundle.mjs dist"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.24",

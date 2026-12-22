@@ -1,0 +1,33 @@
+name: Demo keep-alive (optional)
+
+# OFF BY DEFAULT. It does nothing until you create a repository VARIABLE named DEMO_API_URL (Settings -> Secrets and variables ->
+# Actions -> Variables), for example  https://resolveai-api.onrender.com .
+#
+# What it does: once every 10 minutes it asks the demo API for /health, so that a recruiter who opens the link during the day
+# does not wait for the free Render instance to wake up (it sleeps after 15 minutes without traffic).
+#
+# Read before enabling:
+#   * Render Free gives 750 instance hours per month per workspace. One always-on service uses ~730, so this fits only if it
+#     is your only free service. When the hours run out Render suspends free services until the next month.
+#   * Pinging also keeps the Neon compute awake while the API touches the database, which spends its monthly 100 CU-hours.
+#   * GitHub disables scheduled workflows in a repository with no activity for 60 days, and scheduled runs can be delayed.
+#   * Hosting terms can change; check that this use is still allowed before relying on it.
+# The demo works without it: the first visit simply shows a "waking the server" notice for up to about a minute.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: ${{ vars.DEMO_API_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: GET /health
+        env:
+          URL: ${{ vars.DEMO_API_URL }}
+        run: curl --fail --silent --show-error --max-time 90 --retry 2 "${URL%/}/health"
