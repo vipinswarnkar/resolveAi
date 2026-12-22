@@ -89,13 +89,13 @@ unverified; see the development guide.
 ## Tests
 
 ```bash
-cd backend  && pytest -q tests          # 96 tests, SQLite, mock providers, ~30 s
-cd frontend && npm test                 # 50 Vitest tests
+cd backend  && pytest -q tests          # 381 tests, SQLite, mock providers, ~2 min, no network
+cd frontend && npm test                 # 81 Vitest tests
 cd frontend && npm run e2e              # Playwright journey against a live mock-mode backend
 ```
 
 The backend suite also passes against PostgreSQL 16 including the LangGraph Postgres checkpointer
-(`TEST_DATABASE_URL`, `TEST_CHECKPOINT_BACKEND=postgres`; see the development guide). Details of what the tests do and do
+(`TEST_DATABASE_URL`, `TEST_CHECKPOINT_BACKEND=postgres`; see the development guide). The opt-in suite that calls real providers (`backend/tests_live`, never run so far) is described in the integration guide. Details of what the tests do and do
 not prove are in [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md).
 
 ## Stack

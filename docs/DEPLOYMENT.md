@@ -11,7 +11,7 @@ How to run ResolveAI on a server you control, and what the CI workflows do and d
 
 ## 1. CI/CD: what runs and what does not
 
-All workflows live in `.github/workflows/`, need **no secrets**, and run in `MOCK_MODE`. None pushes an image, logs in to
+All workflows except `live-providers.yml` need **no secrets** and run in `MOCK_MODE`. None pushes an image, logs in to
 a registry, or deploys.
 
 | Workflow | Runs | Checks |
@@ -21,6 +21,7 @@ a registry, or deploys.
 | `e2e.yml` | PRs and manual | Playwright journey against the real API in mock mode |
 | `docker.yml` | push/PR touching either image or compose | `docker compose config`; builds both images with `push: false`, then starts each and checks health, security headers, the SPA fallback and that the API runs as a non-root user |
 | `security.yml` | dependency file changes, **weekly**, manual | `pip-audit` on the installed Python environment; `npm audit --audit-level=high` |
+| `live-providers.yml` | **manual only**, in the `live-providers` environment | The paid, credential-gated provider tests (see INTEGRATION_GUIDE). Never on push, PR or schedule. Starts its own throwaway Qdrant |
 | `dependabot.yml` | weekly/monthly | Opens update PRs only. Nothing is merged automatically |
 
 Things to know:
@@ -28,8 +29,9 @@ Things to know:
 - **One accepted advisory.** `security.yml` ignores `CVE-2026-137940` / `GHSA-rr9w-vmjp-9cg9` (Pillow, reached only through
   `reportlab`, vulnerable function never called, no fixed release when written). Remove the two `--ignore-vuln` flags once a
   fix exists. See [SECURITY.md](SECURITY.md).
-- **Real-provider tests are not part of CI.** They are opt-in and separate (Stage 11, see
-  [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md)). Ordinary CI makes no paid or external calls.
+- **Real-provider tests are not part of CI.** They are opt-in and separate (see
+  [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md)). Ordinary CI makes no paid or external calls. To use `live-providers.yml`, create a
+  GitHub Environment named `live-providers`, add the secrets and variables it reads (listed in the workflow), and consider requiring a reviewer.
 - **Branch protection is not configured by this repository.** Marking the checks above as *required* is a repository
   setting you must choose.
 - `docker.yml` is the first thing that will exercise the Dockerfiles. Expect it to find problems the first time it runs.

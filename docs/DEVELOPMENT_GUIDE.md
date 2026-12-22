@@ -54,13 +54,14 @@ restart policy. Data services listen on `127.0.0.1` only. The API container appl
 
 | What | Command | Notes |
 |---|---|---|
-| Backend, SQLite | `cd backend && pytest -q tests` | Mock providers, in-memory/SQLite, no network. Runs in about half a minute (96 tests). |
+| Backend, SQLite | `cd backend && pytest -q tests` | Mock providers, in-memory/SQLite, no network. Runs in about two minutes (381 tests). |
 | Backend, PostgreSQL | `TEST_DATABASE_URL=postgresql+psycopg://user:pw@host:5432/db TEST_CHECKPOINT_BACKEND=postgres pytest -q tests` | Exercises the database and the LangGraph Postgres checkpointer. The database is dropped and recreated per test: **use a throwaway database.** |
 | Frontend unit and component | `cd frontend && npm test` | Vitest and Testing Library, API mocked with `mockApi`. |
 | Type check | `cd frontend && npm run typecheck` | |
 | End to end | `cd frontend && npm run e2e` | Real browser against a real backend in mock mode; see below. |
-| Lint (backend) | `cd backend && ruff check app tests migrations scripts` | |
+| Lint (backend) | `cd backend && ruff check app tests tests_live migrations scripts` | |
 | Lint (frontend) | `cd frontend && npm run lint` | ESLint. 0 errors; a few React-Compiler advisory rules are set to `warn` (see `eslint.config.js`). |
+| Live providers (opt-in, paid) | `cd backend && RESOLVEAI_LIVE_TESTS=1 pytest tests_live -v -rs` | Calls real services; skips each provider without its credentials. Never part of ordinary runs. See INTEGRATION_GUIDE. |
 | Workflow syntax | `actionlint` (from the repo root) | Optional; install it separately. |
 
 ### Running what CI runs
@@ -69,7 +70,7 @@ CI is split by concern (`.github/workflows/`, described in [DEPLOYMENT.md](DEPLO
 
 ```bash
 # backend.yml
-cd backend && ruff check app tests migrations scripts && pytest -q
+cd backend && ruff check app tests tests_live migrations scripts && pytest -q
 alembic upgrade head && alembic check && alembic downgrade base && alembic upgrade head   # on a throwaway database
 python scripts/gen_reference.py --check
 # frontend.yml

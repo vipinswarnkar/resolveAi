@@ -17,7 +17,7 @@ Read this first. "Tested" below means automated tests that run in CI without net
 | Filing | `MockGovernmentProvider` (simulated) | `NCHGuidedSubmissionProvider`, `EJagratiGuidedSubmissionProvider`, `CompanyGuidedProvider` | Guidance content tested; these **do not submit anything** (see below) |
 | Email | `MockNotificationProvider` (in-memory outbox, never sent) | `SMTPNotificationProvider` (stdlib `smtplib`), `ResendNotificationProvider` (HTTPS) | Product flows, templates, tokens, rate limits, retries, preferences and both adapters are tested **against a fake SMTP server object and a mocked HTTP transport**. **No real message has been delivered; live SMTP/Resend verification pending.** |
 
-Before relying on a real adapter, run it once against the real service with a throwaway key and check the output.
+Before relying on a real adapter, run it once against the real service with a throwaway key and check the output (the opt-in suite in [Live provider tests](#live-provider-tests-stage-11) is the way to do that).
 The real adapters were written to the vendors' documented request shapes but have not been exercised here, so expect to
 adjust them.
 
@@ -262,3 +262,41 @@ sent by `resolveai.send_reminders`, scheduled hourly through the Celery beat sch
 
 **Known limits.** Resetting a password does not yet revoke JWTs that were already issued (Stage 8). Deliverability
 (SPF, DKIM, DMARC, sender reputation) is a DNS and provider matter that this repository cannot verify.
+
+## Live provider tests (Stage 11)
+
+`backend/tests_live/` is a separate, **opt-in** suite that calls the real services. It exists so that the first contact
+with each vendor happens in a controlled, tiny test rather than in front of a user. **It has never been run**: no
+credentials were available during development. Until someone runs it with real keys, every statement in this guide that
+says "live verification pending" still holds.
+
+**Safety properties (tested in the ordinary suite, `tests/test_live_suite_gating.py`):**
+
+- Not collected by a plain `pytest` (`testpaths = ["tests"]`) and not run by any push, pull-request or scheduled workflow.
+- Every test skips unless `RESOLVEAI_LIVE_TESTS=1` **and** that provider's own variables are set; the skip reason names what is missing.
+- Credentials are read from the environment only; no literal key appears in the suite.
+- The only workflow that runs it, `live-providers.yml`, is `workflow_dispatch`-only, uses the `live-providers` GitHub Environment
+  (add required reviewers there if you want an approval step) and fails if nothing passed, so an all-skipped run is not a green tick.
+
+**Running it:**
+
+```bash
+cd backend
+export RESOLVEAI_LIVE_TESTS=1
+export ANTHROPIC_API_KEY=... ANTHROPIC_MODEL=...          # add only the providers you want to test
+pytest tests_live -v -rs                                  # -k claude | qwen | tavily | google | ocr | embeddings | qdrant | email | clamav
+```
+
+| Provider | Variables needed | What it checks | What it does **not** show |
+|---|---|---|---|
+| Claude, Qwen | key, model (Qwen: also base URL) | A structured call returns a schema-valid object; token counts come from the provider; a deliberately truncated answer **raises** instead of being parsed | Quality on real complaints; behaviour under rate limits; the price table |
+| Tavily, Google | key (Google: also engine id) | Results have real http(s) URLs, titles, retrieval time, a source class, none simulated | Relevance, freshness, that an official source is returned (reported, not asserted) |
+| Embeddings | key, base URL, model | Stable dimension; a paraphrase is closer than unrelated text | Retrieval quality on legal text (use `scripts/eval_retrieval.py` after ingesting) |
+| Qdrant | `QDRANT_URL` set explicitly (a **disposable** instance) | Create, upsert, filtered query never leaks another jurisdiction, count, delete by document, dimension-mismatch refusal; the throwaway collection is removed | Version compatibility beyond the one tested, auth with `QDRANT_API_KEY`, performance |
+| OCR | `OCR_API_KEY` | A generated image with known words is read; a blank image returns **empty text and no confidence** | Handwriting, poor scans, multi-page PDFs |
+| Email | SMTP or Resend settings and `LIVE_TEST_EMAIL_TO` (a mailbox you own) | The provider **accepts** one message | **Delivery**: inbox placement, SPF/DKIM and spam filtering must be checked by looking at the mailbox |
+| ClamAV | `CLAMAV_HOST` (and optionally `CLAMAV_PORT`) | A clean file is reported clean through the real INSTREAM protocol | **Detection is not covered** (skipped test): it needs the EICAR test signature, deliberately not embedded here |
+
+Not in the suite: LangSmith tracing, the full investigation with real providers, any government portal (filing stays
+user-guided; no portal API is assumed), and any load, cost or quota test. A passing run is the *start* of verification, not
+its end: also try real complaints, read the output yourself, and watch the usage and cost on the operations page.
