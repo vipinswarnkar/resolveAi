@@ -50,25 +50,28 @@ export function durationLabel(e?: AgentExecution): string | null {
   return ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
 }
 
-export function AgentPipeline({ states }: { states: ReturnType<typeof agentStates> }) {
+export function AgentPipeline({ states, onSelect }: { states: ReturnType<typeof agentStates>; onSelect?: (key: string) => void }) {
   return (
     <ol className="space-y-1" aria-label="Agent progress">
       {AGENTS.map((a) => {
         const s = states[a.key];
         const { icon: Icon, cls, label } = ICON[s.state];
         return (
-          <li key={a.key} className={cn("flex gap-3 rounded-md px-2 py-2", s.state === "running" && "bg-accent-50")}>
-            <Icon className={cn("mt-0.5 size-4 shrink-0", cls)} aria-hidden />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="text-sm font-medium text-ink-900">{a.label}</p>
-                <span className={cn("text-xs", s.state === "failed" ? "text-bad-600" : "text-ink-500")}>
-                  {label}{s.execution && s.execution.attempt > 1 ? ` · attempt ${s.execution.attempt}` : ""}
-                  {durationLabel(s.execution) ? ` · ${durationLabel(s.execution)}` : ""}
-                </span>
+          <li key={a.key}>
+            <button type="button" disabled={!onSelect} onClick={() => onSelect?.(a.key)} aria-label={onSelect ? `${a.label}: ${label}. Show details` : undefined}
+              className={cn("flex w-full gap-3 rounded-md px-2 py-2 text-left", s.state === "running" && "bg-accent-50", onSelect && "cursor-pointer hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent-500")}>
+              <Icon className={cn("mt-0.5 size-4 shrink-0", cls)} aria-hidden />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="text-sm font-medium text-ink-900">{a.label}</p>
+                  <span className={cn("text-xs", s.state === "failed" ? "text-bad-600" : "text-ink-500")}>
+                    {label}{s.execution && s.execution.attempt > 1 ? ` · attempt ${s.execution.attempt}` : ""}
+                    {durationLabel(s.execution) ? ` · ${durationLabel(s.execution)}` : ""}
+                  </span>
+                </div>
+                <p className="text-xs text-ink-500">{s.execution?.output_summary ?? s.execution?.error_message ?? a.role}</p>
               </div>
-              <p className="text-xs text-ink-500">{s.execution?.output_summary ?? s.execution?.error_message ?? a.role}</p>
-            </div>
+            </button>
           </li>
         );
       })}

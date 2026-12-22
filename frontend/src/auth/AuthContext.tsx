@@ -13,7 +13,7 @@ interface AuthValue {
   completeMfa: (mfaToken: string, code: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   /** Public demo only: starts an isolated guest session with a sample complaint. Resolves to that complaint's id. */
-  startDemo: (scenario?: string) => Promise<string>;
+  startDemo: (scenario?: string, options?: { prerun?: boolean }) => Promise<string>;
   logout: () => void;
 }
 
@@ -56,8 +56,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     accept(await api<AuthResponse>("/auth/register", { method: "POST", body: { name, email, password }, auth: false }));
   }, [accept]);
 
-  const startDemo = useCallback(async (scenario?: string) => {
-    const r = await api<AuthResponse & { complaint_id: string }>("/demo/session", { method: "POST", body: scenario ? { scenario } : {}, auth: false });
+  const startDemo = useCallback(async (scenario?: string, options?: { prerun?: boolean }) => {
+    const r = await api<AuthResponse & { complaint_id: string }>("/demo/session", { method: "POST", body: { ...(scenario ? { scenario } : {}), ...(options?.prerun ? { prerun: true } : {}) }, auth: false });
     qc.clear();
     accept(r);
     return r.complaint_id;

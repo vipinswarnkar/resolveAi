@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, EmptyState, Skeleton } from "@/components/ui/feedback";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { cn, formatDate, titleCase } from "@/lib/utils";
+import { DEMO_FRONTEND } from "@/demo/flag";
 
 const PATH = [
   { key: "investigating", label: "Investigating" },
@@ -60,6 +61,11 @@ function Detail({ id }: { id: string }) {
               </li>
             ))}
           </ol>
+          {DEMO_FRONTEND && (
+            <Alert tone="sim" title="Tracking in the demo">
+              No actual government portal submission is performed here, and no filing confirmation is ever created. Everything on this page is saved in this browser only. You can record a reference of your own to see how tracking would continue.
+            </Alert>
+          )}
           <Alert tone="info" title="Next action">{t.next_action}</Alert>
           {t.escalation_recommendation && <Alert tone="warn" title="If this is not resolved">{t.escalation_recommendation}</Alert>}
           <dl className="grid gap-3 text-sm sm:grid-cols-4">

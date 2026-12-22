@@ -10,3 +10,4 @@ test-results
 !.env.production.example
 *.tsbuildinfo
 .vitest/
+!.env.demo.example

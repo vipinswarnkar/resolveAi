@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, Skeleton, Spinner } from "@/components/ui/feedback";
 import { titleCase } from "@/lib/utils";
+import { DEMO_FRONTEND } from "@/demo/flag";
 
 /** True once `active` has been true for `ms` milliseconds (used to explain a slow first request). */
 function useAfter(active: boolean, ms: number) {
@@ -24,6 +25,11 @@ function useAfter(active: boolean, ms: number) {
 }
 
 export function WakeNotice({ className }: { className?: string }) {
+  if (DEMO_FRONTEND) return null; // nothing to wake: there is no server
+  return <WakeNoticeInner className={className} />;
+}
+
+function WakeNoticeInner({ className }: { className?: string }) {
   const wake = useServerWake();
   const slow = useAfter(wake.isPending, 2500);
   if (wake.isError) {
@@ -71,11 +77,12 @@ function ScenarioPicker() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-ink-600">
-        Pick a sample complaint. You get a private guest workspace with its fictional evidence files; nothing to sign up for.
-        Your data is deleted after {d.session_ttl_hours} hours, or when you press <em>Reset demo data</em>.
+        {DEMO_FRONTEND
+          ? <>Pick a sample complaint, or <Link className="underline" to="/complaints/new">enter your own</Link> (the closest sample's recorded run is personalised with your details). Everything stays in this browser until you press <em>Reset demo data</em>.</>
+          : <>Pick a sample complaint. You get a private guest workspace with its fictional evidence files; nothing to sign up for. Your data is deleted after {d.session_ttl_hours} hours, or when you press <em>Reset demo data</em>.</>}
       </p>
       {error && <Alert tone="error">{error}</Alert>}
-      {busy && slow && <Alert tone="info" title="Starting your guest session">The free server may be waking up. This can take up to a minute the first time.</Alert>}
+      {busy && slow && !DEMO_FRONTEND && <Alert tone="info" title="Starting your guest session">The free server may be waking up. This can take up to a minute the first time.</Alert>}
       <ul className="grid gap-4 md:grid-cols-2">
         {d.scenarios.map((s) => (
           <li key={s.key}>
@@ -112,7 +119,7 @@ function GuidedTour() {
   const steps: { title: string; text: string; to: string; cta: string; done: boolean; note?: string }[] = [
     { title: "Read the sample complaint and its evidence", text: "A fictional consumer, company and invoice. Open the evidence to see what the agents will read.",
       to: `/complaints/${id}`, cta: "Open the complaint", done: !!inv.data },
-    { title: "Run the eight-agent investigation", text: "A LangGraph workflow runs intake, evidence, policy and rights research in parallel, then routing and drafting. Progress below is read from the server, not animated.",
+    { title: "Run the eight-agent investigation", text: DEMO_FRONTEND ? "The eight agents run intake, evidence, policy and rights research in parallel, then routing and drafting. In this browser-only demo the progress is revealed on a schedule from output recorded earlier; it is not live." : "A LangGraph workflow runs intake, evidence, policy and rights research in parallel, then routing and drafting. Progress below is read from the server, not animated.",
       to: `/complaints/${id}/investigation`, cta: running ? "Watch it run" : "Start the investigation", done: investigated, note: running ? "Running now" : undefined },
     { title: "Review the findings: consumer rights and routing", text: "Each finding shows its sources and whether it is simulated, AI-generated or needs verification. Rules, not a model, pick the filing channel.",
       to: `/complaints/${id}/investigation`, cta: "Open the findings", done: investigated && !!draft.data },
@@ -131,7 +138,7 @@ function GuidedTour() {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold">Guided tour <span className="text-sm font-normal text-ink-500">· about 4 minutes</span></h2>
-        <p className="mt-1 text-sm text-ink-600">Steps tick off from what actually happened on the server: the investigation, the draft and your approval.</p>
+        <p className="mt-1 text-sm text-ink-600">{DEMO_FRONTEND ? "Steps tick off from what you do in this browser: the investigation, the draft and your approval." : "Steps tick off from what actually happened on the server: the investigation, the draft and your approval."}</p>
       </div>
       <ol className="space-y-3">
         {steps.map((s, i) => {
@@ -158,6 +165,32 @@ function GuidedTour() {
 }
 
 function RealVersusSimulated() {
+  if (DEMO_FRONTEND) {
+    return (
+      <Card>
+        <CardHeader><div><CardTitle>What this demo is, and is not</CardTitle><CardDescription>This public demo is frontend-only. Honest labelling is part of the product.</CardDescription></div></CardHeader>
+        <CardContent className="grid gap-4 text-sm sm:grid-cols-2">
+          <div>
+            <p className="mb-1 font-medium text-ink-900">Really happening, in your browser</p>
+            <ul className="list-disc space-y-1 pl-5 text-ink-600">
+              <li>The real ResolveAI interface: the same pages and components as the full app</li>
+              <li>The investigation's output: recorded from the real backend running its eight agents on mock providers, then replayed</li>
+              <li>Form validation, draft editing with an amount check, approval, tracking and reset, saved in this browser</li>
+            </ul>
+          </div>
+          <div>
+            <p className="mb-1 flex items-center gap-1 font-medium text-ink-900"><FlaskConical className="size-4 text-sim-600" aria-hidden />Not running (simulated, and labelled)</p>
+            <ul className="list-disc space-y-1 pl-5 text-ink-600">
+              <li>No backend, database, LangGraph, language model, web search or OCR. Agent durations are scheduled</li>
+              <li>Only the bundled sample evidence has extraction; your own uploads are not read</li>
+              <li>Legal pointers are a curated list marked <em>needs verification</em>; this is not legal advice</li>
+              <li>Nothing is filed anywhere. No government portal is contacted and no filing confirmation is created</li>
+            </ul>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
   return (
     <Card>
       <CardHeader><div><CardTitle>What is real, and what is simulated</CardTitle><CardDescription>Honest labelling is part of the product.</CardDescription></div></CardHeader>

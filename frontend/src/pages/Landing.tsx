@@ -1,12 +1,16 @@
 import {
   ArrowRight, BadgeCheck, Bot, ClipboardCheck, FileSearch, FileText, FolderLock, Gavel, Route, ScanSearch, ShieldCheck,
-  UserCheck, Waypoints, FlaskConical, ShieldQuestion, Compass,
+  UserCheck, Waypoints, FlaskConical, ShieldQuestion, Compass, Layers, Telescope,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ApiError } from "@/api/client";
 import { useDemoInfo } from "@/api/demo";
 import { useAuth } from "@/auth/AuthContext";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
+import { Alert } from "@/components/ui/feedback";
+import { DEMO_FRONTEND } from "@/demo/flag";
 
 const AGENTS = [
   { icon: ClipboardCheck, name: "Intake", text: "Structures your account into a clear profile and asks only for what is missing." },
@@ -21,27 +25,62 @@ const AGENTS = [
 
 const STEPS = [
   { n: "1", title: "Describe what happened", text: "Answer a short guided form and upload invoices, screenshots and emails." },
-  { n: "2", title: "Watch the investigation", text: "See each agent's real progress, sources and findings as they are produced." },
+  { n: "2", title: "Watch the investigation", text: DEMO_FRONTEND ? "Follow each agent's status, findings and sources as the run unfolds (a recorded run, replayed)." : "See each agent's real progress, sources and findings as they are produced." },
   { n: "3", title: "Review and approve", text: "Edit the draft, see what each statement is based on, and approve it yourself." },
   { n: "4", title: "File and follow up", text: "Use the prepared guidance to file on the right channel, then track the outcome." },
 ];
 
+const STACK: { group: string; items: string[] }[] = [
+  { group: "This demo (runs in your browser)", items: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "TanStack Query", "react-hook-form + zod", "localStorage", "Recorded agent output (JSON)"] },
+  { group: "The full application", items: ["FastAPI", "LangGraph (eight agents)", "PostgreSQL + Alembic", "Qdrant (RAG)", "Pluggable LLM, search and OCR providers", "Docker Compose"] },
+];
+
+/** The two ways into the frontend-only demo: pick a scenario, or open a finished investigation straight away. */
+function DemoEntry({ size = "lg" }: { size?: "lg" | "md" }) {
+  const { startDemo } = useAuth();
+  const nav = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function sample() {
+    setError(null); setBusy(true);
+    try {
+      const id = await startDemo(undefined, { prerun: true });
+      nav(`/complaints/${id}/investigation`);
+    } catch (e) {
+      setBusy(false);
+      setError(e instanceof ApiError ? e.message : "Could not open the sample investigation.");
+    }
+  }
+  return (
+    <>
+      <div className="flex flex-wrap gap-3">
+        <Button asChild size={size}><Link to="/demo"><Compass />Start Interactive Demo<ArrowRight /></Link></Button>
+        <Button size={size} variant="outline" onClick={sample} loading={busy}><Telescope />Explore Sample Investigation</Button>
+      </div>
+      {error && <Alert tone="error" className="mt-3">{error}</Alert>}
+    </>
+  );
+}
+
 export function LandingPage() {
   const { user } = useAuth();
   const demo = useDemoInfo();
-  const demoOn = demo.data?.enabled === true;
+  const demoOn = DEMO_FRONTEND || demo.data?.enabled === true;
   return (
     <div className="min-h-screen bg-white">
       <header className="border-b border-line">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <Logo />
+          <div className="flex items-center gap-3">
+            <Logo />
+            {DEMO_FRONTEND && <span className="rounded-full border border-[#d4cbef] bg-sim-50 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#3d2a80]">DEMO MODE</span>}
+          </div>
           <nav className="flex items-center gap-2" aria-label="Account">
             {user ? (
               <Button asChild><Link to="/dashboard">Open dashboard</Link></Button>
             ) : (
               <>
                 {demoOn ? (
-                  <Button asChild><Link to="/demo"><Compass />Explore Live Demo</Link></Button>
+                  <Button asChild><Link to="/demo"><Compass />{DEMO_FRONTEND ? "Start Interactive Demo" : "Explore Live Demo"}</Link></Button>
                 ) : (
                   <>
                     <Button asChild variant="ghost"><Link to="/login">Sign in</Link></Button>
@@ -67,15 +106,22 @@ export function LandingPage() {
               Eight cooperating agents gather your evidence, research the company's own policies, and draft a complaint that
               only states what your records support. You stay in control of every submission.
             </p>
-            <div className="flex flex-wrap gap-3">
-              {demoOn && !user ? (
-                <Button asChild size="lg"><Link to="/demo"><Compass />Explore Live Demo<ArrowRight /></Link></Button>
-              ) : (
-                <Button asChild size="lg"><Link to={user ? "/complaints/new" : "/register"}>Start a complaint <ArrowRight /></Link></Button>
-              )}
-              <Button asChild size="lg" variant="outline"><a href="#how-it-works">How it works</a></Button>
-            </div>
-            {demoOn && !user && <p className="text-sm text-ink-600">No sign-up: you get a private guest workspace with a sample complaint. Takes about 4 minutes.</p>}
+            {DEMO_FRONTEND ? (
+              <>
+                <DemoEntry />
+                <p className="text-sm text-ink-600">No sign-up, no backend: everything runs in your browser. Takes about 4 minutes. <a className="underline" href="#how-it-works">How it works</a></p>
+              </>
+            ) : (
+              <div className="flex flex-wrap gap-3">
+                {demoOn && !user ? (
+                  <Button asChild size="lg"><Link to="/demo"><Compass />Explore Live Demo<ArrowRight /></Link></Button>
+                ) : (
+                  <Button asChild size="lg"><Link to={user ? "/complaints/new" : "/register"}>Start a complaint <ArrowRight /></Link></Button>
+                )}
+                <Button asChild size="lg" variant="outline"><a href="#how-it-works">How it works</a></Button>
+              </div>
+            )}
+            {!DEMO_FRONTEND && demoOn && !user && <p className="text-sm text-ink-600">No sign-up: you get a private guest workspace with a sample complaint. Takes about 4 minutes.</p>}
             <p className="text-sm text-ink-500">Not a law firm and not legal advice. ResolveAI helps you prepare; it does not file for you.</p>
           </div>
 
@@ -144,10 +190,54 @@ export function LandingPage() {
         ))}
       </section>
 
+      {DEMO_FRONTEND && (
+        <>
+          <section className="border-y border-line bg-surface" aria-labelledby="stack-h">
+            <div className="mx-auto max-w-6xl px-5 py-16">
+              <h2 id="stack-h" className="flex items-center gap-2 text-2xl font-semibold"><Layers className="size-5 text-accent-600" aria-hidden />Technology</h2>
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                {STACK.map((g) => (
+                  <div key={g.group} className="rounded-card border border-line bg-white p-5 shadow-card">
+                    <h3 className="text-sm font-semibold">{g.group}</h3>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {g.items.map((i) => <li key={i} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-700">{i}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="demo-vs-full-h">
+            <h2 id="demo-vs-full-h" className="text-2xl font-semibold">This public demo and the full application</h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div className="rounded-card border border-line p-5">
+                <h3 className="font-semibold">Interactive frontend demo (this site)</h3>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-600">
+                  <li>The real interface, running with no backend, database or API keys</li>
+                  <li>Five fictional scenarios; the agents' output was recorded from the real backend on mock providers and is replayed on a schedule</li>
+                  <li>Agent durations are simulated. LangGraph does not run in the browser</li>
+                  <li>Your uploads are not read; only the bundled sample evidence has extraction</li>
+                  <li>Nothing is filed anywhere and no filing confirmation is ever created</li>
+                </ul>
+              </div>
+              <div className="rounded-card border border-line p-5">
+                <h3 className="font-semibold">Full application (open source)</h3>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-600">
+                  <li>A FastAPI backend runs the eight-agent LangGraph workflow with checkpoints, retries and parallel branches</li>
+                  <li>Real language-model, web-research, RAG and OCR providers, switched on with your own keys</li>
+                  <li>Accounts, per-user isolation, audit log, rate limits and a database</li>
+                  <li>Still guidance only: it prepares, you submit on the official portal</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       <section className="bg-ink-950">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-12">
           <h2 className="max-w-lg text-2xl font-semibold text-white">Ready to put your complaint in order?</h2>
-          <Button asChild size="lg"><Link to={user ? "/complaints/new" : demoOn ? "/demo" : "/register"}>{demoOn && !user ? "Explore Live Demo" : "Start a complaint"} <ArrowRight /></Link></Button>
+          <Button asChild size="lg"><Link to={user ? "/complaints/new" : demoOn ? "/demo" : "/register"}>{demoOn && !user ? (DEMO_FRONTEND ? "Start Interactive Demo" : "Explore Live Demo") : "Start a complaint"} <ArrowRight /></Link></Button>
         </div>
       </section>
       <footer className="border-t border-line px-5 py-6 text-center text-xs text-ink-500">

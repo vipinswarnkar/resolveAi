@@ -1,10 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowRight, Check, FileUp, Rocket, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileUp, FlaskConical, Rocket, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { ApiError, api } from "@/api/client";
+import { useDemoInfo } from "@/api/demo";
+import { DEMO_FRONTEND } from "@/demo/flag";
 import { uploadEvidence, useCreateComplaint, invalidateComplaint } from "@/api/hooks";
 import { CATEGORIES, EVIDENCE_CATEGORIES, type Complaint, type Investigation } from "@/api/types";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -63,7 +65,7 @@ export function NewComplaintPage() {
   const uploaded = useRef<Set<File>>(new Set());
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { register, trigger, getValues, setError: setFieldError, formState: { errors } } = useForm<WizardValues>({
+  const { register, trigger, getValues, setValue, setError: setFieldError, formState: { errors } } = useForm<WizardValues>({
     resolver: zodResolver(wizardSchema), mode: "onTouched",
     defaultValues: { category: "", title: "", company_name: "", description: "", desired_resolution: "" },
   });
@@ -79,6 +81,37 @@ export function NewComplaintPage() {
     const picked = Array.from(list).map((file) => ({ file, category: guess(file.name) }));
     setFiles((cur) => [...cur, ...picked]);
     if (inputRef.current) inputRef.current.value = "";
+  }
+
+  /** Demo only: fill the form from one of the five sample scenarios. */
+  async function fillFromSample(key: string) {
+    if (!DEMO_FRONTEND || !key) return;
+    setError(null);
+    const { scenarioPayload } = await import("@/demo/engine");
+    const p = await scenarioPayload(key);
+    const set = (name: keyof WizardValues, val: unknown) => setValue(name, val == null ? "" : String(val).replace(/\.00$/, ""), { shouldDirty: true });
+    for (const f of ["title", "company_name", "category", "product_or_service", "description", "order_reference", "transaction_amount", "transaction_date", "prior_contact_date", "prior_contact_summary", "desired_resolution"] as const) set(f, p[f]);
+    setFiles([]); uploaded.current.clear();
+    await trigger();
+  }
+
+  /** Demo only: attach the sample evidence that matches what was typed. It is the same text the recorded run was computed from. */
+  async function addSampleEvidence() {
+    if (!DEMO_FRONTEND) return;
+    setError(null);
+    const v = getValues();
+    const { sampleEvidenceFor } = await import("@/demo/engine");
+    const payload = {
+      title: v.title, description: v.description, company_name: v.company_name, category: v.category,
+      product_or_service: v.product_or_service || null, order_reference: v.order_reference || null,
+      transaction_amount: v.transaction_amount ? v.transaction_amount.replace(/,/g, "") : null,
+      transaction_date: v.transaction_date || null, desired_resolution: v.desired_resolution,
+      prior_contact_date: v.prior_contact_date || null, prior_contact_summary: v.prior_contact_summary || null,
+      consumer_phone: v.consumer_phone || null, consumer_address: v.consumer_address || null,
+    };
+    const list = await sampleEvidenceFor(v.category, `${v.title} ${v.description} ${v.product_or_service ?? ""}`, payload);
+    const picked = list.map((f) => ({ file: new File([f.text], f.filename, { type: "text/plain" }), category: f.category }));
+    setFiles((cur) => [...cur.filter((c) => !picked.some((p) => p.file.name === c.file.name)), ...picked]);
   }
 
   async function submit() {
@@ -150,6 +183,7 @@ export function NewComplaintPage() {
           {error && <Alert tone="error">{error}</Alert>}
 
           <div hidden={step !== 0} className="space-y-4">
+            {DEMO_FRONTEND && <SamplePicker onPick={(k) => void fillFromSample(k)} />}
             <Field label="Complaint title" htmlFor="title" required error={errors.title?.message} hint="A one-line summary, for example: Refund refused for faulty headphones.">
               <Input id="title" aria-invalid={!!errors.title} {...register("title")} />
             </Field>
@@ -211,7 +245,16 @@ export function NewComplaintPage() {
           </div>
 
           <div hidden={step !== 4} className="space-y-4">
-            <p className="text-sm text-ink-600">Upload invoices, receipts, screenshots, emails or warranty cards ({ACCEPTED_LABEL}). Text is extracted and checked against what you wrote.</p>
+            {DEMO_FRONTEND ? (
+              <div className="space-y-3">
+                <Alert tone="info" title="Simulated evidence processing">
+                  <p>This demo does not read your files (there is no OCR here). Use the bundled sample evidence: its extraction was computed ahead of time by the backend's mock extractors, and is labelled that way. Files you upload yourself are listed but shown as <em>not read</em>.</p>
+                  <Button type="button" size="sm" className="mt-2" onClick={() => void addSampleEvidence()}><FlaskConical />Use sample evidence</Button>
+                </Alert>
+              </div>
+            ) : (
+              <p className="text-sm text-ink-600">Upload invoices, receipts, screenshots, emails or warranty cards ({ACCEPTED_LABEL}). Text is extracted and checked against what you wrote.</p>
+            )}
             <input ref={inputRef} id="evidence-input" type="file" multiple accept={ACCEPT} className="sr-only" onChange={(e) => addFiles(e.target.files)} />
             <label htmlFor="evidence-input" className="flex cursor-pointer flex-col items-center gap-2 rounded-card border-2 border-dashed border-line-strong bg-surface px-6 py-8 text-center hover:border-accent-500 focus-within:outline-2">
               <FileUp className="size-6 text-accent-600" aria-hidden />
@@ -277,4 +320,19 @@ function guess(name: string): string {
   if (/order/.test(n)) return "order_confirmation";
   if (/payment|upi|transaction/.test(n)) return "payment_record";
   return "other";
+}
+
+/** Demo only: choose one of the sample scenarios to fill the whole form. */
+function SamplePicker({ onPick }: { onPick: (key: string) => void }) {
+  const info = useDemoInfo();
+  const scenarios = info.data?.scenarios ?? [];
+  return (
+    <div className="rounded-md border border-[#d4cbef] bg-sim-50 p-3 text-sm">
+      <label htmlFor="sample-scenario" className="mb-1 flex items-center gap-1.5 font-medium text-[#3d2a80]"><FlaskConical className="size-4" aria-hidden />Fill from a sample scenario</label>
+      <Select id="sample-scenario" defaultValue="" onChange={(e) => { onPick(e.target.value); e.target.value = ""; }}>
+        <option value="">Choose a scenario, or type your own below…</option>
+        {scenarios.map((s) => <option key={s.key} value={s.key}>{s.title} · {s.company_name}</option>)}
+      </Select>
+    </div>
+  );
 }

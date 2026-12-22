@@ -6,6 +6,9 @@ import { ApiError } from "@/api/client";
 import { useCancelInvestigation, useComplaint, useInvestigation, useInvestigationEvents, useResumeInvestigation, useStartInvestigation, useSubmitAnswers } from "@/api/hooks";
 import type { MissingItem } from "@/api/types";
 import { ActivityFeed, AgentPipeline, agentStates } from "@/components/domain/AgentPipeline";
+import { AgentDetails } from "@/components/domain/AgentDetails";
+import { AgentGraph } from "@/components/domain/AgentGraph";
+import { DEMO_FRONTEND } from "@/demo/flag";
 import { VerificationBadge, StatusBadge } from "@/components/domain/badges";
 import { EligibilityFindings, EvidenceFindings, IntakeFindings, PolicyFindings, RightsFindings, useResults } from "@/components/domain/Findings";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -60,6 +63,7 @@ export function InvestigationPage() {
   const cancel = useCancelInvestigation(id);
   const resume = useResumeInvestigation(id);
   const [startError, setStartError] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const results = useResults(inv.data);
 
   async function run() {
@@ -101,17 +105,28 @@ export function InvestigationPage() {
         </>}
       />
       {startError && <Alert tone="error" className="mb-4">{startError}</Alert>}
+      {DEMO_FRONTEND && (
+        <Alert tone="info" title="Simulated run (frontend-only demo)" className="mb-4">
+          <p>This public demo has no backend. The agents' output was recorded from the real backend's mock-mode workflow and is revealed here on a schedule; the durations are scheduled, and LangGraph is not running in your browser. Research and legal pointers are simulated and need verification. Nothing is submitted anywhere.</p>
+        </Alert>
+      )}
 
       {!data ? (
         <Card><EmptyState icon={Play} title="This complaint has not been investigated yet"
           description="The agents will read your evidence, research the company's policies, and prepare a draft. You approve before anything is filed."
           action={<Button onClick={run} loading={start.isPending}><Play />Start investigation</Button>} /></Card>
       ) : (
+        <>
+        <Card className="mb-6">
+          <CardHeader><div><CardTitle>Workflow</CardTitle><CardDescription>Who depends on whom, and where the run is now. Select an agent for its purpose, findings and structured result.</CardDescription></div>{running && <Spinner label="Running" />}</CardHeader>
+          <CardContent><AgentGraph states={states} workflowStatus={status} onSelect={setSelected} /></CardContent>
+        </Card>
+        <AgentDetails agent={selected} onClose={() => setSelected(null)} states={states} investigation={data} eventCount={live.data?.events.length ?? 0} simulated={DEMO_FRONTEND || !!data.is_simulated} />
         <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
           <div className="space-y-6">
             <Card>
-              <CardHeader><div><CardTitle>Agents</CardTitle><CardDescription>Live status from the workflow.</CardDescription></div>{running && <Spinner label="Running" />}</CardHeader>
-              <CardContent><AgentPipeline states={states} /></CardContent>
+              <CardHeader><div><CardTitle>Agents</CardTitle><CardDescription>{DEMO_FRONTEND ? "Status replayed from the recorded workflow." : "Live status from the workflow."}</CardDescription></div></CardHeader>
+              <CardContent><AgentPipeline states={states} onSelect={setSelected} /></CardContent>
             </Card>
             {data.sources.length > 0 && (
               <Card>
@@ -182,6 +197,7 @@ export function InvestigationPage() {
             </Card>
           </div>
         </div>
+        </>
       )}
     </>
   );

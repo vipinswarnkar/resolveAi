@@ -4,6 +4,7 @@ import { ApiError } from "@/api/client";
 import { useSubmissionActions } from "@/api/hooks";
 import { CHANNEL_LABELS, type FilingPreparation, type Submission, asResult } from "@/api/types";
 import { Alert } from "@/components/ui/feedback";
+import { DEMO_FRONTEND } from "@/demo/flag";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, Input, Textarea } from "@/components/ui/form";
@@ -41,6 +42,7 @@ export function FilingPanel({ complaintId, submission }: { complaintId: string; 
       </CardHeader>
       <CardContent className="space-y-5">
         {submission.is_simulated && <Alert tone="sim">{prep.note || "This guidance was produced in mock mode. No real submission exists."}</Alert>}
+        {DEMO_FRONTEND && <Alert tone="sim" title="Filing preparation only">No actual government portal submission is performed by this demo and no filing confirmation exists. The steps below are guidance you would follow yourself on the official portal.</Alert>}
         {prep.portal_url && (
           <p className="text-sm">Official channel:{" "}
             <a className="inline-flex items-center gap-1 font-medium text-accent-600 hover:underline" href={prep.portal_url} target="_blank" rel="noopener noreferrer">{prep.portal_name ?? prep.portal_url}<ExternalLink className="size-3" aria-hidden /></a>
@@ -78,7 +80,7 @@ export function FilingPanel({ complaintId, submission }: { complaintId: string; 
               <Field label="Notes" htmlFor="sub-notes"><Textarea id="sub-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} /></Field>
               <div className="flex flex-wrap gap-2">
                 <Button onClick={record} loading={actions.record.isPending}><Check />Record my submission</Button>
-                {submission.is_simulated && (
+                {submission.is_simulated && !DEMO_FRONTEND && (
                   <Button variant="outline" onClick={() => actions.simulate.mutate()} loading={actions.simulate.isPending} title="Creates a clearly labelled demo reference. Nothing is sent anywhere.">
                     <FlaskConical />Simulate a submission (demo only)
                   </Button>
