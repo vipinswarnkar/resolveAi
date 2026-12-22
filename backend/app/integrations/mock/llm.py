@@ -10,6 +10,7 @@ from collections import defaultdict
 from typing import Any
 
 from app.integrations.base import LLMProvider, T
+from app.integrations.usage import ProviderCall, record
 
 CATEGORY_LABELS = {
     "defective_product": "a defective product",
@@ -114,13 +115,17 @@ class MockLLMProvider(LLMProvider):
         context: dict[str, Any] | None = None,
     ) -> T:
         self.calls[task] += 1
+        # Calls are counted, but tokens stay 0 and cost unknown: a simulation must not invent usage figures.
         if self._fail_first.get(task, 0) > 0:
             self._fail_first[task] -= 1
+            record(ProviderCall("llm", task, self.name, "mock", ok=False, error_type="RuntimeError"))
             raise RuntimeError(f"simulated transient LLM failure for task '{task}'")
         handler = getattr(self, f"_task_{task}", None)
         if handler is None:
             raise NotImplementedError(f"MockLLMProvider has no handler for task '{task}'")
-        return schema.model_validate(handler(context or {}))
+        out = schema.model_validate(handler(context or {}))
+        record(ProviderCall("llm", task, self.name, "mock"))
+        return out
 
     # ---------------------------------------------------------------- intake
     def _task_intake(self, ctx: dict) -> dict:
@@ -218,6 +223,27 @@ class MockLLMProvider(LLMProvider):
         return {"explanation": text}
 
     # ---------------------------------------------------------------- draft
+    # ------------------------------------------------------------ supervisor briefing
+    def _task_briefing(self, ctx: dict) -> dict:
+        issue = CATEGORY_LABELS.get(ctx.get("category") or "other", CATEGORY_LABELS["other"])
+        channel = {"company_support": "the company's own support", "nch": "the National Consumer Helpline",
+                   "e_jagriti": "the consumer commission (e-Jagriti)"}.get(ctx.get("recommended_channel"), "the next step")
+        strengths = []
+        if ctx.get("evidence_documents"):
+            strengths.append(f"{ctx['evidence_documents']} evidence document(s) were read and checked against your details.")
+        if ctx.get("policy_findings"):
+            strengths.append(f"{ctx['policy_findings']} company policy finding(s) were found.")
+        check = [i["message"] for i in ctx.get("issues", []) if i["severity"] in ("critical", "warning")][:4]
+        if ctx.get("rights_need_verification"):
+            check.append("Legal pointers are not verified. Check them against the official text before relying on them.")
+        if ctx.get("simulated"):
+            check.append("This run used SIMULATED data, so nothing here is real research.")
+        return {
+            "headline": f"Your complaint against {ctx.get('company') or 'the company'} about {issue} is ready for review.",
+            "strengths": strengths[:4], "double_check": check[:6],
+            "next_step": f"Read the draft, then approve it to prepare guidance for {channel}. Nothing is filed for you.",
+        }
+
     def _task_draft(self, ctx: dict) -> dict:
         f = ctx["facts"]
         bits = []

@@ -34,3 +34,15 @@ def configure_logging(level: str = "INFO") -> None:
         handler._resolveai = True  # type: ignore[attr-defined]
         root.addHandler(handler)
     logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
+    quiet_sdk_loggers()
+
+
+# HTTP and vendor-SDK loggers print full request bodies at DEBUG, which here means the user's complaint text and
+# evidence. They are pinned to WARNING no matter what LOG_LEVEL is. Our own `resolveai.*` loggers carry the useful,
+# content-free facts (provider, model, tokens, latency, status, request id).
+SDK_LOGGERS = ("anthropic", "openai", "httpx", "httpx2", "httpcore")
+
+
+def quiet_sdk_loggers() -> None:
+    for name in SDK_LOGGERS:
+        logging.getLogger(name).setLevel(logging.WARNING)

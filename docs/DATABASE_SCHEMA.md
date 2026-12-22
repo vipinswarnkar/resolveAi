@@ -52,6 +52,14 @@ or a complaint cascades to everything beneath it (ORM cascades and `ON DELETE CA
 | `error_message` | TEXT | yes |  |
 | `started_at` | DATETIME | no |  |
 | `completed_at` | DATETIME | yes |  |
+| `llm_provider` | VARCHAR(30) | yes |  |
+| `llm_model` | VARCHAR(100) | yes |  |
+| `llm_calls` | INTEGER | no |  |
+| `llm_failed_calls` | INTEGER | no |  |
+| `input_tokens` | INTEGER | no |  |
+| `output_tokens` | INTEGER | no |  |
+| `cost_usd` | FLOAT | yes |  |
+| `llm_latency_ms` | INTEGER | no |  |
 | `id` | CHAR(32) | no | PK |
 
 ### `complaint_drafts`

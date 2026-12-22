@@ -53,7 +53,7 @@ def start_execution(investigation_id, agent: str, input_summary: str, attempt: i
 
 
 def finish_execution(exec_id, status: str, output_summary: str | None = None,
-                     error: str | None = None) -> None:
+                     error: str | None = None, usage: dict[str, Any] | None = None) -> None:
     with session_scope() as db:
         ex = db.get(AgentExecution, exec_id)
         if ex:
@@ -61,6 +61,9 @@ def finish_execution(exec_id, status: str, output_summary: str | None = None,
             ex.output_summary = output_summary
             ex.error_message = error
             ex.completed_at = datetime.now(timezone.utc)
+            for k, v in (usage or {}).items():
+                if hasattr(ex, k):
+                    setattr(ex, k, v)
 
 
 def update_investigation(investigation_id, **fields: Any) -> None:

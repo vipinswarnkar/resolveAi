@@ -61,7 +61,10 @@ def _after_run(graph, inv: str, cfg: dict[str, Any]) -> None:
                                       ("needs_info", "More information is needed to continue"))
         recorder.emit(inv, "workflow_paused", "Waiting for information from you", "supervisor", payload)
     else:
-        recorder.update_investigation(inv, workflow_status="awaiting_approval", current_agent=None)
+        # Expose the validation result (and briefing) while the run waits; finalize replaces it with the full result.
+        recorder.update_investigation(inv, workflow_status="awaiting_approval", current_agent=None,
+                                      final_result={"stage": "awaiting_approval",
+                                                    "validation": payload.get("validation")})
         recorder.set_complaint_status(cid, ComplaintStatus.AWAITING_APPROVAL.value,
                                       ("awaiting_approval", "Draft ready: waiting for your approval"))
         recorder.emit(inv, "workflow_paused", "Draft ready. Waiting for your approval", "supervisor", payload)

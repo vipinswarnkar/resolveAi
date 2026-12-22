@@ -75,6 +75,15 @@ class AgentExecution(UUIDPk, Base):
     error_message: Mapped[str | None] = mapped_column(Text)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Provider usage for this attempt (see app/integrations/usage.py). No prompt or response text is stored.
+    llm_provider: Mapped[str | None] = mapped_column(String(30))
+    llm_model: Mapped[str | None] = mapped_column(String(100))
+    llm_calls: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    llm_failed_calls: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    cost_usd: Mapped[float | None] = mapped_column(Float)  # estimate; NULL = unknown (prices not configured)
+    llm_latency_ms: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
 
     investigation = relationship("Investigation", back_populates="executions")
 

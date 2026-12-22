@@ -148,3 +148,12 @@ Trade-offs and limits you should know about:
 - "Qwen-compatible" is implemented as an OpenAI-compatible chat adapter (DashScope / vLLM).
 - Knowledge-base retrieval in mock mode uses deterministic hashing embeddings and an in-memory
   vector store, behind the same `EmbeddingProvider`/`VectorStore` interfaces Qdrant uses.
+
+## LLM usage tracking and the Supervisor briefing (Phase 2, Stage 3)
+
+Each agent attempt runs inside `usage.collect()`. Provider adapters record one `ProviderCall` per request (tokens,
+latency, ok/error type, request id) and the node wrapper stores the sum on the `agent_executions` row, failed
+attempts included. Non-retryable provider errors (`retryable=False`, e.g. bad credentials) stop the retry loop at
+once. The Supervisor remains deterministic for routing and validation; after validation it requests an optional
+briefing that is checked against the state (amounts, legal references, outcome promises) and replaced by a
+deterministic note if it fails the check or the provider is unavailable. See `INTEGRATION_GUIDE.md`.

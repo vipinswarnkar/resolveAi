@@ -336,7 +336,19 @@ class ValidationIssue(BaseModel):
     agent: str | None = None
 
 
+class SupervisorBriefing(BaseModel):
+    """Plain-language review notes for the user. Informational only: it never affects routing or ``passed``."""
+
+    headline: str = Field(max_length=240)
+    strengths: list[str] = Field(default_factory=list, max_length=4)
+    double_check: list[str] = Field(default_factory=list, max_length=6)
+    next_step: str = Field(max_length=300)
+
+
 class SupervisorValidation(BaseModel):
     passed: bool
     issues: list[ValidationIssue] = []
     summary: str = ""
+    briefing: SupervisorBriefing | None = None
+    briefing_source: Literal["llm", "deterministic"] | None = None
+    briefing_usage: dict[str, Any] | None = None

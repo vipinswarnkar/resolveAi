@@ -19,6 +19,12 @@ class AgentExecutionOut(BaseModel):
     error_message: str | None
     started_at: datetime
     completed_at: datetime | None
+    llm_provider: str | None = None
+    llm_model: str | None = None
+    llm_calls: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cost_usd: float | None = None  # estimate from configured prices; null = unknown
 
 
 class ResearchSourceOut(BaseModel):

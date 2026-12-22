@@ -16,6 +16,7 @@ from langgraph.types import interrupt
 from pydantic import BaseModel
 
 from app.agents.base import BaseAgent
+from app.agents.briefing import make_briefing
 from app.agents.drafting import DraftingAgent
 from app.agents.eligibility import EligibilityRoutingAgent
 from app.agents.evidence import EvidenceIntelligenceAgent
@@ -42,6 +43,7 @@ from app.agents.schemas import (
 )
 from app.agents.supervisor import MAX_AGENT_ATTEMPTS, MAX_REGENERATIONS, SupervisorAgent
 from app.db.session import session_scope
+from app.integrations import usage
 from app.models.enums import ComplaintStatus
 from app.workflows import inputs, recorder
 from app.workflows.context import build_agent_context
@@ -53,6 +55,13 @@ RETRY_DELAY_SECONDS = 0.5  # multiplied by attempt number; tests set this to 0
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _usage_payload(totals: dict[str, Any]) -> dict[str, Any]:
+    """The part of an execution's usage that is useful in the event feed (no prompts, no content)."""
+    if not totals.get("llm_calls"):
+        return {}
+    return {k: totals[k] for k in ("llm_model", "llm_calls", "input_tokens", "output_tokens", "cost_usd")}
 
 
 def _err(exc: Exception) -> str:
@@ -83,36 +92,43 @@ def agent_node(spec: Spec) -> Callable[[WorkflowState], dict[str, Any]]:
         extra_in = spec.before(state) if spec.before else {}
         view: WorkflowState = {**state, **extra_in}  # type: ignore[typeddict-item]
         last_error = ""
+        used = 0
         for attempt in range(1, MAX_AGENT_ATTEMPTS + 1):
+            used = attempt
             exec_id = recorder.start_execution(inv, agent.name, spec.summarize_in(view), attempt)
             recorder.emit(inv, "agent_started", f"{agent.title} started"
                           + (f" (attempt {attempt})" if attempt > 1 else ""), agent.name)
-            try:
-                result = agent.run(spec.build(view), ctx)
-                out = result.model_dump(mode="json")
-                updates = spec.persist(view, out)
-                summary = spec.summarize_out(out)
-                recorder.finish_execution(exec_id, "completed", summary)
-                recorder.emit(inv, "agent_completed", f"{agent.title} finished: {summary}",
-                              agent.name, {"summary": summary})
-                return {
-                    spec.field: out, **extra_in, **updates,
-                    "attempts": {agent.name: attempt},
-                    "execution_logs": [{"agent": agent.name, "status": "completed",
-                                        "attempt": attempt, "at": _now(), "summary": summary}],
-                }
-            except Exception as exc:  # noqa: BLE001 - every failure is recorded, never swallowed
-                last_error = _err(exc)
-                logger.warning("agent_failed agent=%s attempt=%s error=%s", agent.name, attempt, last_error)
-                recorder.finish_execution(exec_id, "failed", error=last_error)
-                if attempt < MAX_AGENT_ATTEMPTS:
-                    recorder.emit(inv, "agent_retrying",
-                                  f"{agent.title} failed ({last_error}); retrying", agent.name,
-                                  {"attempt": attempt})
-                    time.sleep(RETRY_DELAY_SECONDS * attempt)
+            with usage.collect() as calls:
+                try:
+                    result = agent.run(spec.build(view), ctx)
+                    out = result.model_dump(mode="json")
+                    updates = spec.persist(view, out)
+                    summary = spec.summarize_out(out)
+                    totals = usage.summarize(calls)
+                    recorder.finish_execution(exec_id, "completed", summary, usage=totals)
+                    recorder.emit(inv, "agent_completed", f"{agent.title} finished: {summary}",
+                                  agent.name, {"summary": summary, **_usage_payload(totals)})
+                    return {
+                        spec.field: out, **extra_in, **updates,
+                        "attempts": {agent.name: attempt},
+                        "execution_logs": [{"agent": agent.name, "status": "completed",
+                                            "attempt": attempt, "at": _now(), "summary": summary}],
+                    }
+                except Exception as exc:  # noqa: BLE001 - every failure is recorded, never swallowed
+                    last_error = _err(exc)
+                    logger.warning("agent_failed agent=%s attempt=%s error=%s", agent.name, attempt, last_error)
+                    # Failed calls can still have cost tokens, so their usage is stored as well.
+                    recorder.finish_execution(exec_id, "failed", error=last_error, usage=usage.summarize(calls))
+                    if getattr(exc, "retryable", True) is False:
+                        break  # e.g. a rejected API key: three identical attempts only add noise and cost
+                    if attempt < MAX_AGENT_ATTEMPTS:
+                        recorder.emit(inv, "agent_retrying",
+                                      f"{agent.title} failed ({last_error}); retrying", agent.name,
+                                      {"attempt": attempt})
+                        time.sleep(RETRY_DELAY_SECONDS * attempt)
 
-        # Retries exhausted.
-        log = {"agent": agent.name, "status": "failed", "attempt": MAX_AGENT_ATTEMPTS,
+        # Retries exhausted (or the error was not retryable).
+        log = {"agent": agent.name, "status": "failed", "attempt": used,
                "at": _now(), "summary": last_error}
         fb = agent.fallback(last_error)
         if fb is not None and not agent.critical:
@@ -122,10 +138,10 @@ def agent_node(spec: Spec) -> Callable[[WorkflowState], dict[str, Any]]:
                           f"{agent.title} could not complete; continuing with reduced results",
                           agent.name, {"error": last_error})
             return {spec.field: out, **extra_in, **updates,
-                    "attempts": {agent.name: MAX_AGENT_ATTEMPTS}, "failed_agents": [agent.name],
+                    "attempts": {agent.name: used}, "failed_agents": [agent.name],
                     "errors": [f"{agent.name}: {last_error}"], "execution_logs": [log]}
         recorder.emit(inv, "agent_failed", f"{agent.title} failed: {last_error}", agent.name)
-        return {"workflow_status": "failed", "attempts": {agent.name: MAX_AGENT_ATTEMPTS},
+        return {"workflow_status": "failed", "attempts": {agent.name: used},
                 "failed_agents": [agent.name], "errors": [f"{agent.name}: {last_error}"],
                 "execution_logs": [log]}
 
@@ -324,8 +340,14 @@ def validate_node(state: WorkflowState) -> dict[str, Any]:
                       {"attempt": state.get("regen_count", 0) + 1})
         return {"complaint_draft": None, "revision_note": note,
                 "regen_count": state.get("regen_count", 0) + 1}
+    # Optional plain-language briefing. Written after the deterministic result is final and unable to change it.
+    # No agent-execution row is added (the pipeline list stays the six agents); its usage rides on the result.
+    with usage.collect() as calls:
+        briefing, source = make_briefing(dict(state), result, build_agent_context(date.fromisoformat(state["today"])))
+    result.briefing, result.briefing_source = briefing, source  # type: ignore[assignment]
+    result.briefing_usage = usage.summarize(calls)
     recorder.emit(inv, "validation_completed", result.summary, "supervisor",
-                  {"passed": result.passed, "issues": len(result.issues)})
+                  {"passed": result.passed, "issues": len(result.issues), "briefing": source})
     return {"validation_result": result.model_dump(mode="json")}
 
 

@@ -72,8 +72,45 @@ class ProviderConfigurationError(AppError):
 
 
 class ProviderError(AppError):
+    """An external provider failed. ``retryable`` tells the agent runner whether trying again could help.
+
+    Messages are safe to show to users and to log: they never contain request bodies, API keys or response text.
+    """
+
     status_code = 502
     code = "provider_error"
+    retryable = True
+
+
+class ProviderAuthError(ProviderError):
+    """Credentials rejected (401/403). Retrying cannot help; the operator must fix the key."""
+
+    code = "provider_auth_failed"
+    retryable = False
+
+
+class ProviderBadRequestError(ProviderError):
+    """The provider rejected the request itself (400/404/422). A retry would fail the same way."""
+
+    code = "provider_bad_request"
+    retryable = False
+
+
+class ProviderRateLimitError(ProviderError):
+    """Quota or rate limit still exceeded after the SDK's own retries."""
+
+    status_code = 503
+    code = "provider_rate_limited"
+
+
+class ProviderTimeoutError(ProviderError):
+    code = "provider_timeout"
+
+
+class ProviderOutputError(ProviderError):
+    """The model answered but not in a usable form (truncated, not JSON, not matching the schema)."""
+
+    code = "provider_invalid_output"
 
 
 def _envelope(code: str, message: str, details: Any = None) -> dict:

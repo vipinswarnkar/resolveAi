@@ -62,6 +62,17 @@ class Settings(BaseSettings):
     qwen_api_key: str = ""
     qwen_base_url: str = ""
     qwen_model: str = ""
+
+    # LLM call behaviour (applies to every real LLM provider)
+    llm_temperature: float = 0.1            # OpenAI-compatible providers (Qwen) only; not sent to Claude
+    llm_max_tokens: int = 4096              # output cap per call; a truncated answer is an error, never accepted
+    llm_timeout_seconds: float = 90.0
+    llm_max_retries: int = 3                # SDK-level retries for 429 / 5xx / connection errors (honours Retry-After)
+    # Optional USD prices per million tokens, used only to ESTIMATE cost. Leave unset and cost is reported as unknown.
+    llm_price_input_per_mtok: float | None = None
+    llm_price_output_per_mtok: float | None = None
+    anthropic_disable_thinking: bool = True  # sent as thinking={type: disabled}; needed because a tool call is forced
+    qwen_json_mode: bool = True             # send response_format=json_object (disable if your server rejects it)
     tavily_api_key: str = ""
     google_search_api_key: str = ""
     google_search_engine_id: str = ""

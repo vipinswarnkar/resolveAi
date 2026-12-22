@@ -9,7 +9,7 @@ Read this first. "Tested" below means automated tests that run in CI without net
 
 | Provider | Mock (default) | Real adapter | What has been tested |
 |---|---|---|---|
-| LLM | `MockLLMProvider` | `ClaudeProvider` (Anthropic Messages API), `QwenProvider` (OpenAI-compatible chat API) | Mock: fully. Real: only that a **missing key or model raises `ProviderConfigurationError`**. **Never called against the live service.** |
+| LLM | `MockLLMProvider` | `ClaudeProvider` (official `anthropic` SDK, forced tool call), `QwenProvider` (official `openai` SDK against an OpenAI-compatible endpoint) | Mock: fully. Real: **tested only against mocked HTTP transports** (request shape, retries, errors, usage, truncation, repair). **Live verification pending: no credentials have been used.** |
 | Web search | `MockSearchProvider` | `TavilySearchProvider`, `GoogleSearchProvider` (Programmable Search) | Same as above |
 | OCR | `MockOCRProvider` | `RealOCRProvider` (Google Cloud Vision, `images:annotate`) | Same as above |
 | Embeddings | `MockEmbeddingProvider` | `OpenAICompatibleEmbeddingProvider` (`POST {base}/embeddings`) | Same as above |
@@ -106,8 +106,41 @@ retries. They are not used by application code.
 
 | Provider | Used by |
 |---|---|
-| LLM | Every agent except the Supervisor and Filing: Intake, Evidence, Policy, Rights, Eligibility (explanation only), Drafting (narrative) |
+| LLM | Intake, Evidence, Policy, Rights, Eligibility (explanation only), Drafting (narrative), and the Supervisor's optional review note (never routing or validation). Not Filing. |
 | Search | Policy research |
 | OCR | Evidence upload processing for images and scanned PDFs (text PDFs are read directly with PyMuPDF) |
 | Embeddings + vector store | The consumer-rights knowledge base lookup in the Rights agent |
 | Gov providers | Filing and tracking agent |
+
+## LLM providers (Stage 3)
+
+**What is tested:** both adapters run the real vendor SDKs over `httpx2.MockTransport`, so the request body, headers,
+retry behaviour and error mapping are exercised, but no request has reached Anthropic or a Qwen endpoint.
+
+| Behaviour | How it works |
+|---|---|
+| Structured output | Claude: forced tool call `submit_result` whose `input_schema` is the Pydantic JSON schema. Qwen: `response_format=json_object` (switch off with `QWEN_JSON_MODE=false`) plus the schema in the prompt. Output is always validated with Pydantic. |
+| Invalid output | One repair re-prompt that names the validation errors; then `ProviderOutputError`. |
+| Truncation | `stop_reason=max_tokens` / `finish_reason=length` raises `ProviderOutputError` that names `LLM_MAX_TOKENS`. It is never parsed or re-prompted. |
+| Retries / rate limits | SDK retries 429, 5xx, 529 and connection errors up to `LLM_MAX_RETRIES`, honouring Retry-After. Exhaustion becomes `ProviderRateLimitError` (503 `provider_rate_limited`) or `ProviderError`. |
+| Fail-fast errors | 400/401/403/404 raise `ProviderBadRequestError` / `ProviderAuthError` with `retryable=False`; the workflow does not re-run the agent. |
+| Timeouts | `LLM_TIMEOUT_SECONDS` -> `ProviderTimeoutError`. |
+| Usage and cost | Every call is recorded (`app/integrations/usage.py`) and summed per agent execution (`llm_provider`, `llm_model`, `llm_calls`, `input_tokens`, `output_tokens`, `cost_usd`), including failed attempts. Cost is `null` unless **both** `LLM_PRICE_*` values are set; mock calls report 0 tokens and no cost. |
+| Logging | One structured `provider_call` line per call (no prompt text, no keys). The `anthropic`/`openai`/`httpx` loggers are pinned to WARNING because they print request bodies at DEBUG. |
+| Sampling | `LLM_TEMPERATURE` applies to Qwen only. `messages.create()` in the installed `anthropic` SDK has no temperature parameter. |
+
+**Where the LLM is used.** Intake, Evidence, Policy, Rights, Drafting and the Eligibility *explanation* write prose
+from structured inputs. Deadlines, channel and eligibility come from the deterministic rules engine, and the draft
+validator rejects amounts, dates and legal references that are not in the user's records or retrieved findings.
+
+**Supervisor.** Routing and validation remain deterministic. After validation the Supervisor asks the LLM for a short
+review note (`validation_result.briefing`, `briefing_source` = `llm` or `deterministic`). It runs after the result is
+final and cannot change `passed`, issues or routing. Its text is rejected, and a note built only from the validation
+issues is used, if it contains an amount not in the user's records, a section/rule not among the retrieved findings,
+or an outcome promise. Any provider failure also falls back. The note is exposed in `final_result.validation` while
+the run awaits approval and after completion.
+
+**First things to check on a live run** (unknown until credentials exist):
+1. Does the Anthropic API accept `thinking: {"type": "disabled"}` together with a forced `tool_choice`? If not, set `ANTHROPIC_DISABLE_THINKING=false`.
+2. Does your Qwen/DashScope endpoint accept `response_format=json_object`? If not, set `QWEN_JSON_MODE=false`.
+3. Do the model ids you set in `ANTHROPIC_MODEL` / `QWEN_MODEL` exist for your key?
