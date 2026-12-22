@@ -76,6 +76,11 @@ def _require_csrf_guard(request: Request) -> None:
         raise ForbiddenError("Origin not allowed")
 
 
+def _not_guest(user) -> None:
+    if user.is_demo:
+        raise ForbiddenError("Not available in the demo. Guest data is deleted automatically; use 'Reset demo data'.")
+
+
 @router.post(
     "/register",
     response_model=AuthResponse,
@@ -199,12 +204,14 @@ def update_me(data: UpdateProfileRequest, user: CurrentUser, db: DbSession) -> U
     "/change-password", status_code=status.HTTP_204_NO_CONTENT, summary="Change password"
 )
 def change_password(data: ChangePasswordRequest, user: CurrentUser, db: DbSession) -> Response:
+    _not_guest(user)
     AuthService(db).change_password(user, data)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT, summary="Delete my account and data")
 def delete_me(data: DeleteAccountRequest, user: CurrentUser, db: DbSession) -> Response:
+    _not_guest(user)
     AuthService(db).delete_account_with_files(user, data.password, EvidenceService(db))
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 

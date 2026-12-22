@@ -81,6 +81,10 @@ rejected otherwise.
 | POST | `/api/v1/auth/verify-email` | public | VerifyEmailRequest | 204 none | Confirm an email address using an emailed token |
 | GET | `/api/v1/auth/me/export` | Bearer JWT | - | 200 file | Download everything held about me as JSON |
 | GET | `/api/v1/auth/me/activity` | Bearer JWT | - | 200 SecurityEventOut[] | My recent security events (query: limit, offset) |
+| GET | `/api/v1/demo/info` | public | - | 200 DemoInfoOut | Is this the public demo, and what are its limits? |
+| POST | `/api/v1/demo/session` | public | DemoSessionRequest | 201 DemoSessionOut | Start a guest session with a sample complaint (no sign-up) |
+| POST | `/api/v1/demo/reset` | Bearer JWT | DemoSessionRequest | 200 ComplaintRef | Delete this guest's data and restore the starting sample complaint |
+| POST | `/api/v1/demo/samples` | Bearer JWT | DemoSessionRequest | 201 ComplaintRef | Add another sample complaint (within the guest's limits) |
 | GET | `/api/v1/admin/overview` | Bearer JWT | - | 200 AdminOverview | Runtime configuration summary and counts |
 | GET | `/api/v1/admin/executions` | Bearer JWT | - | 200 ExecutionRow[] | Recent agent executions (durations, tokens, cost) (query: limit, offset, agent, status) |
 | GET | `/api/v1/admin/usage` | Bearer JWT | - | 200 UsageReport | LLM usage and estimated cost by provider/model (from the database) (query: hours) |

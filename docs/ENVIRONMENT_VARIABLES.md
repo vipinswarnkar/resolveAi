@@ -44,7 +44,12 @@ Real mode never falls back to a mock: a missing key for a selected provider stop
 
 | Variable | Type | Default | Meaning |
 |---|---|---|---|
-| `DATABASE_URL` | `str` | `'sqlite:///./resolveai.db'` | SQLAlchemy URL: `sqlite:///...` for development, `postgresql+psycopg://user:pw@host/db` in production |
+| `DATABASE_URL` | `str` | `'sqlite:///./resolveai.db'` | postgres:// and postgresql:// (as Neon and Render print them) are accepted and rewritten for psycopg 3 |
+| `DB_POOL_SIZE` | `int` | `3` | connections kept open per process (PostgreSQL). Free tiers allow few: keep this small |
+| `DB_MAX_OVERFLOW` | `int` | `2` | extra connections allowed under load |
+| `DB_POOL_RECYCLE_SECONDS` | `int` | `240` | replace connections older than this (serverless Postgres closes idle ones after ~5 minutes) |
+| `DB_CONNECT_TIMEOUT_SECONDS` | `int` | `20` | fail a connection attempt after this long (a suspended Neon database needs a few seconds to wake) |
+| `CHECKPOINT_POOL_MAX` | `int` | `3` | LangGraph checkpoint connections (PostgreSQL checkpoints only) |
 
 ## Auth
 
@@ -92,6 +97,21 @@ Real mode never falls back to a mock: a missing key for a selected provider stop
 | `STORAGE_DIR` | `str` | `'./storage'` | local backend root; also holds the SQLite checkpoint file by default |
 | `MAX_UPLOAD_MB` | `int` | `10` | largest evidence upload accepted, in MB |
 
+## Public demo
+
+| Variable | Type | Default | Meaning |
+|---|---|---|---|
+| `DEMO_MODE` | `bool` | `False` | true: enables guest sessions (POST /demo/session) and the guided demo in the UI |
+| `DEMO_ALLOW_REGISTRATION` | `bool` | `False` | in demo mode open sign-up is closed (so no real consumer data is collected) unless this is true |
+| `DEMO_SESSION_TTL_HOURS` | `int` | `6` | guest accounts, with all their data and files, are deleted after this long |
+| `DEMO_MAX_ACTIVE_SESSIONS` | `int` | `300` | new guest sessions are refused (503) while this many exist |
+| `DEMO_SESSIONS_PER_IP_PER_HOUR` | `int` | `30` | guest sessions one client address may start per hour |
+| `DEMO_RESETS_PER_HOUR` | `int` | `12` | "reset demo data" presses allowed per guest per hour |
+| `DEMO_MAX_COMPLAINTS` | `int` | `6` | complaints one guest may hold |
+| `DEMO_MAX_EVIDENCE_PER_COMPLAINT` | `int` | `5` | evidence files one guest may attach to a complaint |
+| `DEMO_MAX_UPLOAD_KB` | `int` | `1024` | per-file size limit for guests (the global MAX_UPLOAD_MB still applies) |
+| `DEMO_MAX_INVESTIGATIONS` | `int` | `12` | investigations one guest may start (each guest is deleted after the TTL) |
+
 ## Spending caps (0 = off)
 
 | Variable | Type | Default | Meaning |
@@ -107,7 +127,8 @@ Real mode never falls back to a mock: a missing key for a selected provider stop
 | `MFA_ENCRYPTION_KEY` | `str` | `''` | Fernet key(s) for TOTP seeds; empty = derived from JWT_SECRET_KEY (see core/secrets_box.py) |
 | `MFA_ISSUER` | `str` | `'ResolveAI'` | name shown in authenticator apps |
 | `PII_REDACTION` | `bool` | `True` | strip Aadhaar/PAN/cards/OTPs/etc. from text sent to real LLM, search and embedding providers |
-| `STORAGE_BACKEND` | `str` | `'local'` | local \| s3 |
+| `STORAGE_BACKEND` | `str` | `'local'` | local \| s3 \| database (file bytes in PostgreSQL: for hosts with an ephemeral disk, small files only) |
+| `DATABASE_STORAGE_MAX_MB` | `int` | `40` | STORAGE_BACKEND=database: refuse new files once the stored total passes this (Neon free allows 500 MB overall) |
 | `STORAGE_ENCRYPTION_KEYS` | `str` | `''` | comma-separated Fernet keys; first encrypts, all decrypt (empty = off) |
 | `S3_BUCKET` | `str` | `''` | bucket for `STORAGE_BACKEND=s3` |
 | `S3_PREFIX` | `str` | `''` | key prefix inside the bucket |

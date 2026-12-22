@@ -54,6 +54,9 @@ class InvestigationService:
         if current and current.workflow_status in ("pending", "running"):
             raise ConflictError("An investigation is already running for this complaint")
 
+        from app.services import demo
+
+        demo.enforce_investigation_limit(self.db, user)
         budget.check_user(self.db, user.id, kind="investigation")
 
         # Fail fast, loudly, if a real provider is missing credentials (MOCK_MODE=false).

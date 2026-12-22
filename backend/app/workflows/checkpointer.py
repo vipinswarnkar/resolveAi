@@ -37,8 +37,10 @@ def get_checkpointer():
                     "CHECKPOINT_BACKEND=postgres needs: pip install langgraph-checkpoint-postgres "
                     "'psycopg[binary,pool]'") from exc
             conninfo = s.database_url.replace("postgresql+psycopg://", "postgresql://")
-            pool = ConnectionPool(conninfo=conninfo, max_size=5, open=True,
-                                  kwargs={"autocommit": True, "prepare_threshold": 0})
+            pool = ConnectionPool(
+                conninfo=conninfo, min_size=1, max_size=max(1, s.checkpoint_pool_max), open=True,
+                max_idle=240, check=ConnectionPool.check_connection,       # drop idle connections before a serverless database does
+                kwargs={"autocommit": True, "prepare_threshold": 0, "connect_timeout": s.db_connect_timeout_seconds})
             _pool = pool
             _checkpointer = PostgresSaver(pool)
             # setup() runs CREATE INDEX CONCURRENTLY, which waits for every older open transaction in

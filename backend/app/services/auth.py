@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core import audit
 from app.core.config import get_settings
-from app.core.errors import ConflictError, RateLimitError, UnauthorizedError, ValidationAppError
+from app.core.errors import ConflictError, ForbiddenError, RateLimitError, UnauthorizedError, ValidationAppError
 from app.core.rate_limit import limiter
 from app.core.security import (
     create_token,
@@ -82,6 +82,11 @@ class AuthService:
             self._revoke_family(row.family_id)
 
     def register(self, data: RegisterRequest) -> tuple[User, TokenResponse]:
+        cfg = get_settings()
+        if cfg.demo_mode and not cfg.demo_allow_registration:
+            # the public demo collects no real consumer data: visitors use a guest session instead
+            audit.record("register", outcome="denied", detail={"reason": "demo_registration_closed"})
+            raise ForbiddenError("Sign-up is closed on the public demo. Use 'Explore Live Demo' to try the app as a guest.")
         email = data.email.lower()
         if self.users.get_by_email(email):
             raise ConflictError("An account with this email already exists")
@@ -104,7 +109,7 @@ class AuthService:
         user = self.users.get_by_email(data.email.lower())
         hashed = user.hashed_password if user else _DUMMY_HASH
         ok = verify_password(data.password, hashed)
-        if not user or not ok:
+        if not user or not ok or user.is_demo:   # guests have no usable password: they only ever hold a session token
             limiter.hit(key, window)
             audit.record("login", user_id=user.id if user else None, outcome="denied")
             raise UnauthorizedError("Incorrect email or password")
@@ -144,6 +149,11 @@ class AuthService:
             raise UnauthorizedError("User no longer exists")
         if version != user.token_version or row.revoked_at is not None:
             raise ended
+        if user.is_demo:
+            from app.services.demo import is_expired
+
+            if is_expired(user):
+                raise UnauthorizedError("Your demo session has expired. Start a new one with 'Explore Live Demo'.")
         now = datetime.now(timezone.utc)
         if row.used_at is not None:
             used = row.used_at if row.used_at.tzinfo else row.used_at.replace(tzinfo=timezone.utc)

@@ -547,6 +547,8 @@ PUBLIC = {
     ("POST", "/api/v1/auth/verify-email"),
     ("POST", "/api/v1/auth/mfa/verify"),  # pre-auth: authenticated by the short-lived mfa_token in the body
     ("GET", "/health"), ("GET", "/health/ready"),
+    ("GET", "/api/v1/demo/info"),                                          # public: says whether this is the demo and what its limits are
+    ("POST", "/api/v1/demo/session"),                                      # public by design: starts a rate-limited, isolated guest session (404 unless DEMO_MODE)
     ("GET", "/openapi.json"), ("GET", "/docs"), ("GET", "/docs/oauth2-redirect"), ("GET", "/redoc"),
 }
 

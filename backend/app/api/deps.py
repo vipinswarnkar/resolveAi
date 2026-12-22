@@ -27,6 +27,11 @@ def get_current_user(
         raise UnauthorizedError("User no longer exists")
     if version != user.token_version:
         raise UnauthorizedError("Your session has ended. Sign in again.")
+    if user.is_demo:
+        from app.services.demo import is_expired
+
+        if is_expired(user):
+            raise UnauthorizedError("Your demo session has expired. Start a new one with 'Explore Live Demo'.")
     return user
 
 

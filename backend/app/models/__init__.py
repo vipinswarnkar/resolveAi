@@ -10,6 +10,7 @@ from app.models.investigation import (
     ResearchSource,
 )
 from app.models.notification import EmailDelivery, EmailToken
+from app.models.stored_file import StoredFile
 from app.models.user import User
 
 __all__ = [
@@ -27,6 +28,7 @@ __all__ = [
     "MfaRecoveryCode",
     "RefreshToken",
     "ResearchSource",
+    "StoredFile",
     "Submission",
     "User",
 ]

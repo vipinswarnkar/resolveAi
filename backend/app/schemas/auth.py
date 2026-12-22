@@ -64,6 +64,8 @@ class UserOut(BaseModel):
     email: EmailStr
     email_verified: bool = False
     is_admin: bool = False
+    is_demo: bool = False
+    demo_expires_at: datetime | None = None
     mfa_enabled: bool = False
     phone: str | None = None
     notification_prefs: NotificationPrefs

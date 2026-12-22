@@ -31,6 +31,10 @@ def _build() -> FileStorage:
             access_key_id=s.s3_access_key_id or None,
             secret_access_key=s.s3_secret_access_key or None,
             sse=s.s3_sse, kms_key_id=s.s3_kms_key_id or None, addressing_style=s.s3_addressing_style)
+    elif s.storage_backend == "database":
+        from app.storage.database import DatabaseStorage
+
+        inner = DatabaseStorage()
     else:
         from app.storage.local import LocalStorage
 
@@ -48,7 +52,7 @@ def get_storage() -> FileStorage:
         return _override
     s = get_settings()
     sig = (s.storage_backend, str(s.storage_dir), s.s3_bucket, s.s3_prefix, s.s3_endpoint_url, s.s3_region,
-           s.storage_encryption_keys)
+           s.storage_encryption_keys, s.database_storage_max_mb)
     if _cached is None or _cached[0] != sig:
         _cached = (sig, _build())
     return _cached[1]

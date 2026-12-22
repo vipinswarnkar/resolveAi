@@ -24,7 +24,11 @@ def make_engine(url: str | None = None) -> Engine:
             cur.close()
 
         return engine
-    return create_engine(url, pool_pre_ping=True)
+    cfg = get_settings()
+    return create_engine(
+        url, pool_pre_ping=True,                       # a connection closed by a suspended serverless database is replaced, not reported as an error
+        pool_size=cfg.db_pool_size, max_overflow=cfg.db_max_overflow, pool_recycle=cfg.db_pool_recycle_seconds,
+        connect_args={"connect_timeout": cfg.db_connect_timeout_seconds})
 
 
 engine = make_engine()

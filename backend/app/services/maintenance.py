@@ -24,5 +24,9 @@ def run() -> dict[str, int]:
         out["refresh_tokens"] = db.execute(delete(RefreshToken).where(RefreshToken.expires_at < now - timedelta(days=1))).rowcount or 0
         out["email_tokens"] = db.execute(delete(EmailToken).where(EmailToken.expires_at < now - timedelta(days=7))).rowcount or 0
         db.commit()
+        if s.demo_mode:
+            from app.services import demo
+
+            out["demo_sessions"] = demo.purge_expired(db)
     logger.info("maintenance_done %s", out)
     return out

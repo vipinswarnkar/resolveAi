@@ -39,6 +39,7 @@ def _health_body(db: DbSession) -> dict:
         "queue": queue,
         "storage": "up" if storage_ok else "down",
         "mock_mode": s.mock_mode,
+        "demo_mode": s.demo_mode,
         "environment": s.app_env,
     }
 

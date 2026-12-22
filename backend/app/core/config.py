@@ -26,7 +26,12 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://localhost:3000"
 
     # Database
-    database_url: str = "sqlite:///./resolveai.db"
+    database_url: str = "sqlite:///./resolveai.db"   # postgres:// and postgresql:// (as Neon and Render print them) are accepted and rewritten for psycopg 3
+    db_pool_size: int = 3                   # connections kept open per process (PostgreSQL). Free tiers allow few: keep this small
+    db_max_overflow: int = 2                # extra connections allowed under load
+    db_pool_recycle_seconds: int = 240      # replace connections older than this (serverless Postgres closes idle ones after ~5 minutes)
+    db_connect_timeout_seconds: int = 20    # fail a connection attempt after this long (a suspended Neon database needs a few seconds to wake)
+    checkpoint_pool_max: int = 3            # LangGraph checkpoint connections (PostgreSQL checkpoints only)
 
     # Auth
     jwt_secret_key: str = DEFAULT_DEV_SECRET
@@ -61,6 +66,17 @@ class Settings(BaseSettings):
     # Uploads
     storage_dir: str = "./storage"       # local backend root; also holds the SQLite checkpoint file by default
     max_upload_mb: int = 10
+    # Public demo (see docs/FREE_DEMO_DEPLOYMENT.md). Requires MOCK_MODE=true: the demo never calls a paid provider.
+    demo_mode: bool = False                 # true: enables guest sessions (POST /demo/session) and the guided demo in the UI
+    demo_allow_registration: bool = False   # in demo mode open sign-up is closed (so no real consumer data is collected) unless this is true
+    demo_session_ttl_hours: int = 6         # guest accounts, with all their data and files, are deleted after this long
+    demo_max_active_sessions: int = 300     # new guest sessions are refused (503) while this many exist
+    demo_sessions_per_ip_per_hour: int = 30 # guest sessions one client address may start per hour
+    demo_resets_per_hour: int = 12          # "reset demo data" presses allowed per guest per hour
+    demo_max_complaints: int = 6            # complaints one guest may hold
+    demo_max_evidence_per_complaint: int = 5  # evidence files one guest may attach to a complaint
+    demo_max_upload_kb: int = 1024          # per-file size limit for guests (the global MAX_UPLOAD_MB still applies)
+    demo_max_investigations: int = 12       # investigations one guest may start (each guest is deleted after the TTL)
     # Spending caps (0 = off). See app/services/budget.py.
     budget_user_daily_investigations: int = 25
     budget_user_daily_drafts: int = 60
@@ -73,7 +89,8 @@ class Settings(BaseSettings):
     mfa_encryption_key: str = ""          # Fernet key(s) for TOTP seeds; empty = derived from JWT_SECRET_KEY (see core/secrets_box.py)
     mfa_issuer: str = "ResolveAI"
     pii_redaction: bool = True           # strip Aadhaar/PAN/cards/OTPs/etc. from text sent to real LLM, search and embedding providers
-    storage_backend: str = "local"       # local | s3
+    storage_backend: str = "local"       # local | s3 | database (file bytes in PostgreSQL: for hosts with an ephemeral disk, small files only)
+    database_storage_max_mb: int = 40    # STORAGE_BACKEND=database: refuse new files once the stored total passes this (Neon free allows 500 MB overall)
     storage_encryption_keys: str = ""    # comma-separated Fernet keys; first encrypts, all decrypt (empty = off)
     s3_bucket: str = ""
     s3_prefix: str = ""
@@ -187,6 +204,16 @@ class Settings(BaseSettings):
     def _normalise_env(cls, v: str) -> str:
         return v.lower().strip()
 
+    @field_validator("database_url")
+    @classmethod
+    def _driver(cls, v: str) -> str:
+        """Hosts print ``postgres://`` or ``postgresql://``; SQLAlchemy would then look for psycopg2, which is not installed."""
+        v = v.strip()
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
+
     @model_validator(mode="after")
     def _production_guards(self) -> "Settings":
         if self.app_env == "production" and self.jwt_secret_key == DEFAULT_DEV_SECRET:
@@ -211,8 +238,17 @@ class Settings(BaseSettings):
             raise ValueError("LOG_FORMAT must be 'text' or 'json'")
         if self.rate_limit_backend not in ("auto", "memory", "redis"):
             raise ValueError("RATE_LIMIT_BACKEND must be 'auto', 'memory' or 'redis'")
-        if self.storage_backend not in ("local", "s3"):
-            raise ValueError("STORAGE_BACKEND must be 'local' or 's3'")
+        if self.storage_backend not in ("local", "s3", "database"):
+            raise ValueError("STORAGE_BACKEND must be 'local', 's3' or 'database'")
+        if self.storage_backend == "database" and self.database_url.startswith("sqlite") and self.app_env == "production":
+            raise ValueError("STORAGE_BACKEND=database needs PostgreSQL in production")
+        if self.demo_mode and not self.mock_mode:
+            # the public demo must never reach a paid provider, and must never turn a real deployment into a mock one by accident
+            raise ValueError("DEMO_MODE=true requires MOCK_MODE=true (the public demo only uses simulated providers)")
+        if self.demo_mode and self.admin_emails.strip():
+            raise ValueError("ADMIN_EMAILS must be empty when DEMO_MODE=true (a public demo has no administrator account)")
+        if self.demo_mode and self.app_env == "production" and self.demo_allow_registration:
+            raise ValueError("DEMO_ALLOW_REGISTRATION=true is not allowed in production: the public demo must not collect real accounts")
         if self.storage_backend == "s3" and not self.s3_bucket:
             raise ValueError("S3_BUCKET is required when STORAGE_BACKEND=s3")
         if self.s3_sse not in ("AES256", "aws:kms", ""):

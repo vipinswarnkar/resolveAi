@@ -299,6 +299,16 @@ Composite unique constraints: `uq_draft_version`.
 | `verification_status` | VARCHAR(30) | no |  |
 | `id` | CHAR(32) | no | PK |
 
+### `stored_files`
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `key` | VARCHAR(500) | no | PK |
+| `data` | BLOB | no |  |
+| `content_type` | VARCHAR(120) | yes |  |
+| `size` | INTEGER | no |  |
+| `created_at` | DATETIME | no |  |
+
 ### `submissions`
 
 | Column | Type | Null | Notes |
@@ -330,6 +340,8 @@ Composite unique constraints: `uq_draft_version`.
 | `mfa_secret_enc` | VARCHAR(255) | yes |  |
 | `mfa_enabled_at` | DATETIME | yes |  |
 | `mfa_last_step` | INTEGER | yes |  |
+| `is_demo` | BOOLEAN | no |  |
+| `demo_expires_at` | DATETIME | yes | indexed |
 | `notification_prefs` | JSON | no |  |
 | `id` | CHAR(32) | no | PK |
 | `created_at` | DATETIME | no |  |

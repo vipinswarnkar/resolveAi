@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import JSON, DateTime, Integer, String
+from sqlalchemy import JSON, Boolean, DateTime, Integer, String, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, Timestamps, UUIDPk
@@ -20,6 +20,10 @@ class User(UUIDPk, Timestamps, Base):
     mfa_secret_enc: Mapped[str | None] = mapped_column(String(255), nullable=True)
     mfa_enabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     mfa_last_step: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # Public-demo guest: a throw-away account with a random password nobody knows, deleted (with its files) after
+    # demo_expires_at. Never an administrator.
+    is_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=false())
+    demo_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
     notification_prefs: Mapped[dict] = mapped_column(
         JSON, default=lambda: {"email_updates": True, "follow_up_reminders": True}
     )
@@ -42,5 +46,7 @@ class User(UUIDPk, Timestamps, Base):
         an unverified match proves nothing."""
         from app.core.config import get_settings
 
+        if self.is_demo:
+            return False
         s = get_settings()
         return self.email.lower() in s.admin_email_set and (self.email_verified or not s.is_production)

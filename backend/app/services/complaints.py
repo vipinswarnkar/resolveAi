@@ -27,6 +27,9 @@ class ComplaintService:
         return c
 
     def create(self, user: User, data: ComplaintCreate) -> Complaint:
+        from app.services import demo
+
+        demo.enforce_complaint_limit(self.db, user)
         c = Complaint(user_id=user.id, **data.model_dump(), status=ComplaintStatus.DRAFT.value)
         self.repo.add(c)
         record_event(self.db, c.id, "complaint_created", "Complaint created")

@@ -9,6 +9,7 @@ from app.api.routes import (
     auth,
     complaints,
     dashboard,
+    demo as demo_routes,
     drafts,
     evidence,
     health,
@@ -48,6 +49,10 @@ def create_app() -> FastAPI:
             k = recover_stuck()
             if k:
                 logger.warning("recovered_stuck_extractions count=%d", k)
+        if s.demo_mode:
+            from app.services import demo
+
+            demo.maybe_cleanup(0)  # delete guests that expired while the free instance was asleep
         yield
 
     app = FastAPI(
@@ -77,6 +82,7 @@ def create_app() -> FastAPI:
 
     api = APIRouter(prefix=s.api_v1_prefix)
     api.include_router(auth.router)
+    api.include_router(demo_routes.router)
     api.include_router(admin.router)
     api.include_router(complaints.router)
     api.include_router(evidence.router)

@@ -117,9 +117,14 @@ class EvidenceService:
         complaint = ComplaintService(self.db).get(user, complaint_id)
         s = get_settings()
 
-        data = file.file.read(s.max_upload_bytes + 1)
-        if len(data) > s.max_upload_bytes:
-            raise FileTooLargeError(f"File exceeds the {s.max_upload_mb} MB limit")
+        from app.services import demo
+
+        demo.enforce_evidence_limit(self.db, user, complaint.id)
+        cap = s.max_upload_bytes if not user.is_demo else min(s.max_upload_bytes, s.demo_max_upload_kb * 1024)
+        data = file.file.read(cap + 1)
+        if len(data) > cap:
+            raise FileTooLargeError(f"File exceeds the {s.max_upload_mb if not user.is_demo else s.demo_max_upload_kb} "
+                                    f"{'MB' if not user.is_demo else 'KB'} limit")
 
         original = safe_filename(file.filename or "upload")
         ext, mime, kind = sniff_and_validate(original, data)
