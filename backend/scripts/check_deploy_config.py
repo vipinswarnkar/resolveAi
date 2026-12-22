@@ -115,7 +115,9 @@ def vercel_checks() -> None:
     headers = {h["key"].lower(): h["value"] for block in cfg.get("headers", []) for h in block.get("headers", [])}
     csp = headers.get("content-security-policy", "")
     check("default-src 'self'" in csp and "frame-ancestors 'none'" in csp, "a Content-Security-Policy with default-src 'self' and frame-ancestors 'none' is set")
-    check("connect-src" in csp and "onrender.com" in csp, "CSP connect-src allows the Render API origin")
+    # The frontend-only demo makes no network calls, so connect-src is 'self' only. (Using the optional Render backend means adding its origin here.)
+    connect = next((d for d in csp.split(";") if d.strip().startswith("connect-src")), "")
+    check("'self'" in connect and "*" not in connect.replace("'self'", ""), "CSP connect-src is restricted (no wildcard hosts)")
     check("'unsafe-eval'" not in csp, "CSP does not allow unsafe-eval")
     check(headers.get("x-content-type-options") == "nosniff", "X-Content-Type-Options: nosniff is set")
     check((ROOT / "frontend" / ".env.production.example").exists(), "frontend/.env.production.example documents VITE_API_BASE_URL")
