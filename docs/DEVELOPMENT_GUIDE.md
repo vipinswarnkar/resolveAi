@@ -77,7 +77,7 @@ python scripts/gen_reference.py --check
 cd ../frontend && npm run lint && npm run typecheck && npm test && npm run build
 python ../backend/scripts/export_openapi.py openapi.json && npm run gen:api && git diff --exit-code openapi.json src/api/schema.d.ts
 # security.yml
-pip-audit --local && npm audit --audit-level=high
+pip-audit -r backend/requirements.lock --no-deps --disable-pip && npm audit --audit-level=high
 ```
 
 CI never has provider credentials, and `backend.yml` fails if one is visible.
@@ -109,6 +109,18 @@ wizard with an uploaded file, runs the investigation, approves the draft, record
 * `tests/test_real_mode.py` proves that real mode **refuses to run** without credentials and never substitutes mock
   data. It does **not** prove that the real adapters work against the live services; they have never been called.
 * Celery, Docker images, nginx and the GitHub Actions workflow have not been run.
+
+## Python dependencies
+
+`backend/requirements.txt` lists what the code needs (lower bounds); `backend/requirements.lock` pins everything that gets
+installed and is what the Dockerfile and CI use. After changing `requirements.txt`, regenerate and re-run the suite in a
+fresh virtualenv built from the lock:
+
+```bash
+pip install uv
+cd backend && uv pip compile requirements.txt -o requirements.lock --python-version 3.13 --no-header
+python -m venv /tmp/lockvenv && /tmp/lockvenv/bin/pip install -r requirements.lock -r requirements-dev.txt && /tmp/lockvenv/bin/pytest -q
+```
 
 ## Database migrations
 

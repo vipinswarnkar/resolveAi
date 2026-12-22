@@ -162,3 +162,30 @@ Ordered so each stage builds on the previous one and nothing needs rework.
 
 Rules that apply to every stage: keep `MOCK_MODE` fully working, never fall back to mock output in real mode, keep API
 contracts backward compatible (new fields optional), and mark anything that could not be exercised live as pending.
+
+---
+
+## 5. Status at the end of Phase 2 (2026-12-22)
+
+The sections above are the findings **as they stood before any Phase 2 change** and are left unedited. This is where each
+one ended up. "Resolved" means a change was made **and tested at the level stated**; it does not mean live-verified.
+The full verdict is in [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md).
+
+| Finding | Status |
+|---|---|
+| 2.1 Thin, unproven provider adapters | **Resolved in code, not live**: retries with `Retry-After`, typed errors, configurable parameters, truncation detection, usage and cost, domain-aware search, honest OCR confidence, Qdrant error handling, SMTP TLS modes and HTML. Tested against mocked transports. **Still never run against a real service**; an opt-in live suite exists and has not been run |
+| 2.2 Unverified generated legal content | **Resolved**: real mode retrieves only from operator-ingested official documents; the base starts empty; the hand-written table is mock-only. **Open**: someone must supply and verify the real documents |
+| 2.3 Docker and Compose | **Resolved in the file, not built**: Celery wired, PostgreSQL checkpoints, health checks, restart policies, localhost-bound data ports, pinned Qdrant, beat service, no-`.env` start. **No image has been built or run** (registry blocked) |
+| 2.4 Reproducible dependencies | **Resolved for Python** (`requirements.lock`, suite run inside it, audited) and already true for npm. Hashes are not used; the lock is refreshed by hand |
+| 2.5 Authentication and security | **Mostly resolved and tested**: revocable sessions, lockout, headers/CSP, request ids, audit log, data export, malware-scan interface, upload checks, production guards, email verification and reset. **Open** (see PRODUCTION_READINESS section 5): refresh-token rotation, access token in `localStorage`, distributed rate limiting, MFA, CAPTCHA, encryption at rest |
+| 2.6 Workflow and Celery | **Resolved**: at-most-once delivery, stale-run recovery for Celery, bounded Supervisor briefing that does not influence routing |
+| 2.7 Document intelligence | **Resolved in code**: page-aware extraction, mixed documents, explicit truncation warnings, honest confidence, classification, low-confidence review, background processing for large files. Real OCR quality not live-tested |
+| 2.8 Observability | **Resolved and tested**: durations, provider latency, tokens, retries, structured logs with ids, metrics, optional content-safe tracing, admin page. Metrics are per process |
+| 2.9 Frontend | **Resolved**: ESLint added (0 errors, 8 advisory warnings), notification preferences wired to the email flows, `vite.config.ts` no longer uses `__dirname`, admin UI separate from user pages |
+| 2.10 CI | **Resolved as files**: split workflows, image builds, dependency audits, opt-in live workflow. `actionlint` clean; **never run on GitHub** |
+| 2.11 Architecture | **Resolved**: usage records on every provider call; a shared source model; the knowledge base separated from retrieval |
+
+Verified on the final tree: backend 381 passed on SQLite and on PostgreSQL 16 (also inside the locked environment),
+frontend 81 passed, Playwright 2 passed, `ruff`, ESLint (0 errors), `tsc`, `actionlint`, `docker compose config`, generated
+docs and API contract in sync, `npm audit` 0, `pip-audit` 1 accepted advisory with no fix available.
+

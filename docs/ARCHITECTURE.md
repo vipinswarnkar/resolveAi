@@ -178,3 +178,13 @@ Request, investigation, execution and agent ids are context variables stamped on
 histograms fed by `usage.record` (provider calls), the ASGI middleware (routes) and the agent node (agent runs).
 `observability/tracing.py` maps settings to LangSmith environment variables and hides content by default. `/api/v1/admin/*`
 and the `/admin` page expose metadata and aggregates to `ADMIN_EMAILS` accounts. Details and limits: `docs/OBSERVABILITY.md`.
+
+## CI/CD, deployment and live tests (Phase 2, Stages 10 and 11)
+
+Five credential-free workflows (backend, frontend, e2e, docker, dependency security) and one manual, paid, environment-gated
+workflow for real-provider tests live in `.github/workflows/`. None deploys anything; the Docker workflow builds with
+`push: false`. Python dependencies are pinned in `backend/requirements.lock`, which the image and CI install. The Compose
+file runs `db redis qdrant backend worker beat frontend`; run exactly one `beat`. Procedures, pitfalls and the honest status
+(no image has been built, no workflow has run on a real runner) are in `docs/DEPLOYMENT.md`; the itemised readiness verdict is
+`docs/PRODUCTION_READINESS.md`.
+

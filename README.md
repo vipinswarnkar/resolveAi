@@ -25,6 +25,10 @@ and LangGraph workflow:
 * Filing preparation: checklist, portal link, copy-ready fields, follow-up plan; you record the reference number yourself.
 * Resolution tracker: status changes, follow-ups and reminders, company responses, escalation; dashboard statistics from the database.
 
+Phase 2 added, behind the same mock-mode default: real-provider adapters with retries, usage and cost tracking; sourced and
+grounded web research; a document-ingestion RAG pipeline; page-aware OCR; email flows; security hardening; structured logs and an
+admin operations page; split CI. **What is and is not production-ready is itemised in [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md).**
+
 Five realistic example complaints are included (see below).
 
 ## What is simulated, and what is not verified
@@ -34,10 +38,10 @@ Please read this before trusting any output.
 | Area | State |
 |---|---|
 | Web research, OCR, embeddings, LLM in mock mode | **Simulated.** Deterministic mock output, always labelled `[SIMULATED]` in the UI and API. Not real research. |
-| Legal references | Come only from a small hand-curated knowledge base, and every item is marked **needs verification**. Check any citation with the official text or a legal professional before relying on it. |
+| Legal references | **Mock mode:** a small hand-written table, every item marked **needs verification** (it was written from model memory and has not been checked against the official text). **Real mode:** only passages from documents an operator has ingested from official sources; the knowledge base starts **empty**, and with nothing ingested the Rights agent suggests no provisions and says so. Either way, check any citation against the official text or with a legal professional before relying on it. |
 | Limitation periods, jurisdiction limits, 7-day and 30-day wait rules | Indicative figures and product heuristics, flagged as such. They are not legal deadlines. |
 | NCH and e-Jagriti | **Not integrated.** There is no assumed public API. The app prepares guidance and you file on the portal yourself, completing login, OTP and CAPTCHA. Mock mode can produce a *simulated* reference number for demonstration. |
-| Real provider adapters (Claude, Qwen, Tavily, Google Search, Google Vision OCR, embeddings, Qdrant, SMTP) | Written to the vendors' documented request shapes, **never run against the live services.** Tests only prove that a missing credential is a clear error. Expect to adjust them. |
+| Real provider adapters (Claude, Qwen, Tavily, Google Search, Google Vision OCR, embeddings, Qdrant, SMTP, Resend, ClamAV) | Written to the vendors' documented request shapes and tested against **mocked transports and fakes** (requests, retries, errors, usage, truncation, validation). **Never run against the live services.** An opt-in suite for that exists (`backend/tests_live`) and has never been run. Expect to adjust the adapters on first contact. |
 | Email | Verification, password reset and notification emails are implemented (SMTP or Resend, async, rate limited, logged). **Tested against fakes and mocked transports only; no real message has been sent.** Mock mode sends nothing. Reminders need Celery beat or cron. |
 | Docker images, nginx image, GitHub Actions workflows | Written but **not run**: no image was built (registry unreachable from the sandbox) and no workflow ran on a real runner. The workflows pass `actionlint` and their commands were run locally. |
 | Two API endpoints (`GET .../submissions`, `GET .../follow-ups`) | Implemented and tested but not used by the UI, which reads the same data from the tracker endpoint. |
@@ -109,6 +113,7 @@ Docker · GitHub Actions · Pytest · Vitest · Playwright
 
 | Document | Contents |
 |---|---|
+| [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md) | **Start here before deploying:** implemented and tested / not live-tested / needs credentials / needs outside authorisation / not implemented |
 | [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) | Logs, ids, metrics, operations page, optional tracing, what is not covered |
 | [docs/SECURITY.md](docs/SECURITY.md) | Implemented controls, unverified items, known gaps, deployment checklist |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, design decisions, frontend layout, security and known limits |

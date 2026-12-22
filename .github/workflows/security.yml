@@ -6,9 +6,9 @@ name: Dependency security
 on:
   push:
     branches: [main]
-    paths: ["backend/requirements*.txt", "frontend/package*.json", ".github/workflows/security.yml"]
+    paths: ["backend/requirements*", "frontend/package*.json", ".github/workflows/security.yml"]
   pull_request:
-    paths: ["backend/requirements*.txt", "frontend/package*.json", ".github/workflows/security.yml"]
+    paths: ["backend/requirements*", "frontend/package*.json", ".github/workflows/security.yml"]
   schedule:
     - cron: "17 5 * * 1"
   workflow_dispatch:
@@ -26,13 +26,12 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: backend/requirements*.txt
-      - run: pip install -r backend/requirements.txt pip-audit
-      - name: pip-audit (installed environment)
-        # The requirements files use lower bounds, so audit what actually got installed.
+          cache-dependency-path: backend/requirements*
+      - run: pip install pip-audit
+      - name: pip-audit (the pinned versions in requirements.lock, which are what the image installs)
         # Accepted advisory (see docs/SECURITY.md): pillow arrives only via reportlab, the vulnerable ImageMath path is never
         # called by this code, and no fixed release existed when this was written. REMOVE the ignore once a fix ships.
-        run: pip-audit --local --ignore-vuln CVE-2026-137940 --ignore-vuln GHSA-rr9w-vmjp-9cg9
+        run: pip-audit -r backend/requirements.lock --no-deps --disable-pip --ignore-vuln CVE-2026-137940 --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   npm:
     runs-on: ubuntu-latest

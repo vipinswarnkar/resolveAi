@@ -20,7 +20,7 @@ a registry, or deploys.
 | `frontend.yml` | push/PR touching `frontend/**` or `backend/app/**` | `eslint`, `tsc`, Vitest, production build; the committed `openapi.json` and `schema.d.ts` equal what the backend generates |
 | `e2e.yml` | PRs and manual | Playwright journey against the real API in mock mode |
 | `docker.yml` | push/PR touching either image or compose | `docker compose config`; builds both images with `push: false`, then starts each and checks health, security headers, the SPA fallback and that the API runs as a non-root user |
-| `security.yml` | dependency file changes, **weekly**, manual | `pip-audit` on the installed Python environment; `npm audit --audit-level=high` |
+| `security.yml` | dependency file changes, **weekly**, manual | `pip-audit` on the pinned `requirements.lock`; `npm audit --audit-level=high` |
 | `live-providers.yml` | **manual only**, in the `live-providers` environment | The paid, credential-gated provider tests (see INTEGRATION_GUIDE). Never on push, PR or schedule. Starts its own throwaway Qdrant |
 | `dependabot.yml` | weekly/monthly | Opens update PRs only. Nothing is merged automatically |
 

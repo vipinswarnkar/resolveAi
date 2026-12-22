@@ -46,8 +46,8 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: backend/requirements*.txt
-      - run: pip install -r requirements-dev.txt
+          cache-dependency-path: backend/requirements*
+      - run: pip install -r requirements.lock -r requirements-dev.txt
       - run: ruff check app tests tests_live migrations scripts
 
   test-sqlite:
@@ -59,8 +59,8 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: backend/requirements*.txt
-      - run: pip install -r requirements-dev.txt
+          cache-dependency-path: backend/requirements*
+      - run: pip install -r requirements.lock -r requirements-dev.txt
       - name: No provider credentials are visible to the tests
         run: |
           if env | grep -E '^(ANTHROPIC|QWEN|TAVILY|GOOGLE_SEARCH|OCR|EMBEDDING|RESEND|LANGSMITH)_API_KEY=.+'; then
@@ -95,8 +95,8 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: backend/requirements*.txt
-      - run: pip install -r requirements-dev.txt
+          cache-dependency-path: backend/requirements*
+      - run: pip install -r requirements.lock -r requirements-dev.txt
       - name: Migrations apply, match the models, and reverse cleanly
         run: |
           alembic upgrade head
@@ -118,7 +118,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: backend/requirements*.txt
-      - run: pip install -r requirements.txt
+          cache-dependency-path: backend/requirements*
+      - run: pip install -r requirements.lock
       - name: Generated API and schema docs are up to date
         run: python scripts/gen_reference.py --check

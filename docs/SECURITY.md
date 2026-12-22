@@ -67,14 +67,18 @@ Run on 2026-12-22 against the environment this repository was developed in:
 
 | Tool | Result |
 |---|---|
-| `pip-audit --local` (installed Python packages) | **1 advisory**: `pillow 13.0.0`, CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 (crash in `ImageMath` integer divide/modulo on a crafted mode-`I` TIFF). **No fixed version was listed.** Pillow arrives only through `reportlab` (PDF export); this code does not import PIL and never calls `ImageMath`, so the vulnerable path is not reachable from the application. Re-check and upgrade when a fix ships. |
+| `pip-audit` on the pinned `backend/requirements.lock` (the versions the image installs) and on the installed test environment | **1 advisory**: `pillow 13.0.0`, CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 (crash in `ImageMath` integer divide/modulo on a crafted mode-`I` TIFF). **No fixed version was listed.** Pillow arrives only through `reportlab` (PDF export); this code does not import PIL and never calls `ImageMath`, so the vulnerable path is not reachable from the application. Re-check and upgrade when a fix ships. |
 | `npm audit` (all dependencies) | 0 vulnerabilities |
 
-Commands: `cd backend && pip-audit --local` (after installing requirements) and `cd frontend && npm audit`. The
-requirements files use lower bounds, not exact pins, so `pip-audit -r requirements.txt` cannot be used directly; audit
-the installed environment, and prefer a lock file for production builds. Results change daily, so `.github/workflows/security.yml` runs both on dependency changes and weekly
-(written and linted, **not yet run on a real runner**). It ignores the one accepted Pillow advisory above by id; remove that
-ignore when a fixed release exists. Dependabot opens update PRs but merges nothing.
+Commands: `pip-audit -r backend/requirements.lock --no-deps --disable-pip` and `cd frontend && npm audit`.
+`backend/requirements.txt` holds only the lower bounds we ask for; **`backend/requirements.lock`** pins every transitive
+dependency (generated with `uv pip compile requirements.txt -o requirements.lock --python-version 3.13 --no-header`), and the
+Dockerfile and every workflow install from it. The full test suite was run inside a fresh virtualenv built from the lock.
+It is refreshed **by hand**; nothing updates it automatically, so a new advisory in a pinned version is found by the weekly
+`.github/workflows/security.yml` run (written and linted, **not yet run on a real runner**), not fixed by it. That workflow
+ignores the one accepted Pillow advisory above by id; remove the ignore when a fixed release exists. Dependabot opens update
+PRs for `requirements.txt` and npm but merges nothing. The lock carries versions, not hashes (no `--require-hashes`), so it
+does not defend against a tampered package index.
 
 ## Configuration reference
 

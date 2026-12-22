@@ -7,8 +7,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+# requirements.lock pins every transitive dependency (requirements.txt holds only the lower bounds we ask for).
+COPY requirements.lock .
+RUN pip install -r requirements.lock
 
 COPY . .
 # Unprivileged user; /data holds uploads (and the SQLite checkpoint file if that backend is chosen).
