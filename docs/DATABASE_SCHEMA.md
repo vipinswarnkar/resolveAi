@@ -1,6 +1,6 @@
 # Database Schema
 
-Tables are defined in `backend/app/models` and created by the Alembic migration `0001_initial_schema`. The column
+Tables are defined in `backend/app/models` and created by the Alembic migrations in `backend/migrations/versions` (`0001` to `0006`; see below). The column
 reference below is **generated from the SQLAlchemy models** by `backend/scripts/gen_reference.py`; CI fails if it is stale.
 Do not edit between the markers. Types are portable (`Uuid`, `JSON`, `DateTime(timezone=True)`), so the same schema runs
 on PostgreSQL (production) and SQLite (local and tests); on PostgreSQL `Uuid` is a native `uuid` and `JSON` is `json`.
@@ -21,6 +21,47 @@ users 1 ──< complaints 1 ──< evidence
 Every user-owned table is reachable only through `complaints.user_id`, and the repositories filter on it. Deleting a user
 or a complaint cascades to everything beneath it (ORM cascades and `ON DELETE CASCADE`). Uploaded files live on disk under
 `STORAGE_DIR` with server-generated names; account deletion removes the files first, then the rows.
+
+## Migrations
+
+| Id | Adds |
+|---|---|
+| `0001_initial_schema` | users, complaints, evidence, drafts, investigations (+ events, executions, sources), submissions, follow-ups, complaint events |
+| `0002_agent_execution_usage` | token, cost and provider usage columns on `agent_executions` |
+| `0003_email_tokens_deliveries` | `email_tokens` (hashed, single-use) and `email_deliveries` (masked address, no body) |
+| `0004_token_version_audit_events` | `users.token_version` (session revocation) and `audit_events` |
+| `0005_cancel_resume_and_indexes` | cancellation fields on investigations, and the composite indexes behind list, vault and polling queries |
+| `0006_security_hardening` | `refresh_tokens` (single-use, grouped in families), MFA columns on `users`, `mfa_recovery_codes`, hash-chain columns (`seq`, `prev_hash`, `row_hash`) on `audit_events` |
+
+Apply with `alembic upgrade head` (the production compose overlay does it in a one-shot `migrate` job). CI runs
+`upgrade head` → `check` → `downgrade base` → `upgrade head` on PostgreSQL 16, and `alembic check` fails if the models and the
+migrations disagree. Back up before upgrading; do not rely on `downgrade` in production (it can discard data).
+
+## Security-related tables
+
+* `refresh_tokens`: one row per issued refresh token, keyed by its `jti`, with `family_id` (one family per sign-in),
+  `used_at` and `revoked_at`. Rotation marks the old row used and inserts a new one in the same family; reuse revokes the family.
+* `mfa_recovery_codes`: hashed, single-use. The TOTP seed on `users` is stored encrypted (Fernet).
+* `audit_events`: append-only by convention; `seq` increases by one, `prev_hash` is the previous row's `row_hash`, and
+  `row_hash` is a SHA-256 over the canonical fields plus `prev_hash`. `scripts/verify_audit_chain.py` checks it. The
+  retention job deletes only from the oldest end, so the chain stays verifiable.
+
+## Indexes and transactions
+
+Besides primary keys and foreign-key indexes, the models declare these secondary indexes (each commented in the model with the
+query it serves): `complaints (user_id, status)` and `(user_id, updated_at)` for the complaint list; `investigations
+(complaint_id, created_at)` for "latest investigation" and `(workflow_status, updated_at)` for stale-run recovery;
+`investigation_events (investigation_id, id)` for polling; `agent_executions (investigation_id, started_at)` and `(started_at)`
+for the operations page; `evidence (extraction_status)` for stuck-extraction recovery; `complaint_events (complaint_id,
+created_at)`; `follow_ups (completed, due_date)` for the reminder scan; `email_deliveries (to_hash, created_at)` for the e-mail
+caps; `refresh_tokens (user_id, family_id)`; `audit_events (user_id, created_at)`. They were chosen from the queries the code
+issues and have **not been tuned against production-sized data**.
+
+Each request uses one session and commits at the end of the operation. Row locks (`SELECT ... FOR UPDATE`, a no-op on SQLite)
+are used where two requests could race on the same row: refresh-token rotation and MFA recovery-code use. The audit chain
+does not lock; a unique index on `seq` makes two concurrent writers collide, and the loser retries. "One active investigation
+per complaint" is enforced by a check in the service, not by a database constraint, so it is not safe against two simultaneous
+requests on separate processes. That is a known limitation.
 
 ## Notes on specific columns
 

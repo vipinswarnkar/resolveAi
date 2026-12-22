@@ -5,7 +5,7 @@
 #                                        \-> qdrant (only used when MOCK_MODE=false)
 #
 # Data services (db, redis, qdrant) are bound to 127.0.0.1 for local debugging and are NOT reachable from other
-# machines. On a server, remove those host port mappings entirely. See docs/DEPLOYMENT.md.
+# machines. On a server, remove those host port mappings entirely. See docs/DEPLOYMENT_GUIDE.md.
 name: resolveai
 
 x-logging: &logging
@@ -84,7 +84,7 @@ services:
       redis: { condition: service_healthy }
     ports: ["127.0.0.1:8000:8000"]
     volumes: [appdata:/data]
-    # Migrations run before the API starts. Start one backend replica at a time (see docs/DEPLOYMENT.md).
+    # Migrations run before the API starts. Start one backend replica at a time (see docs/DEPLOYMENT_GUIDE.md).
     command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers"]
     healthcheck:
       test: ["CMD", "python", "-c", "import sys,urllib.request as u; sys.exit(0 if u.urlopen('http://127.0.0.1:8000/health/ready', timeout=4).status == 200 else 1)"]

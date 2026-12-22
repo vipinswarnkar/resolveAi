@@ -6,10 +6,13 @@ schema at `/openapi.json`. The endpoint table below is **generated from the code
 
 ## Conventions
 
-**Authentication.** `POST /auth/register` and `POST /auth/login` return `{user, tokens: {access_token, refresh_token,
-token_type}}`. Send `Authorization: Bearer <access_token>` on every protected endpoint. When the access token expires
-(default 30 minutes) call `POST /auth/refresh` with the refresh token (default 7 days) to get a new pair. `/health`,
-register, login and refresh are public.
+**Authentication.** `POST /auth/register` returns `{user, tokens: {access_token, refresh_token, token_type}}`. `POST /auth/login` returns
+the same, **or** (for accounts with two-step verification on) `{mfa_required: true, mfa_token}`; send that token and a code to
+`POST /auth/mfa/verify` to finish signing in. Send `Authorization: Bearer <access_token>` on every protected endpoint. When
+the access token expires (default 30 minutes) call `POST /auth/refresh` with the refresh token (default 7 days). **Refresh
+tokens are single-use**: each refresh returns a new pair, and presenting an already-used token (other than a replay within
+`REFRESH_REUSE_LEEWAY_SECONDS`) ends every session of that user with `401`. `/health`, register, login, MFA verify, refresh,
+forgot/reset password and e-mail verification are public; everything else needs a token.
 
 **Errors** all use one envelope:
 
@@ -25,12 +28,17 @@ register, login and refresh are public.
 | 409 | `conflict` / `invalid_workflow_state` | e.g. an investigation is already running; nothing is waiting for approval; email already registered |
 | 413 | `file_too_large` | Upload over `MAX_UPLOAD_MB` |
 | 422 | `validation_error` | Bad input, an upload whose content does not match its extension, or approving a draft that failed validation |
-| 429 | `rate_limited` | Auth endpoints: more than `RATE_LIMIT_PER_MINUTE` per client and path |
+| 429 | `rate_limited` | Auth endpoints: more than `RATE_LIMIT_PER_MINUTE` per client and path (shared across API processes when Redis is used); also an e-mail or export limit |
+| 429 | `budget_exceeded` | A per-user, per-investigation or global spending cap (`BUDGET_*`) was reached. The message says which scope; nothing was run |
 | 502 | `provider_error` | A configured external provider failed (network, bad response) |
 | 503 | `provider_not_configured` | `MOCK_MODE=false` and a required provider credential is missing |
 
-**Pagination.** `GET /complaints` returns `{items, total, page, page_size}` and accepts `q`, `status`, `category`, `sort`,
-`order`, `page`, `page_size`.
+**Pagination and filters.** `GET /complaints` and the vault return `{items, total, page, page_size}` for `page` / `page_size`
+and accept `q` (matches title, company and text), `status`, `category`, `sort` and `order`. `status` takes one status, a
+comma-separated list (`status=pending,needs_info`) or the word `active` (every open status). Other list endpoints accept
+`limit` (1-500) and `offset`; without `limit` they return everything, as before. **Every list response carries an
+`X-Total-Count` header** with the number of rows matching the filters before slicing (exposed to browsers through CORS).
+Admin lists (executions, audit) are paged the same way.
 
 **Investigations are asynchronous.** `POST /complaints/{id}/investigate` returns `202` immediately with the
 investigation in `pending` (or already paused, with the inline runner). Poll `GET /complaints/{id}/investigation/events?after=<last_event_id>`

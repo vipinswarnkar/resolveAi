@@ -117,8 +117,6 @@ call**; pause events are recorded by the runner instead.
   against a real Redis and worker (see `DOCKER_VALIDATION.md`).
 * Recursion is capped (`recursion_limit = 80`) so a routing bug cannot loop forever.
 
-## State, checkpoints and resume
-
 ## Parallel execution, cancellation, validation and tool calling
 
 * **Parallel research.** After intake the supervisor fans out to `evidence`, `policy` and `rights` at once

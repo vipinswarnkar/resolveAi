@@ -196,6 +196,11 @@ class Settings(BaseSettings):
                 raise ValueError("JWT_SECRET_KEY must be at least 32 characters in production")
             if "*" in self.cors_origins:
                 raise ValueError("CORS_ORIGINS must list explicit origins in production (no '*')")
+        if self.app_env == "production" and not self.mock_mode:
+            # password-reset and verification links are built from this; a localhost default would mail dead links
+            host = self.frontend_base_url.split("://", 1)[-1].split("/")[0].split(":")[0].lower()
+            if not self.frontend_base_url.startswith("https://") or host in ("localhost", "127.0.0.1", "::1"):
+                raise ValueError("FRONTEND_BASE_URL must be the public https:// address of the app in production real mode")
         if self.rag_rerank not in ("none", "lexical"):
             raise ValueError("RAG_RERANK must be 'none' or 'lexical'")
         if not 0.0 <= self.rag_rerank_weight <= 1.0:

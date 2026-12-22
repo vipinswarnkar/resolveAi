@@ -5,21 +5,32 @@ Application code never imports a vendor SDK or URL; `integrations/factory.py` pi
 
 ## Verification status of each integration
 
-Read this first. "Tested" below means automated tests that run in CI without network access.
+Read this first. "Tested" below means automated tests that run in CI without network access. **No real provider has ever been
+called**: every adapter uses the vendor's **official SDK** (so request construction, authentication headers, pagination and
+error classes come from the vendor's code, not ours) and is tested by putting a fake transport *under* that SDK.
+That proves our code handles the documented response shapes, retries and maps errors correctly; it does not prove your
+account, model id, quota or the vendor's current behaviour.
 
-| Provider | Mock (default) | Real adapter | What has been tested |
+| Provider | Mock (default) | Real adapter (official SDK) | You must supply |
 |---|---|---|---|
-| LLM | `MockLLMProvider` | `ClaudeProvider` (official `anthropic` SDK, forced tool call), `QwenProvider` (official `openai` SDK against an OpenAI-compatible endpoint) | Mock: fully. Real: **tested only against mocked HTTP transports** (request shape, retries, errors, usage, truncation, repair). **Live verification pending: no credentials have been used.** |
-| Web search | `MockSearchProvider` | `TavilySearchProvider`, `GoogleSearchProvider` (Programmable Search) | Same as above |
-| OCR | `MockOCRProvider` | `RealOCRProvider` (Google Cloud Vision, `images:annotate`) | Same as above |
-| Embeddings | `MockEmbeddingProvider` | `OpenAICompatibleEmbeddingProvider` (`POST {base}/embeddings`) | Same as above |
-| Vector store | in-memory | `QdrantVectorStore` (Qdrant REST) | Same as above |
-| Filing | `MockGovernmentProvider` (simulated) | `NCHGuidedSubmissionProvider`, `EJagratiGuidedSubmissionProvider`, `CompanyGuidedProvider` | Guidance content tested; these **do not submit anything** (see below) |
-| Email | `MockNotificationProvider` (in-memory outbox, never sent) | `SMTPNotificationProvider` (stdlib `smtplib`), `ResendNotificationProvider` (HTTPS) | Product flows, templates, tokens, rate limits, retries, preferences and both adapters are tested **against a fake SMTP server object and a mocked HTTP transport**. **No real message has been delivered; live SMTP/Resend verification pending.** |
+| LLM | `MockLLMProvider` | `ClaudeProvider` (`anthropic`; forced tool call), `QwenProvider` (`openai` against an OpenAI-compatible endpoint) | `ANTHROPIC_API_KEY` + `ANTHROPIC_MODEL`, or `QWEN_API_KEY` + `QWEN_BASE_URL` + `QWEN_MODEL` |
+| Web search | `MockSearchProvider` | `TavilySearchProvider` (`tavily-python`), `GoogleSearchProvider` (`google-api-python-client`, Custom Search JSON API) | `TAVILY_API_KEY`, or `GOOGLE_SEARCH_API_KEY` + `GOOGLE_SEARCH_ENGINE_ID` |
+| OCR | `MockOCRProvider` | `RealOCRProvider` (`google-cloud-vision`, REST transport, API key), `TesseractOCRProvider` (`pytesseract` + the local `tesseract` binary) | `OCR_API_KEY`; or nothing but the binary (`OCR_PROVIDER=tesseract`) |
+| Embeddings | `MockEmbeddingProvider` | `OpenAICompatibleEmbeddingProvider` (`openai` SDK, `{base}/embeddings`) | `EMBEDDING_API_KEY`, `EMBEDDING_BASE_URL`, `EMBEDDING_MODEL` |
+| Vector store | in-memory | `QdrantVectorStore` (`qdrant-client`) | `QDRANT_URL` (+ `QDRANT_API_KEY`) |
+| Filing | `MockGovernmentProvider` (simulated) | `NCHGuidedSubmissionProvider`, `EJagratiGuidedSubmissionProvider`, `CompanyGuidedProvider` | nothing: these **do not submit anything** (see below) |
+| Email | `MockNotificationProvider` (in-memory outbox, never sent) | `ResendNotificationProvider` (`resend` SDK), `SMTPNotificationProvider` (stdlib `smtplib`) | `RESEND_API_KEY` + `EMAIL_FROM`, or `SMTP_*` |
+| File storage | local disk | `S3Storage` (`boto3`; MinIO / R2 / B2 through `S3_ENDPOINT_URL`) and an encryption wrapper (Fernet) usable over either | `S3_BUCKET` and credentials / role; `STORAGE_ENCRYPTION_KEYS` |
+| Malware scan | off | ClamAV over its INSTREAM socket protocol | a reachable `clamd` |
+| Tracing | off | LangSmith client | `LANGSMITH_API_KEY` |
 
-Before relying on a real adapter, run it once against the real service with a throwaway key and check the output (the opt-in suite in [Live provider tests](#live-provider-tests-stage-11) is the way to do that).
-The real adapters were written to the vendors' documented request shapes but have not been exercised here, so expect to
-adjust them.
+All variables, defaults and meanings: [ENVIRONMENT_VARIABLES.md](ENVIRONMENT_VARIABLES.md). All adapters share
+`integrations/real/_sdk.py`: bounded retries with backoff (honouring `Retry-After`), typed errors that never contain URLs, keys
+or response bodies, one usage record per logical call, and a timeout on every request.
+
+Before relying on a real adapter, run it once against the real service with a throwaway key and check the output (the
+opt-in suite in [Live provider tests](#live-provider-tests-stage-11), see also [TESTING_GUIDE.md](TESTING_GUIDE.md)). Expect to adjust
+something on first contact.
 
 ## Mock mode and real mode
 
@@ -115,7 +126,7 @@ retries. They are not used by application code.
 
 ## LLM providers (Stage 3)
 
-**What is tested:** both adapters run the real vendor SDKs over `httpx2.MockTransport`, so the request body, headers,
+**What is tested:** both adapters run the real vendor SDKs over a fake `httpx` transport, so the request body, headers,
 retry behaviour and error mapping are exercised, but no request has reached Anthropic or a Qwen endpoint.
 
 | Behaviour | How it works |
@@ -148,8 +159,9 @@ the run awaits approval and after completion.
 
 ## Web search and policy research (Stage 4)
 
-**Status:** Tavily and Google Programmable Search adapters are implemented and tested **only against a mocked HTTP
-transport** (request shape, parsing, retries, typed errors, no key leakage). **Live verification is pending: no
+**Status:** the Tavily adapter uses `tavily-python` and the Google adapter uses `google-api-python-client`'s Custom Search
+service (static discovery document, so no discovery request is made). Both are tested **only against a fake HTTP adapter under the
+real SDKs** (request shape, parsing, retries, typed errors, no key leakage). **Live verification is pending: no
 search credentials have been used.** Tavily's response fields (`results[].url/title/content/score/published_date`) and
 Google's (`items[].link/title/snippet`) are taken from the providers' documented shapes and have not been confirmed
 against a live call.
@@ -170,9 +182,9 @@ Tests: `backend/tests/test_search_grounding.py`.
 
 ## Legal knowledge base: RAG with Qdrant (Stage 5)
 
-**Status:** ingestion, chunking, retrieval, filters, citation checks, evaluation, the embedding adapter and the Qdrant
-adapter are implemented and tested with a deterministic test embedding, an in-process fake of Qdrant's REST API and a
-**fictional** test corpus. **Not verified:** a real Qdrant server, a real embedding model, and retrieval quality on
+**Status:** ingestion, parsing (PDF, DOCX, HTML, text), chunking, retrieval, optional reranking, filters, citation checks,
+evaluation, the embedding adapter and the Qdrant adapter are implemented and tested with a deterministic test embedding, the
+`qdrant-client` in-memory mode and a **fictional** test corpus. **Not verified:** a real Qdrant server, a real embedding model, and retrieval quality on
 real legal documents. **The repository contains no legal text and the knowledge base is empty until an operator
 ingests documents.**
 
@@ -188,12 +200,25 @@ ingests documents.**
 | Embedding model change | The collection's vector size is compared on every upsert/query and a mismatch is refused: re-ingest into a new `RAG_COLLECTION`. |
 | Evaluation | `python scripts/eval_retrieval.py knowledge/eval.json` reports hit@k and MRR for a labelled question set you write. |
 
+**Reranking.** `RAG_RERANK=lexical` reorders the retrieved pool (`pool_factor` × `RAG_TOP_K`) by fusing the vector rank with a BM25
+rank (weighted reciprocal-rank fusion, `RAG_RERANK_WEIGHT`). It only reorders candidates that already passed the filters; the
+reported similarity stays the vector score. Compare settings with `scripts/eval_retrieval.py --compare`.
+
+**Fetching sources.** `scripts/fetch_sources.py ../knowledge/sources.json --out ../knowledge/files` downloads documents **you list** (see `knowledge/sources.example.json` at the repo root),
+only from `gov.in` / `nic.in` over https, re-checking every redirect, with content-type and size caps and a SHA-256 per file.
+It writes `fetch_report.json` and a **draft** `manifest.draft.json` whose `last_verified_date` and `verified_by` are left empty: a
+person must read each document, confirm it is the current official text, and fill those in before ingesting. The sandbox the code
+was written in could not reach these sites, so it has only been tested against fakes. The exact source requirements (instrument
+names only; no invented text or section numbers) are in `knowledge/README.md`.
+
 Operator steps are in `knowledge/README.md`.
 
 ## OCR and document intelligence (Stage 6)
 
-**Status:** the Google Cloud Vision adapter is tested **only against a mocked transport**; its response shape is taken
-from Google's public REST reference and **has not been confirmed with a live call (pending credentials)**. PDF
+**Status:** the Google Cloud Vision adapter uses `google-cloud-vision` (REST transport, API-key authentication) and is tested
+**only with protobuf response fakes**; it **has not been confirmed with a live call (pending credentials)**. The Tesseract adapter
+(`OCR_PROVIDER=tesseract`) is tested with the **real `tesseract` binary** on generated images; it needs the binary and the
+language packs in `TESSERACT_LANG` (build the image with `INSTALL_TESSERACT=true`), and raises a configuration error naming what is missing. PDF
 text-layer extraction (PyMuPDF), page tracking, classification and field extraction run for real in the tests.
 
 | Concern | Behaviour |
@@ -206,6 +231,12 @@ text-layer extraction (PyMuPDF), page tracking, classification and field extract
 | Classification | Deterministic keyword signals: invoice, receipt, warranty, order confirmation, payment record, email, other. Ties and weak signals are reported as such, and a mismatch with the user's category produces a warning and never changes the category. |
 | Fields | seller, labelled total, invoice number, order id, GSTIN, document date, warranty period, email headers. Each has `value`, `page`, `source_text`, `needs_review`. A total is taken only from a labelled line; other amounts are listed separately and never promoted. Fields not found are listed in `missing`: nothing is defaulted or filled from the complaint. |
 | Large files | PDFs over `EXTRACTION_ASYNC_MIN_PAGES` pages or files over `EXTRACTION_ASYNC_MIN_BYTES` are stored, shown as `processing`, and read by the task runner (`inline`, `background` thread or Celery task `resolveai.extract_evidence`). The UI polls while any file is processing. Jobs lost to a crash are marked failed at the next start (all of them for in-process runners; only stale ones for Celery) so the user can press Reprocess. A Celery enqueue failure marks the file failed and returns 502. |
+
+**Document types and linking.** Classified and extracted: invoices, receipts, warranty documents, order confirmations, payment
+records, e-mail exports (`.eml`, `.html`), scanned PDFs and images. Every field carries a confidence (pattern strength combined
+with OCR confidence; capped at 0.5 when the OCR engine gave none) and its source text and page. After extraction the fields are
+**linked to the complaint's own facts** (amount, company, dates, order and invoice references): agreements and mismatches are shown
+in the evidence details and a mismatch becomes a warning; the complaint is never changed automatically.
 
 Where to read the results: `GET /evidence/{id}` -> `meta` (`method`, `pages_total`, `pages_read`, `confidence`,
 `warnings`, `intel`). Not implemented: handwriting-specific handling, table extraction, receipts in languages the OCR
@@ -223,8 +254,9 @@ credentials raise a configuration error (HTTP 503) and there is no fallback to t
 network in clear text. Header injection (CR/LF in subject or address) is rejected. Authentication failures and permanent
 5xx replies are not retried; 4xx replies and connection errors are.
 
-**Resend.** `POST https://api.resend.com/emails` with a bearer key. The request shape follows the vendor's documentation
-and has not been verified against the live service.
+**Resend.** The official `resend` SDK (its global API key and HTTP client are set per send, and the client is an `httpx`
+wrapper so we control timeouts). One idempotency key is generated per logical send and reused on every retry, so a retried
+request cannot deliver twice. Not verified against the live service.
 
 **Flows** (all under `/api/v1/auth`):
 

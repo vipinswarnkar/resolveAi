@@ -136,3 +136,18 @@ def test_tesseract_ocr_needs_no_api_key():
     factory.clear_overrides()
     assert isinstance(factory.get_ocr(real(ocr_provider="tesseract", ocr_api_key="")), TesseractOCRProvider)
     factory.clear_overrides()
+
+
+def test_production_real_mode_requires_public_https_frontend_url(monkeypatch):
+    import pytest
+    from pydantic import ValidationError
+
+    from app.core.config import Settings
+
+    base = dict(app_env="production", mock_mode=False, jwt_secret_key="x" * 40, cors_origins="https://app.example.com")
+    for bad in ("http://localhost:5173", "http://app.example.com", "https://localhost"):
+        with pytest.raises(ValidationError, match="FRONTEND_BASE_URL"):
+            Settings(_env_file=None, frontend_base_url=bad, **base)
+    assert Settings(_env_file=None, frontend_base_url="https://app.example.com", **base).frontend_base_url
+    # mock mode and development are not affected
+    assert Settings(_env_file=None, app_env="production", mock_mode=True, jwt_secret_key="x" * 40, cors_origins="https://a.b")

@@ -52,9 +52,11 @@ restart policy. Data services listen on `127.0.0.1` only. The API container appl
 
 ## Tests
 
+The full description of every suite, what it proves and what it does not is in [TESTING_GUIDE.md](TESTING_GUIDE.md). Quick reference:
+
 | What | Command | Notes |
 |---|---|---|
-| Backend, SQLite | `cd backend && pytest -q tests` | Mock providers, in-memory/SQLite, no network. Runs in about two minutes (381 tests). |
+| Backend, SQLite | `cd backend && pytest -q tests` | Mock providers, in-memory/SQLite, no network. Runs in about three to four minutes. |
 | Backend, PostgreSQL | `TEST_DATABASE_URL=postgresql+psycopg://user:pw@host:5432/db TEST_CHECKPOINT_BACKEND=postgres pytest -q tests` | Exercises the database and the LangGraph Postgres checkpointer. The database is dropped and recreated per test: **use a throwaway database.** |
 | Frontend unit and component | `cd frontend && npm test` | Vitest and Testing Library, API mocked with `mockApi`. |
 | Type check | `cd frontend && npm run typecheck` | |
@@ -66,7 +68,7 @@ restart policy. Data services listen on `127.0.0.1` only. The API container appl
 
 ### Running what CI runs
 
-CI is split by concern (`.github/workflows/`, described in [DEPLOYMENT.md](DEPLOYMENT.md)). To reproduce it locally:
+CI is split by concern (`.github/workflows/`, described in [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)). To reproduce it locally:
 
 ```bash
 # backend.yml

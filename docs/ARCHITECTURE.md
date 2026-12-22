@@ -31,7 +31,7 @@ React SPA (Vite)  ──HTTP/JSON──▶  FastAPI (/api/v1)
 
 | Package | Responsibility |
 |---|---|
-| `core/` | Settings (pydantic-settings), security (JWT, bcrypt), logging, error types, rate limiter |
+| `core/` | Settings (pydantic-settings), security (JWT, bcrypt), logging, error types, rate limiter (memory or Redis), audit log and its hash chain, encryption of small secrets |
 | `db/` | Engine/session, declarative base |
 | `models/` | SQLAlchemy models |
 | `schemas/` | Pydantic request/response models (the API contract) |
@@ -42,6 +42,11 @@ React SPA (Vite)  ──HTTP/JSON──▶  FastAPI (/api/v1)
 | `agents/` | The eight agents, each with input/output schemas, instructions, tools |
 | `workflows/` | LangGraph state, graph, checkpointer, runner, event recording |
 | `rules/` | Deterministic eligibility/routing rules and the consumer-law knowledge base |
+| `rag/` | Parsers, chunking, ingestion, retrieval, lexical rerank, evaluation, and the restricted official-source fetcher |
+| `storage/` | File storage behind one interface: local disk, S3-compatible, and an encrypting wrapper |
+| `security/` | PII redaction, malware-scan interface and ClamAV adapter |
+| `notifications/`, `observability/` | E-mail flows and templates; metrics, usage and tracing |
+| `utils/` | File sniffing, HTML-to-text and other small helpers |
 
 ## Key design decisions
 
@@ -185,6 +190,28 @@ Five credential-free workflows (backend, frontend, e2e, docker, dependency secur
 workflow for real-provider tests live in `.github/workflows/`. None deploys anything; the Docker workflow builds with
 `push: false`. Python dependencies are pinned in `backend/requirements.lock`, which the image and CI install. The Compose
 file runs `db redis qdrant backend worker beat frontend`; run exactly one `beat`. Procedures, pitfalls and the honest status
-(no image has been built, no workflow has run on a real runner) are in `docs/DEPLOYMENT.md`; the itemised readiness verdict is
+(no image has been built, no workflow has run on a real runner) are in `docs/DEPLOYMENT_GUIDE.md`; the itemised readiness verdict is
 `docs/PRODUCTION_READINESS.md`.
 
+## Phase 3 additions (engineering completion pass)
+
+* **Providers on official SDKs.** Every external call goes through the vendor's own client library, wrapped by one shared
+  layer (`integrations/real/_sdk.py`) for retries with backoff, typed errors without URLs or keys, timeouts and one usage record
+  per logical call. Constructors accept an injected client so tests put a fake transport under the real SDK.
+* **Workflow control.** Parallel research branches, cancellation and resume, state validation between nodes and bounded
+  model tool calling are described in `docs/AGENT_WORKFLOW.md`.
+* **Cost and privacy controls.** Spend caps are checked before work starts and while an investigation runs; text sent to LLM,
+  search and embedding providers passes through PII redaction (`integrations/redacting.py` wraps the providers, so agent code
+  cannot bypass it).
+* **Sessions.** Single-use refresh tokens in families with reuse detection, optional TOTP MFA, a Redis-capable shared rate limiter,
+  and a hash-chained audit log (`docs/SECURITY.md`).
+* **Files.** Evidence is stored through the storage interface (local or S3, optionally encrypted), never by path from the
+  database layer. Large or multi-page uploads are processed by the task runner while the UI polls.
+* **Documents and RAG.** Document intelligence classifies and extracts fields with confidences and links them to the complaint's own
+  facts; the knowledge base is fed only by operator-verified official documents (`docs/INTEGRATION_GUIDE.md`).
+* **Frontend.** Server-side pagination, search and filters on every list; error, empty and loading states on every screen; an
+  axe-core accessibility test across nine screens; the admin page is code-split.
+* **Deployment.** A production compose overlay with a one-shot migration job, no published data ports and capability dropping;
+  backup and restore scripts with a tested round trip; an `ops.yml` workflow (`docs/DEPLOYMENT_GUIDE.md`).
+* **Configuration.** `docs/ENVIRONMENT_VARIABLES.md` is generated from the `Settings` class, and a test fails if a template or the
+  reference drifts from it.

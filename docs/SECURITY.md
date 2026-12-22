@@ -1,6 +1,6 @@
 # Security
 
-Status as of Phase 2, Stage 8. This document describes what the code does and how it was checked. It is **not** a
+Status as of Phase 3 (engineering completion pass). This document describes what the code does and how it was checked. It is **not** a
 certification and **not** a claim of compliance with any law or standard (including India's DPDP Act, ISO 27001, SOC 2 or
 PCI DSS). No independent penetration test or regulatory assessment has been done. Treat the controls below as a
 reasonable baseline that still needs review before real users' data is stored.
@@ -16,6 +16,7 @@ access. "Not verified" means written to the vendor's or protocol's documentation
 |---|---|---|
 | Passwords | bcrypt, 8+ chars with a letter and a digit; login does a dummy hash for unknown emails so timing does not reveal accounts | `test_auth.py` |
 | Sessions | Access (30 min) and refresh (7 d) JWTs, HMAC only, `exp/iat/sub/type` required; algorithm `none`, wrong secret, missing claims rejected | `test_forged_and_malformed_tokens_are_rejected` |
+| Refresh rotation and reuse detection | Every refresh token is single-use and tracked server-side by its id (`jti`); using it returns a new pair in the same family. Replaying an **already used** token (beyond `REFRESH_REUSE_LEEWAY_SECONDS`, default 10 s, which tolerates two tabs racing) revokes that family **and ends every session of the user** (token version bump), and is audited as `refresh_reuse_detected` | `test_sessions.py` |
 | Session revocation | `users.token_version` in every token; **changing or resetting the password, or "sign out everywhere", invalidates every issued access and refresh token** | `test_change_password_revokes_every_session`, `test_logout_all_*`, `test_password_reset_revokes_sessions` |
 | Login abuse | Per-address rate limit on auth routes; per-account lock-out after `LOGIN_MAX_FAILURES` failures (unknown accounts counted identically, so no enumeration) | `test_repeated_failures_lock_*`, `test_unknown_account_*` |
 | Client address | `X-Forwarded-For` is ignored unless `TRUSTED_PROXY_HOPS` > 0, then read from the right. Spoofing the header cannot evade the limiter | `test_forwarded_for_*`, `test_rate_limit_*` |
@@ -30,7 +31,13 @@ access. "Not verified" means written to the vendor's or protocol's documentation
 | Data deletion | `DELETE /auth/me` removes the account, all rows (FK cascade) and stored files | `test_auth.py` |
 | Refresh cookie + CSRF (opt-in) | `AUTH_REFRESH_COOKIE=true`: HttpOnly, `SameSite=Strict`, `Secure` in production, path-scoped; cookie refresh needs the `X-Requested-With: resolveai` header and an allowed `Origin` | `test_cookie_*` and `client.test.ts` |
 | Secrets in logs | Redaction filter; vendor SDK loggers pinned to WARNING; provider errors never contain URLs or bodies; tokens and reset links never logged | `test_usage_tracking.py`, `test_email.py`, `test_audit_*` |
-
+| Shared rate limit and lockout | With Redis (`RATE_LIMIT_BACKEND=auto` picks it for Celery deployments) counters are shared by every API process. **If Redis is unreachable the limiter falls back to per-process counters and logs a warning**: a Redis outage cannot lock everyone out, but the limit then weakens to per process | `test_rate_limit.py` (with a fake Redis) |
+| Multi-factor authentication | TOTP (RFC 6238) with single-use hashed recovery codes. Setup does not enable MFA until a correct first code is entered; a code cannot be replayed; failures count toward the login lockout. Seeds are encrypted at rest (Fernet) | `test_mfa.py` |
+| Tamper-evident audit log | Each audit row carries a sequence number and a SHA-256 hash chained to the previous row. `scripts/verify_audit_chain.py` detects edits, deletions and reordering in the middle of the log and prints the head hash. **Tamper-evident, not tamper-proof**: someone with database write access who knows the scheme can recompute the chain, and truncation of the newest rows is only detectable against a head hash you stored elsewhere | `test_sessions.py` (audit chain) |
+| PII redaction before providers | Aadhaar (Verhoeff-validated), PAN, payment cards (Luhn + network prefix), CVV/OTP/PIN values, bank account numbers, passwords and passport numbers are removed from text sent to LLM, search and embedding providers (`PII_REDACTION=true`, the default). **Names, addresses, phone numbers and e-mail addresses are not removed** because the drafts need them. It is a safety net, not anonymisation. Images sent to OCR are not redacted | `test_pii.py` |
+| Spend and abuse caps | Per-user daily investigations and drafts, optional per-user and global daily token / USD limits, and per-investigation limits that stop a runaway run. USD figures are **estimates** from the prices you configure (`LLM_PRICE_*`); with no prices only token and count limits can apply | `test_budget.py` |
+| Files at rest | `STORAGE_ENCRYPTION_KEYS` encrypts uploaded evidence (Fernet, key rotation: first key encrypts, all decrypt) for the local and S3 backends; S3 can also use server-side encryption (`S3_SSE`). Keys are not stored in the database | `test_storage.py` |
+| Provider errors | SDK errors are mapped to typed errors without request URLs or keys; credentials are redacted from logs | `test_llm_providers.py`, `test_search_grounding.py` |
 | Operator access | `/admin` API and page need an `ADMIN_EMAILS` account (verified email in production); everyone else gets 403; responses carry metadata only and no secrets or user content; viewing the audit list is audited | `test_admin_*` in `test_observability.py` |
 | Trace content | LangSmith tracing is off by default and, when on, hides inputs/outputs unless `TRACING_INCLUDE_CONTENT=true` (checked against a local capture server, not the real service) | `test_trace_content_leaves_the_process_only_when_included` |
 
@@ -46,20 +53,25 @@ access. "Not verified" means written to the vendor's or protocol's documentation
   your actual domains (especially if the API is on another origin) has not been.
 * **Email deliverability and TLS to the SMTP server**: see `INTEGRATION_GUIDE.md`.
 
-### Not implemented
+### Not implemented or only partly addressed
 
-* **Refresh-token reuse detection / server-side token list.** Tokens are stateless; a stolen refresh token works until it
-  expires (7 d), the password changes, or the user signs out everywhere.
-* **Access token still in `localStorage`.** An XSS bug would expose it for up to 30 minutes. Cookie mode protects only
-  the refresh token. A full move to cookie sessions would need CSRF protection on every state-changing route.
-* **Distributed rate limiting / lock-out.** Both are in-process: per worker, reset on restart. An attacker can also
-  deliberately lock a known account for `LOGIN_LOCKOUT_MINUTES` (the cost of lock-out); password reset clears it.
-* **Multi-factor authentication, CAPTCHA, device management.**
-* **Encryption at rest** for the database and `storage/`. Use disk/volume encryption and managed-database encryption.
-* **Content disarm, sandboxing or a second AV engine.** The PDF check is a regex flag, not analysis.
-* **Hash-chained or externally shipped audit logs.** Anyone with database write access can alter `audit_events`.
-* **Backups, retention of evidence files, key rotation procedures.**
-* **A security review, threat model sign-off, penetration test, or any regulatory assessment.**
+* **Access token still in `localStorage`.** An XSS bug would expose it for up to 30 minutes (the CSP is the main defence).
+  Cookie mode (`AUTH_REFRESH_COOKIE=true`) protects only the refresh token. A full move to cookie sessions would need CSRF
+  protection on every state-changing route.
+* **Login lockout is still per process.** (The request rate limiter can be shared through Redis; the per-account failure
+  counter is not.) An attacker can also deliberately lock a known account for `LOGIN_LOCKOUT_MINUTES`; password reset clears it.
+* **No sign-up bot protection.** There is rate limiting per address and e-mail verification, but no CAPTCHA or proof of work.
+  Add a challenge at your edge proxy or WAF. (Built-in support would require loosening the Content-Security-Policy for every
+  deployment, so it was left out.)
+* **MFA is optional and not enforced for admins.** There is no WebAuthn / passkey support and no device management.
+* **No application-level encryption of the database.** Use managed-database and volume encryption. Only TOTP seeds and (if
+  you set a key) uploaded files are encrypted by the application.
+* **`MFA_ENCRYPTION_KEY` is not required.** Without it the key is derived from `JWT_SECRET_KEY`, so rotating the JWT secret
+  makes stored TOTP seeds unreadable (users would need to re-enrol). Set a dedicated key before anyone enrols.
+* **Content disarm, sandboxing or a second AV engine.** The PDF check is a regex flag, not analysis. Malware scanning is off by default.
+* **Key rotation and backup procedures** are described (`DEPLOYMENT_GUIDE.md`) but you must carry them out.
+* **A security review, threat model sign-off, penetration test, or any regulatory assessment.** None has been done, so no
+  compliance claim is made.
 
 ## Dependency checks
 
@@ -82,20 +94,10 @@ does not defend against a tampered package index.
 
 ## Configuration reference
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `JWT_SECRET_KEY` | dev value | Must be set, 32+ chars, in production |
-| `TRUSTED_PROXY_HOPS` | `0` | Reverse proxies in front of the API (the bundled nginx = 1) |
-| `DOCS_ENABLED` | off in production | Interactive API docs |
-| `LOGIN_MAX_FAILURES` / `LOGIN_LOCKOUT_MINUTES` | `10` / `15` | Per-account lock-out |
-| `RATE_LIMIT_PER_MINUTE` | `30` | Per address and path on auth routes |
-| `EXPORT_RATE_PER_HOUR` | `5` | Data exports per user |
-| `AUDIT_RETENTION_DAYS` | `365` | Used by `scripts/purge_audit.py` (run it from cron) |
-| `AUTH_REFRESH_COOKIE`, `COOKIE_SECURE` | `false`, production-only | Refresh token in an HttpOnly cookie |
-| `MALWARE_SCAN`, `CLAMAV_*`, `MALWARE_SCAN_FAIL_CLOSED` | `off`, ..., `true` | Upload scanning |
-| `CORS_ORIGINS` | localhost dev origins | Explicit origins only in production |
-| `ADMIN_EMAILS` | empty | Accounts allowed to open the operations pages |
-| `LANGSMITH_TRACING`, `TRACING_INCLUDE_CONTENT` | `false`, `false` | Optional tracing; including content sends complaint text to LangSmith |
+Every setting, with its type, default and meaning, is in [ENVIRONMENT_VARIABLES.md](ENVIRONMENT_VARIABLES.md) (generated from the
+code). The ones that matter most for security: `JWT_SECRET_KEY`, `MFA_ENCRYPTION_KEY`, `STORAGE_ENCRYPTION_KEYS`, `CORS_ORIGINS`,
+`FRONTEND_BASE_URL`, `TRUSTED_PROXY_HOPS`, `RATE_LIMIT_BACKEND`, `LOGIN_MAX_FAILURES`, `MALWARE_SCAN`, `PII_REDACTION`,
+`BUDGET_*`, `ADMIN_EMAILS`, `TRACING_INCLUDE_CONTENT`.
 
 ## Handling personal data
 
@@ -110,16 +112,17 @@ address) until `AUDIT_RETENTION_DAYS`.
 
 ## Before a public deployment
 
-1. Set `APP_ENV=production`, a random `JWT_SECRET_KEY` (32+ chars), explicit `CORS_ORIGINS`, and a managed database.
-2. Terminate TLS in front of the app; set `TRUSTED_PROXY_HOPS` to the real number of proxies; enable the HSTS line in
-   `nginx.conf`.
-3. Decide on `MALWARE_SCAN=clamav` with a monitored clamd, or accept that uploads are unscanned and say so.
-4. Run the migrations (`alembic upgrade head`), schedule `scripts/send_reminders.py` and `scripts/purge_audit.py`.
-5. Move rate limiting and lock-out to a shared store if you run more than one API process.
-6. Encrypt volumes and database storage; set up backups and test a restore.
+1. Use the production compose overlay or an equivalent: `APP_ENV=production`, random `JWT_SECRET_KEY` (32+ chars) and a
+   separate `MFA_ENCRYPTION_KEY`, explicit `CORS_ORIGINS`, public https `FRONTEND_BASE_URL`, a managed database.
+2. Terminate TLS in front of the app; set `TRUSTED_PROXY_HOPS` to the real number of proxies; enable the HSTS line in `nginx.conf`.
+3. Decide on `MALWARE_SCAN=clamav` with a monitored clamd, or accept that uploads are unscanned and say so to users.
+4. Run migrations (the `migrate` job does), and make sure exactly one `beat` runs (reminders, maintenance).
+5. Use Redis-backed rate limiting if you run more than one API process; add bot protection and an edge rate limit at the proxy.
+6. Encrypt volumes and database storage; set `STORAGE_ENCRYPTION_KEYS` and keep the keys apart from the backups; **practise a restore**.
 7. Load the built frontend in a browser against the real CSP and fix any violation.
-8. Re-run `pip-audit` and `npm audit`; commission an independent security review.
-9. Get a legal review of the privacy notice, retention periods and the third-party processors you enable.
+8. Schedule `scripts/verify_audit_chain.py` and store its head hash somewhere the database operator cannot edit.
+9. Re-run `pip-audit` and `npm audit`; commission an independent security review and a penetration test.
+10. Get a legal review of the privacy notice, retention periods and the third-party processors you enable.
 
 ## Reporting a vulnerability
 

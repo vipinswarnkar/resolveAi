@@ -27,7 +27,13 @@ and LangGraph workflow:
 
 Phase 2 added, behind the same mock-mode default: real-provider adapters with retries, usage and cost tracking; sourced and
 grounded web research; a document-ingestion RAG pipeline; page-aware OCR; email flows; security hardening; structured logs and an
-admin operations page; split CI. **What is and is not production-ready is itemised in [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md).**
+admin operations page; split CI. Phase 3 completed the engineering that does not need your credentials: adapters rebuilt on the
+vendors' **official SDKs** (Anthropic, OpenAI-compatible, Tavily, Google Custom Search, Google Vision, Qdrant, Resend, S3) plus a
+local Tesseract OCR option; parallel LangGraph branches with cancel/resume and bounded tool calling; document intelligence
+with confidence scores and evidence-to-complaint linking; RAG parsers, reranking and a restricted official-source fetcher;
+refresh-token rotation, optional TOTP MFA, spend caps, PII redaction and a hash-chained audit log; server-side paging and an
+accessibility test on the UI; a production compose overlay with migrations as a job, and tested backup/restore scripts.
+**What is and is not production-ready is itemised in [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md), and what only you can do is in [docs/USER_ACTION_CHECKLIST.md](docs/USER_ACTION_CHECKLIST.md).**
 
 Five realistic example complaints are included (see below).
 
@@ -41,9 +47,9 @@ Please read this before trusting any output.
 | Legal references | **Mock mode:** a small hand-written table, every item marked **needs verification** (it was written from model memory and has not been checked against the official text). **Real mode:** only passages from documents an operator has ingested from official sources; the knowledge base starts **empty**, and with nothing ingested the Rights agent suggests no provisions and says so. Either way, check any citation against the official text or with a legal professional before relying on it. |
 | Limitation periods, jurisdiction limits, 7-day and 30-day wait rules | Indicative figures and product heuristics, flagged as such. They are not legal deadlines. |
 | NCH and e-Jagriti | **Not integrated.** There is no assumed public API. The app prepares guidance and you file on the portal yourself, completing login, OTP and CAPTCHA. Mock mode can produce a *simulated* reference number for demonstration. |
-| Real provider adapters (Claude, Qwen, Tavily, Google Search, Google Vision OCR, embeddings, Qdrant, SMTP, Resend, ClamAV) | Written to the vendors' documented request shapes and tested against **mocked transports and fakes** (requests, retries, errors, usage, truncation, validation). **Never run against the live services.** An opt-in suite for that exists (`backend/tests_live`) and has never been run. Expect to adjust the adapters on first contact. |
+| Real provider adapters (Claude, Qwen, Tavily, Google Search, Google Vision OCR, embeddings, Qdrant, SMTP, Resend, S3, ClamAV) | Built on the vendors' **official SDKs** and tested with fake transports under those SDKs (requests, retries, errors, usage, truncation, validation). **Never run against the live services.** An opt-in suite for that exists (`backend/tests_live`) and has never been run. Expect to adjust the adapters on first contact. |
 | Email | Verification, password reset and notification emails are implemented (SMTP or Resend, async, rate limited, logged). **Tested against fakes and mocked transports only; no real message has been sent.** Mock mode sends nothing. Reminders need Celery beat or cron. |
-| Docker images, nginx image, GitHub Actions workflows | Written but **not run**: no image was built (registry unreachable from the sandbox) and no workflow ran on a real runner. The workflows pass `actionlint` and their commands were run locally. |
+| Docker images, nginx image, production compose overlay, GitHub Actions workflows | Written but **not run**: no image was built (registry unreachable from the sandbox) and no workflow ran on a real runner. The workflows pass `actionlint` and their commands were run locally. |
 | Two API endpoints (`GET .../submissions`, `GET .../follow-ups`) | Implemented and tested but not used by the UI, which reads the same data from the tracker endpoint. |
 
 When `MOCK_MODE=false`, a provider with a missing credential fails with HTTP 503 `provider_not_configured`. There is no
@@ -93,13 +99,13 @@ unverified; see the development guide.
 ## Tests
 
 ```bash
-cd backend  && pytest -q tests          # 381 tests, SQLite, mock providers, ~2 min, no network
-cd frontend && npm test                 # 81 Vitest tests
+cd backend  && pytest -q tests          # 570 tests, SQLite, mock providers, ~3.5 min, no network
+cd frontend && npm test                 # 112 Vitest tests (includes an axe accessibility check of 9 screens)
 cd frontend && npm run e2e              # Playwright journey against a live mock-mode backend
 ```
 
 The backend suite also passes against PostgreSQL 16 including the LangGraph Postgres checkpointer
-(`TEST_DATABASE_URL`, `TEST_CHECKPOINT_BACKEND=postgres`; see the development guide). The opt-in suite that calls real providers (`backend/tests_live`, never run so far) is described in the integration guide. Details of what the tests do and do
+(`TEST_DATABASE_URL`, `TEST_CHECKPOINT_BACKEND=postgres`; see the development guide). The opt-in suite that calls real providers (`backend/tests_live`, never run so far) is described in the integration guide and the [testing guide](docs/TESTING_GUIDE.md). Details of what the tests do and do
 not prove are in [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md).
 
 ## Stack
@@ -121,16 +127,22 @@ Docker · GitHub Actions · Pytest · Vitest · Playwright
 | [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | Conventions, error codes and the generated endpoint table |
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | Relationships and the generated table reference |
 | [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md) | Provider interfaces, configuration, what is verified, adding a provider |
+| [docs/ENVIRONMENT_VARIABLES.md](docs/ENVIRONMENT_VARIABLES.md) | Every setting with type, default and meaning (generated from the code), and what to supply per provider |
+| [docs/TESTING_GUIDE.md](docs/TESTING_GUIDE.md) | Every test suite, how to run it, what it proves and what it does not |
+| [docs/USER_ACTION_CHECKLIST.md](docs/USER_ACTION_CHECKLIST.md) | **Only what needs you:** credentials, accounts, approvals, real-world verification |
+| [docs/PROJECT_PROGRESS.md](docs/PROJECT_PROGRESS.md) | What was built in each phase and what was actually run |
 | [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) | Running, testing, migrations, keeping contracts in sync, troubleshooting |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | CI workflows, compose deployment, things that are easy to get wrong, upgrades, backups (nothing has been deployed) |
+| [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) | CI workflows, production compose overlay, migrations, backup/restore, things that are easy to get wrong (nothing has been deployed) |
 
 ## Repository layout
 
 ```
 backend/    FastAPI app, agents, LangGraph workflow, integrations, migrations, scripts, tests
 frontend/   React SPA, unit tests, Playwright tests, nginx image
-docs/       Architecture, agent workflow, API, schema, integration and development guides
-.github/    CI workflows (backend, frontend, e2e, docker, dependency security) and Dependabot
+docs/       Architecture, agent workflow, API, schema, integration, deployment, testing and environment guides
+knowledge/  Operator instructions and examples for the legal knowledge base (it ships empty)
+scripts/    backup, restore and their round-trip test
+.github/    CI workflows (backend, frontend, e2e, docker, ops, dependency security, manual live-provider tests) and Dependabot
 ```
 
 ## Security notes
