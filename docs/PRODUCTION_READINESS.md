@@ -16,8 +16,8 @@ Evidence is automated unless it says "manual".
 
 | Area | What is established | Evidence |
 |---|---|---|
-| Whole product in `MOCK_MODE` | Register, wizard, evidence, eight-agent LangGraph run with pauses for information and approval, drafts, filing guidance, tracking, dashboard | 570 backend tests, 112 frontend tests, 2 Playwright journeys, all green on the final tree (details and exact commands in `TESTING_GUIDE.md`) |
-| Database | SQLite and PostgreSQL 16 give the same results; six migrations apply, match the models, and reverse cleanly | Full suite on both (PostgreSQL: 570 passed, 1 skipped); `alembic upgrade head / check / downgrade base / upgrade head` on both |
+| Whole product in `MOCK_MODE` | Register, wizard, evidence, eight-agent LangGraph run with pauses for information and approval, drafts, filing guidance, tracking, dashboard | 572 backend tests, 115 frontend tests, 2 Playwright journeys, all green on the final tree (details and exact commands in `TESTING_GUIDE.md`) |
+| Database | SQLite and PostgreSQL 16 give the same results; six migrations apply, match the models, and reverse cleanly | Full suite on both (PostgreSQL: 572 passed, 1 skipped); `alembic upgrade head / check / downgrade base / upgrade head` on both |
 | Workflow robustness | Retries, graceful degradation, checkpoint resume, one active run per complaint, interrupted-run recovery | `tests/test_workflow.py`; checkpoints on PostgreSQL |
 | LangGraph control | Parallel agent branches, conditional routing, interrupt for information and approval, cancel and resume from the last checkpoint, bounded model tool calling for the policy agent, state validation between nodes | `test_workflow`, `test_workflow_control`, `test_tool_calling` |
 | RAG and document intelligence | Parsers (PDF, DOCX, HTML, text), chunking, retrieval with optional lexical rerank, evaluation metrics, a source fetcher restricted to `gov.in` / `nic.in` over https that only writes a **draft** manifest a human must verify; document classification, field extraction with confidence, and evidence-to-complaint linking with mismatch warnings | `test_rag*`, `test_document_intel_linking` |
@@ -108,6 +108,7 @@ ClamAV scan. **It has not been run.** Running it is the right first step after s
 | Truncation-proof audit logs | The chain is tamper-evident only if you store its head hash outside the database |
 | Hard-delete of complaint evidence on a schedule | Only audit rows and expired tokens have an automatic purge |
 | Load and performance testing; manual accessibility audit; browsers beyond Chromium | Unknown capacity; axe-core covers only a subset of accessibility problems |
+| PDF export of drafts in Hindi or other non-Latin scripts | The PDF uses built-in Latin-1 fonts, so the export is **refused with an explanation** (text export works) rather than printing question marks. Supporting it needs a bundled Unicode font such as Noto Sans Devanagari, which this repository does not ship |
 | Languages other than English in the UI; SMS or push notifications | OCR can read other languages if you install the Tesseract language packs |
 | Quality evaluation of retrieval and drafts on real data | Retrieval evaluation exists as a script but has only been run on synthetic fixtures |
 

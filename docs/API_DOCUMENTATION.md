@@ -25,9 +25,9 @@ forgot/reset password and e-mail verification are public; everything else needs 
 | 401 | `unauthorized` | Missing, expired or invalid token, or wrong credentials |
 | 404 | `not_found` | Does not exist **or belongs to another user** (existence is never revealed) |
 | 403 | `forbidden` | Authenticated but not allowed |
-| 409 | `conflict` / `invalid_workflow_state` | e.g. an investigation is already running; nothing is waiting for approval; email already registered |
+| 409 | `conflict` / `invalid_workflow_state` | e.g. an investigation is already running; nothing is waiting for approval; email already registered; the same filing (channel + reference number) is already recorded for the complaint |
 | 413 | `file_too_large` | Upload over `MAX_UPLOAD_MB` |
-| 422 | `validation_error` | Bad input, an upload whose content does not match its extension, or approving a draft that failed validation |
+| 422 | `validation_error` | Bad input, an upload whose content does not match its extension, approving a draft that failed validation, or a PDF export of a draft containing characters the PDF fonts cannot draw (Hindi and other Indian scripts: use `format=txt`) |
 | 429 | `rate_limited` | Auth endpoints: more than `RATE_LIMIT_PER_MINUTE` per client and path (shared across API processes when Redis is used); also an e-mail or export limit |
 | 429 | `budget_exceeded` | A per-user, per-investigation or global spending cap (`BUDGET_*`) was reached. The message says which scope; nothing was run |
 | 502 | `provider_error` | A configured external provider failed (network, bad response) |

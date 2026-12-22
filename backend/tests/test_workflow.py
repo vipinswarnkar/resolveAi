@@ -414,3 +414,38 @@ def test_health_reports_queue_state(client, monkeypatch):
     monkeypatch.setattr(s, "redis_url", "redis://127.0.0.1:1/0")  # nothing listens here
     body = client.get("/health").json()
     assert body["queue"] == "down" and body["status"] == "degraded"
+
+
+def test_recording_the_same_filing_twice_is_a_conflict_not_a_duplicate(client, auth, complaint):
+    cid = complaint["id"]
+    _investigate(client, auth, cid)
+    client.post(f"{API}/complaints/{cid}/approve-draft", headers=auth)
+    body = {"channel": "nch", "reference_number": "NCH-123456", "submission_date": date.today().isoformat()}
+    assert client.post(f"{API}/complaints/{cid}/submission", headers=auth, json=body).status_code == 201
+    again = client.post(f"{API}/complaints/{cid}/submission", headers=auth, json={**body, "reference_number": "nch-123456"})
+    assert again.status_code == 409 and "already recorded" in again.json()["error"]["message"]
+    # one record, one set of reminders
+    t = client.get(f"{API}/complaints/{cid}/tracker", headers=auth).json()
+    filed = [x for x in client.get(f"{API}/complaints/{cid}/submissions", headers=auth).json() if x["status"] == "submitted"]
+    assert len(filed) == 1
+    assert len(t["follow_ups"]) == len({f["note"] + str(f["due_date"]) for f in t["follow_ups"]})
+    # a different reference (or a different channel) is a genuine second filing
+    other = client.post(f"{API}/complaints/{cid}/submission", headers=auth,
+                        json={**body, "channel": "company_support", "reference_number": "CO-77"})
+    assert other.status_code == 201
+
+
+def test_pdf_export_refuses_text_it_cannot_draw_instead_of_printing_question_marks(client, auth, complaint):
+    from app.services.export import pdf_unsupported
+    assert pdf_unsupported("Refund of \u20b95,000 \u2014 \u201cplease\u201d") == []   # typographic characters are mapped to ASCII
+    assert pdf_unsupported("\u0926\u094b\u0937\u092a\u0942\u0930\u094d\u0923 phone") != []
+    cid = complaint["id"]
+    _investigate(client, auth, cid)
+    d = client.get(f"{API}/complaints/{cid}/draft", headers=auth).json()
+    edited = client.patch(f"{API}/complaints/{cid}/draft", headers=auth,
+                          json={"content": d["content"] + "\n\n\u092e\u0941\u091d\u0947 \u092a\u0942\u0930\u093e \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"})
+    assert edited.status_code in (200, 201)
+    pdf = client.get(f"{API}/complaints/{cid}/draft/export?format=pdf", headers=auth)
+    assert pdf.status_code == 422 and "Text" in pdf.json()["error"]["message"]
+    txt = client.get(f"{API}/complaints/{cid}/draft/export?format=txt", headers=auth)
+    assert txt.status_code == 200 and "\u092a\u0942\u0930\u093e".encode() in txt.content

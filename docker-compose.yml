@@ -150,7 +150,7 @@ services:
     restart: unless-stopped
     depends_on:
       backend: { condition: service_healthy }
-    ports: ["5173:80"]
+    ports: ["127.0.0.1:5173:80"]   # loopback only: the development stack uses a well-known JWT secret unless you set one
     healthcheck:
       # Goes through nginx to the backend, so it proves the whole chain.
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/health"]

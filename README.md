@@ -99,8 +99,8 @@ unverified; see the development guide.
 ## Tests
 
 ```bash
-cd backend  && pytest -q tests          # 570 tests, SQLite, mock providers, ~3.5 min, no network
-cd frontend && npm test                 # 112 Vitest tests (includes an axe accessibility check of 9 screens)
+cd backend  && pytest -q tests          # 572 tests, SQLite, mock providers, ~3.5 min, no network
+cd frontend && npm test                 # 115 Vitest tests (includes an axe accessibility check of 9 screens)
 cd frontend && npm run e2e              # Playwright journey against a live mock-mode backend
 ```
 

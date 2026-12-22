@@ -90,7 +90,7 @@ function Detail({ id }: { id: string }) {
                 })}
               </ul>
             )}
-            <form className="space-y-3 border-t border-line pt-4" onSubmit={(e) => { e.preventDefault(); if (!note.trim()) return; guard(async () => { await fu.add.mutateAsync({ kind: "reminder", note: note.trim(), due_date: due || null }); setNote(""); setDue(""); }); }}>
+            <form className="space-y-3 border-t border-line pt-4" onSubmit={(e) => { e.preventDefault(); if (!note.trim()) { setError("Write what you want to be reminded about first."); return; } guard(async () => { await fu.add.mutateAsync({ kind: "reminder", note: note.trim(), due_date: due || null }); setNote(""); setDue(""); }); }}>
               <Field label="Add a reminder" htmlFor="fu-note"><Input id="fu-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Call the nodal officer" /></Field>
               <Field label="Due date" htmlFor="fu-due"><Input id="fu-due" type="date" className="sm:max-w-48" value={due} onChange={(e) => setDue(e.target.value)} /></Field>
               <Button type="submit" variant="outline" size="sm" loading={fu.add.isPending}><Plus />Add reminder</Button>
@@ -104,7 +104,7 @@ function Detail({ id }: { id: string }) {
             {!recorded ? (
               <Alert tone="info">Record your submission first (in the complaint builder, after approving the draft) and you can log company responses here. <Link className="font-medium underline" to={`/complaints/${id}/builder`}>Open the builder</Link></Alert>
             ) : (
-              <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const body: { status?: string; company_response?: string } = {}; if (status) body.status = status; if (resp.trim()) body.company_response = resp.trim(); if (!Object.keys(body).length) return; guard(async () => { await subActions.update.mutateAsync(body); setResp(""); setStatus(""); }); }}>
+              <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const body: { status?: string; company_response?: string } = {}; if (status) body.status = status; if (resp.trim()) body.company_response = resp.trim(); if (!Object.keys(body).length) { setError("Choose a new status or write the company's response first."); return; } guard(async () => { await subActions.update.mutateAsync(body); setResp(""); setStatus(""); }); }}>
                 <Field label="Status" htmlFor="sub-status"><Select id="sub-status" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">No change</option>{SUB_STATUSES.map((s) => <option key={s} value={s}>{titleCase(s)}</option>)}</Select></Field>
                 <Field label="Company's response" htmlFor="sub-resp" hint="Paste or summarise what they said."><Textarea id="sub-resp" rows={4} value={resp} onChange={(e) => setResp(e.target.value)} /></Field>
                 <Button type="submit" loading={subActions.update.isPending}><CalendarClock />Save update</Button>

@@ -7,10 +7,10 @@ last full run recorded in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md); they were 
 
 | Suite | Command (from the repo root) | Needs | Last recorded result |
 |---|---|---|---|
-| Backend, SQLite | `cd backend && .venv/bin/pytest -q -p no:cacheprovider` | nothing (mock providers, SQLite, in-process queue) | 570 passed, 1 skipped |
-| Backend, PostgreSQL 16 | `TEST_DATABASE_URL=postgresql+psycopg://u:p@host:5432/db TEST_CHECKPOINT_BACKEND=postgres pytest -q -p no:cacheprovider` | a **throwaway** database (it is dropped and recreated per test) | 570 passed, 1 skipped (PostgreSQL 16 with the Postgres checkpointer) |
+| Backend, SQLite | `cd backend && .venv/bin/pytest -q -p no:cacheprovider` | nothing (mock providers, SQLite, in-process queue) | 572 passed, 1 skipped |
+| Backend, PostgreSQL 16 | `TEST_DATABASE_URL=postgresql+psycopg://u:p@host:5432/db TEST_CHECKPOINT_BACKEND=postgres pytest -q -p no:cacheprovider` | a **throwaway** database (it is dropped and recreated per test) | 572 passed, 1 skipped (PostgreSQL 16 with the Postgres checkpointer) |
 | Backend lint | `cd backend && ruff check app tests tests_live migrations scripts` | | all checks passed |
-| Frontend unit and component | `cd frontend && npm test` | | 112 passed (15 files) |
+| Frontend unit and component | `cd frontend && npm test` | | 115 passed (16 files) |
 | Frontend accessibility | included in `npm test` (`src/a11y.test.tsx`, axe-core on 9 screens) | | included above |
 | Frontend types / lint / build | `npm run typecheck && npm run lint && npm run build` | | tsc clean; ESLint 0 errors, 4 warnings; build OK; `npm audit` 0 vulnerabilities |
 | End to end | `cd frontend && npm run e2e` (see §3) | a running mock-mode API + dev server, Chrome or Playwright's Chromium | 2 passed (Chrome, mock-mode stack) |

@@ -4,7 +4,7 @@ import logging
 import uuid
 from datetime import date, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.agents.schemas import FilingResult
@@ -102,7 +102,15 @@ class SubmissionService:
             prepared = Submission(complaint_id=c.id, channel=channel, status="prepared",
                                   is_simulated=False)
             self.db.add(prepared)
-        prepared.reference_number = data.reference_number.strip()
+        ref = data.reference_number.strip()
+        duplicate = self.db.scalar(select(Submission.id).where(
+            Submission.complaint_id == c.id, Submission.status == "submitted",
+            Submission.channel == prepared.channel, func.lower(Submission.reference_number) == ref.lower()))
+        if duplicate is not None:
+            # a second click, a retried request or a double entry must not create another record and another set of reminders
+            self.db.rollback()
+            raise ConflictError(f"A submission with reference {ref} is already recorded for this complaint on that channel")
+        prepared.reference_number = ref
         prepared.submission_date = data.submission_date
         prepared.notes = data.notes
         prepared.status = "submitted"

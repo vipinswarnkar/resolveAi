@@ -6,9 +6,9 @@ name: Backend
 on:
   push:
     branches: [main]
-    paths: ["backend/**", "docs/API_DOCUMENTATION.md", "docs/DATABASE_SCHEMA.md", ".github/workflows/backend.yml"]
+    paths: ["backend/**", "docs/API_DOCUMENTATION.md", "docs/DATABASE_SCHEMA.md", "docs/ENVIRONMENT_VARIABLES.md", ".env.example", ".env.production.example", ".github/workflows/backend.yml"]
   pull_request:
-    paths: ["backend/**", "docs/API_DOCUMENTATION.md", "docs/DATABASE_SCHEMA.md", ".github/workflows/backend.yml"]
+    paths: ["backend/**", "docs/API_DOCUMENTATION.md", "docs/DATABASE_SCHEMA.md", "docs/ENVIRONMENT_VARIABLES.md", ".env.example", ".env.production.example", ".github/workflows/backend.yml"]
   workflow_dispatch:
 
 permissions:
@@ -124,3 +124,5 @@ jobs:
       - run: pip install -r requirements.lock
       - name: Generated API and schema docs are up to date
         run: python scripts/gen_reference.py --check
+      - name: Generated environment-variable reference is up to date
+        run: python scripts/gen_env_docs.py --check

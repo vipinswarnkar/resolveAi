@@ -83,6 +83,14 @@ jobs:
           grep -qi '^content-security-policy:' headers.txt
           grep -qi '^x-content-type-options: nosniff' headers.txt
           curl -sf localhost:8080/some/client/route | grep -q '<div id="root">'   # SPA fallback
+          # Regression guards for two nginx pitfalls: add_header in a location silently drops the server-level security headers,
+          # and an un-revalidated index.html keeps serving an old build after a deploy.
+          asset=$(curl -s localhost:8080/ | grep -o '/assets/[^"]*\.js' | head -1)
+          test -n "$asset"
+          curl -s -D asset.txt -o /dev/null "localhost:8080$asset" && cat asset.txt
+          grep -qi '^x-content-type-options: nosniff' asset.txt
+          grep -qi '^cache-control: max-age=31536000' asset.txt
+          grep -qi '^cache-control: no-cache' headers.txt
       - name: Container logs on failure
         if: failure()
         run: docker logs web || true

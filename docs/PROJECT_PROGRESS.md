@@ -28,7 +28,7 @@ It is not ready for public use.
 | RAG | Parsers (PDF, DOCX, HTML, text), chunking, retrieval, lexical rerank, evaluation with comparison, restricted official-source fetcher with a draft manifest. **No legal text was created or bundled** | `test_rag*`. The fetcher has not reached a real government site |
 | Backend | Pagination with `X-Total-Count`, status filters, vault search, storage interface (local, S3, encrypted), cancel/resume endpoints, composite indexes, maintenance job | `test_pagination`, `test_complaints`, `test_storage`; migrations 0005 and 0006 on PostgreSQL |
 | Security | Refresh-token rotation with reuse detection, TOTP MFA, Redis-capable rate limiter, PII redaction, spend caps, hash-chained audit log, config guards (including `FRONTEND_BASE_URL` in production) | `test_sessions`, `test_mfa`, `test_pii`, `test_budget`, `test_rate_limit`, `test_real_mode`. No penetration test |
-| Frontend | Audit of every page; server-side paging and search; evidence intelligence panel; cancel/resume; axe-core test of 9 screens; code-split admin | 112 Vitest tests, `tsc`, ESLint (0 errors, 4 advisory warnings), build, 2 Playwright journeys |
+| Frontend | Audit of every page; server-side paging and search; evidence intelligence panel; cancel/resume; axe-core test of 9 screens; code-split admin | 115 Vitest tests, `tsc`, ESLint (0 errors, 4 advisory warnings), build, 2 Playwright journeys |
 | Deployment | Production compose overlay (no published data ports, required secrets, one-shot migrate job, dropped capabilities, restart and memory limits); `.env.production.example`; backup and restore scripts with checksums and a no-overwrite rule; `ops.yml`; Tesseract build argument | `docker compose config`, `actionlint`, `shellcheck`, backup → restore round trip on PostgreSQL 16. **No image built** |
 | Documentation | README, ARCHITECTURE, AGENT_WORKFLOW, API_DOCUMENTATION, DATABASE_SCHEMA, INTEGRATION_GUIDE, DEPLOYMENT_GUIDE, SECURITY, TESTING_GUIDE, ENVIRONMENT_VARIABLES (generated), PRODUCTION_READINESS, USER_ACTION_CHECKLIST | Generated docs checked in tests; `gen_reference --check` and `gen_env_docs --check` up to date |
 
@@ -38,11 +38,11 @@ All of these were executed in this environment on the final tree; nothing is car
 
 | Check | Result |
 |---|---|
-| Backend, SQLite | 570 passed, 1 skipped |
-| Backend, PostgreSQL 16 (+ Postgres LangGraph checkpointer) | 570 passed, 1 skipped |
+| Backend, SQLite | 572 passed, 1 skipped |
+| Backend, PostgreSQL 16 (+ Postgres LangGraph checkpointer) | 572 passed, 1 skipped |
 | `ruff check app tests tests_live migrations scripts` | all checks passed |
 | `backend/tests_live` without credentials | 13 skipped (collects; opt-in gate works) |
-| Frontend `tsc`, ESLint, Vitest, build | clean; 0 errors / 4 warnings; 112 passed; built |
+| Frontend `tsc`, ESLint, Vitest, build | clean; 0 errors / 4 warnings; 115 passed; built |
 | Playwright e2e (system Chrome, mock-mode API) | 2 passed |
 | `actionlint`, `shellcheck scripts/*.sh` | clean |
 | `docker compose ... config` with the production overlay | valid; exactly one published port (frontend) |
@@ -69,3 +69,32 @@ accessibility heading-order violation; the vault searched only company, not titl
 * Metrics are per process; no alerting or log shipping.
 * 4 React-Compiler advisory ESLint warnings remain (AuthContext, Builder, hooks).
 * Page bundles above 500 kB before gzip (largest: index 505 kB, 158 kB gzipped).
+
+## Independent audit (after Phase 3)
+
+A second pass by a reviewer who did not trust the earlier reports: a fresh clone of `origin/main`, a clean virtualenv built from
+`requirements.lock`, the whole backend suite (570 passed there, before the fixes), and probing of a live mock-mode server.
+
+| Probe | Result |
+|---|---|
+| 28 security probes on a live server: anonymous access to every route, cross-user access (IDOR) on every complaint and evidence sub-resource, path-traversal and NUL file names, executable and mismatched uploads, oversize upload, HTML-with-script upload (served as attachment, script removed from extracted text), `alg=none` / tampered / wrong-type JWTs, SQL-looking `q`/`status`/`sort`, mass assignment on register and PATCH, enumeration through forgot-password and login, CORS from a foreign origin, junk and giant bodies, login rate limit | all passed |
+| Full mock flow through the API (register, complaint, evidence, investigate, approve, export, record filing, tracker, dashboard) and the browser journey | works |
+| Every real provider with and without credentials | each fails loudly with the missing variable names, and builds when the variables are present (no network call made) |
+| UI crawl: log in through the browser, click every control on every page | no console errors apart from expected "not found yet" 404s; two forms did nothing when submitted empty (fixed) |
+| Frontend URLs against the OpenAPI document | every API path the UI calls exists |
+
+**Defects found and fixed**
+
+| Defect | Fix |
+|---|---|
+| Recording the same filing twice created a second record and a second set of reminders | `409 conflict` for the same channel and reference number |
+| A draft in Hindi (or any non-Latin script) exported to PDF with every such character replaced by `?` | PDF export now refuses with an explanation and points to the text export; typographic quotes, dashes and the rupee sign are mapped to ASCII |
+| Tracker "Add reminder" and "Save update" did nothing, with no message, when submitted empty | They now say what is missing; component tests added (the Tracker had no tests) |
+| nginx: `add_header` inside `/assets/` silently dropped the security headers on JavaScript and CSS; `index.html` had no revalidation after a deploy | `expires` instead of `add_header`; CI now asserts both. **Not run: no nginx or Docker here** |
+| Development compose published the frontend on every interface while using the well-known development JWT secret | Bound to `127.0.0.1` |
+| Five packages imported directly were not declared in `requirements.txt` (they arrived only as transitive dependencies) | Declared; the lock's versions did not change |
+| The backend CI job did not run when only `.env*.example` or the generated env reference changed, although a test depends on them | Path filters widened; the env reference check also runs in the reference-docs job |
+
+**Not fixed, by decision** (see PRODUCTION_READINESS.md): four React-Compiler advisory lint warnings; the app does not require an
+approved draft before the user records a filing they made themselves (it records the user's own action; nothing is submitted);
+the PDF cannot render Indian scripts until a Unicode font is bundled.
