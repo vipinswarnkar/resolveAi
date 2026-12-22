@@ -8,7 +8,7 @@ last full run recorded in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md); they were 
 | Suite | Command (from the repo root) | Needs | Last recorded result |
 |---|---|---|---|
 | Backend, SQLite | `cd backend && .venv/bin/pytest -q -p no:cacheprovider` | nothing (mock providers, SQLite, in-process queue) | 594 passed, 1 skipped |
-| Backend, PostgreSQL 16 | `TEST_DATABASE_URL=postgresql+psycopg://u:p@host:5432/db TEST_CHECKPOINT_BACKEND=postgres pytest -q -p no:cacheprovider` | a **throwaway** database (it is dropped and recreated per test) | 572 passed, 1 skipped (PostgreSQL 16 with the Postgres checkpointer) |
+| Backend, PostgreSQL 16 | `TEST_DATABASE_URL=postgresql+psycopg://u:p@host:5432/db TEST_CHECKPOINT_BACKEND=postgres pytest -q -p no:cacheprovider` | a **throwaway** database (it is dropped and recreated per test) | 594 passed, 1 skipped (PostgreSQL 16 with the Postgres checkpointer) |
 | Backend lint | `cd backend && ruff check app tests tests_live migrations scripts` | | all checks passed |
 | Frontend unit and component | `cd frontend && npm test` | | 131 passed (17 files) |
 | Frontend accessibility | included in `npm test` (`src/a11y.test.tsx`, axe-core on 9 screens) | | included above |
