@@ -10,6 +10,7 @@ from app.core.config import get_settings
 from app.core.errors import ConflictError, NotFoundError, ValidationAppError, WorkflowStateError
 from app.models import ComplaintDraft, Investigation, InvestigationEvent, User
 from app.models.enums import ComplaintStatus
+from app.services import budget
 from app.services.complaints import ComplaintService
 from app.services.drafts import DraftService
 from app.services.events import record_event
@@ -52,6 +53,8 @@ class InvestigationService:
                                  .order_by(Investigation.created_at.desc()))
         if current and current.workflow_status in ("pending", "running"):
             raise ConflictError("An investigation is already running for this complaint")
+
+        budget.check_user(self.db, user.id, kind="investigation")
 
         # Fail fast, loudly, if a real provider is missing credentials (MOCK_MODE=false).
         build_agent_context()

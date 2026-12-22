@@ -162,3 +162,10 @@ def register_error_handlers(app: FastAPI) -> None:
             status_code=500,
             content=_envelope("internal_error", "An unexpected error occurred"),
         )
+
+
+class BudgetExceededError(AppError):
+    """A per-user or site-wide spending limit (AI cost, tokens or run count) has been reached."""
+
+    status_code = 429
+    code = "budget_exceeded"

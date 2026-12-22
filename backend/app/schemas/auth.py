@@ -64,6 +64,7 @@ class UserOut(BaseModel):
     email: EmailStr
     email_verified: bool = False
     is_admin: bool = False
+    mfa_enabled: bool = False
     phone: str | None = None
     notification_prefs: NotificationPrefs
     created_at: datetime
@@ -72,6 +73,49 @@ class UserOut(BaseModel):
 class AuthResponse(BaseModel):
     user: UserOut
     tokens: TokenResponse
+
+
+class LoginResponse(BaseModel):
+    """Either a finished sign-in (``user`` + ``tokens``) or, for accounts with two-step verification on,
+    ``mfa_required`` plus a short-lived ``mfa_token`` to send to ``/auth/mfa/verify`` together with a code."""
+
+    user: UserOut | None = None
+    tokens: TokenResponse | None = None
+    mfa_required: bool = False
+    mfa_token: str | None = None
+
+
+class MfaPasswordRequest(BaseModel):
+    password: str = Field(min_length=1, max_length=200)
+
+
+class MfaSetupOut(BaseModel):
+    secret: str
+    otpauth_uri: str
+    issuer: str
+
+
+class MfaCodeRequest(BaseModel):
+    code: str = Field(min_length=6, max_length=20)
+
+
+class MfaVerifyRequest(BaseModel):
+    mfa_token: str
+    code: str = Field(min_length=6, max_length=20)
+
+
+class MfaDisableRequest(BaseModel):
+    password: str = Field(min_length=1, max_length=200)
+    code: str = Field(min_length=6, max_length=20)
+
+
+class RecoveryCodesOut(BaseModel):
+    recovery_codes: list[str]
+
+
+class MfaStatusOut(BaseModel):
+    enabled: bool
+    recovery_codes_left: int
 
 
 class UpdateProfileRequest(BaseModel):

@@ -1,4 +1,5 @@
 from app.models.audit import AuditEvent
+from app.models.auth import MfaRecoveryCode, RefreshToken
 from app.models.complaint import Complaint, ComplaintEvent, FollowUp, Submission
 from app.models.draft import ComplaintDraft
 from app.models.evidence import Evidence
@@ -23,6 +24,8 @@ __all__ = [
     "FollowUp",
     "Investigation",
     "InvestigationEvent",
+    "MfaRecoveryCode",
+    "RefreshToken",
     "ResearchSource",
     "Submission",
     "User",

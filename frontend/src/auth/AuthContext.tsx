@@ -2,13 +2,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, setSessionExpiredHandler, tokens } from "@/api/client";
 import { qk, useMe } from "@/api/hooks";
-import type { AuthResponse, User } from "@/api/types";
+import type { AuthResponse, LoginResponse, User } from "@/api/types";
 
 interface AuthValue {
   user: User | null;
   /** True while a stored session is being validated on first load. */
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  /** Resolves to {mfaToken} when the account has two-step verification on; call completeMfa to finish. */
+  login: (email: string, password: string) => Promise<{ mfaToken: string | null }>;
+  completeMfa: (mfaToken: string, code: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
 }
@@ -37,7 +39,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [qc]);
 
   const login = useCallback(async (email: string, password: string) => {
-    accept(await api<AuthResponse>("/auth/login", { method: "POST", body: { email, password }, auth: false }));
+    const r = await api<LoginResponse>("/auth/login", { method: "POST", body: { email, password }, auth: false });
+    if (r.mfa_required && r.mfa_token) return { mfaToken: r.mfa_token };
+    if (!r.tokens || !r.user) throw new Error("Unexpected sign-in response");
+    accept({ user: r.user, tokens: r.tokens });
+    return { mfaToken: null };
+  }, [accept]);
+
+  const completeMfa = useCallback(async (mfaToken: string, code: string) => {
+    accept(await api<AuthResponse>("/auth/mfa/verify", { method: "POST", body: { mfa_token: mfaToken, code }, auth: false }));
   }, [accept]);
 
   const register = useCallback(async (name: string, email: string, password: string) => {
@@ -47,8 +57,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthValue>(() => ({
     user: hasToken ? (me.data ?? null) : null,
     loading: hasToken && me.isPending,
-    login, register, logout,
-  }), [hasToken, me.data, me.isPending, login, register, logout]);
+    login, completeMfa, register, logout,
+  }), [hasToken, me.data, me.isPending, login, completeMfa, register, logout]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

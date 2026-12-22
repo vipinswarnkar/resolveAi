@@ -62,3 +62,70 @@ describe("settings: security", () => {
     await waitFor(() => expect(api.count("GET /api/v1/auth/me/export")).toBe(1));
   });
 });
+
+describe("settings: two-step verification", () => {
+  const base = { ...HEALTH, "GET /api/v1/auth/me": USER, "GET /api/v1/auth/me/activity": [] };
+
+  it("walks through setup: password, secret, first code, one-time recovery codes", async () => {
+    signIn();
+    const api = mockApi({
+      ...base,
+      "GET /api/v1/auth/mfa": { enabled: false, recovery_codes_left: 0 },
+      "POST /api/v1/auth/mfa/setup": { secret: "JBSWY3DPEHPK3PXP", otpauth_uri: "otpauth://totp/ResolveAI:a@b.c?secret=JBSWY3DPEHPK3PXP&issuer=ResolveAI", issuer: "ResolveAI" },
+      "POST /api/v1/auth/mfa/enable": { recovery_codes: ["abcde-fghjk", "mnpqr-stuvw"] },
+    });
+    renderApp(<SettingsPage />);
+    await userEvent.click(await screen.findByRole("button", { name: "Set up two-step verification" }));
+    await userEvent.type(screen.getByLabelText("Confirm your password"), "Passw0rd!x");
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(await screen.findByTestId("mfa-secret")).toHaveTextContent("JBSWY3DPEHPK3PXP");
+    const turnOn = screen.getByRole("button", { name: "Turn on" });
+    expect(turnOn).toBeDisabled();
+    await userEvent.type(screen.getByLabelText("6-digit code"), "123456");
+    await userEvent.click(turnOn);
+    expect(await screen.findByText("Save your recovery codes now")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Recovery codes" })).toHaveTextContent("abcde-fghjk");
+    expect(api.calls.find((c) => c.key === "POST /api/v1/auth/mfa/setup")?.body).toEqual({ password: "Passw0rd!x" });
+    expect(api.calls.find((c) => c.key === "POST /api/v1/auth/mfa/enable")?.body).toEqual({ code: "123456" });
+    await userEvent.click(screen.getByRole("button", { name: "I have saved them" }));
+    expect(screen.queryByText("abcde-fghjk")).not.toBeInTheDocument();
+  });
+
+  it("shows a wrong first code and keeps the user on the setup step", async () => {
+    signIn();
+    mockApi({
+      ...base,
+      "GET /api/v1/auth/mfa": { enabled: false, recovery_codes_left: 0 },
+      "POST /api/v1/auth/mfa/setup": { secret: "JBSWY3DPEHPK3PXP", otpauth_uri: "otpauth://totp/x?secret=JBSWY3DPEHPK3PXP", issuer: "ResolveAI" },
+      "POST /api/v1/auth/mfa/enable": { status: 422, json: { error: { code: "validation_error", message: "That code is not correct. Check your authenticator app and try again." } } },
+    });
+    renderApp(<SettingsPage />);
+    await userEvent.click(await screen.findByRole("button", { name: "Set up two-step verification" }));
+    await userEvent.type(screen.getByLabelText("Confirm your password"), "Passw0rd!x");
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await userEvent.type(await screen.findByLabelText("6-digit code"), "000000");
+    await userEvent.click(screen.getByRole("button", { name: "Turn on" }));
+    expect(await screen.findByText(/That code is not correct/)).toBeInTheDocument();
+    expect(screen.getByTestId("mfa-secret")).toBeInTheDocument();
+  });
+
+  it("when on, shows the recovery-code count and turns off with password and code", async () => {
+    signIn();
+    const api = mockApi({
+      ...base,
+      "GET /api/v1/auth/mfa": { enabled: true, recovery_codes_left: 2 },
+      "POST /api/v1/auth/mfa/disable": { status: 204, json: null },
+    });
+    renderApp(<SettingsPage />);
+    expect(await screen.findByText(/2 recovery codes left/)).toBeInTheDocument();
+    expect(screen.getByText(/Consider generating new ones/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Turn off" }));
+    const submit = screen.getByRole("button", { name: "Turn off" });
+    expect(submit).toBeDisabled();
+    await userEvent.type(screen.getByLabelText("Password"), "Passw0rd!x");
+    await userEvent.type(screen.getByLabelText("Authenticator or recovery code"), "654321");
+    await userEvent.click(submit);
+    await waitFor(() => expect(api.count("POST /api/v1/auth/mfa/disable")).toBe(1));
+    expect(api.calls.find((c) => c.key === "POST /api/v1/auth/mfa/disable")?.body).toEqual({ password: "Passw0rd!x", code: "654321" });
+  });
+});

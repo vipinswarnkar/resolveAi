@@ -17,6 +17,7 @@ from app.integrations.base import (
     SearchProvider,
     VectorStore,
 )
+from app.integrations.redacting import RedactingEmbeddings, RedactingLLM, RedactingSearch
 from app.integrations.mock.gov import MockGovernmentProvider
 from app.integrations.mock.llm import MockLLMProvider
 from app.integrations.mock.notify import MockNotificationProvider
@@ -51,6 +52,11 @@ def _once(key: str, build):
     return _singletons[key]
 
 
+def _guard(s: Settings, wrapper, provider):
+    """Wrap a real provider so PII is stripped from what it is sent (PII_REDACTION=off disables it)."""
+    return wrapper(provider) if s.pii_redaction else provider
+
+
 def _unknown(kind: str, value: str) -> ProviderConfigurationError:
     return ProviderConfigurationError(f"Unknown {kind} provider '{value}'.")
 
@@ -71,9 +77,9 @@ def get_llm(s: Settings | None = None) -> LLMProvider:
         from app.integrations.real.llm import ClaudeProvider, QwenProvider
 
         if s.llm_provider == "claude":
-            return ClaudeProvider(s)
+            return _guard(s, RedactingLLM, ClaudeProvider(s))
         if s.llm_provider == "qwen":
-            return QwenProvider(s)
+            return _guard(s, RedactingLLM, QwenProvider(s))
         raise _unknown("LLM", s.llm_provider)
 
     return _once("llm", build)  # type: ignore[return-value]
@@ -88,9 +94,9 @@ def get_search(s: Settings | None = None) -> SearchProvider:
         from app.integrations.real.search import GoogleSearchProvider, TavilySearchProvider
 
         if s.search_provider == "tavily":
-            return TavilySearchProvider(s)
+            return _guard(s, RedactingSearch, TavilySearchProvider(s))
         if s.search_provider == "google":
-            return GoogleSearchProvider(s)
+            return _guard(s, RedactingSearch, GoogleSearchProvider(s))
         raise _unknown("search", s.search_provider)
 
     return _once("search", build)  # type: ignore[return-value]
@@ -119,7 +125,7 @@ def get_embeddings(s: Settings | None = None) -> EmbeddingProvider:
         from app.integrations.real.vector import OpenAICompatibleEmbeddingProvider
 
         _require("embedding", s.embedding_provider, ("real",))
-        return OpenAICompatibleEmbeddingProvider(s)
+        return _guard(s, RedactingEmbeddings, OpenAICompatibleEmbeddingProvider(s))
 
     return _once("embeddings", build)  # type: ignore[return-value]
 

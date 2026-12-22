@@ -4,6 +4,7 @@ type S = components["schemas"];
 
 export type User = S["UserOut"];
 export type AuthResponse = S["AuthResponse"];
+export type LoginResponse = S["LoginResponse"];
 export type Complaint = S["ComplaintOut"];
 export type ComplaintListItem = S["ComplaintListItem"];
 export type ComplaintCreate = S["ComplaintCreate"];

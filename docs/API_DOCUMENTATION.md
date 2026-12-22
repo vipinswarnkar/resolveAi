@@ -53,9 +53,15 @@ rejected otherwise.
 | Method | Path | Auth | Request | Response | Summary |
 |---|---|---|---|---|---|
 | POST | `/api/v1/auth/register` | public | RegisterRequest | 201 AuthResponse | Create an account |
-| POST | `/api/v1/auth/login` | public | LoginRequest | 200 AuthResponse | Log in with email and password |
+| POST | `/api/v1/auth/login` | public | LoginRequest | 200 LoginResponse | Log in with email and password (returns mfa_required when two-step verification is on) |
+| POST | `/api/v1/auth/mfa/verify` | public | MfaVerifyRequest | 200 AuthResponse | Finish sign-in with an authenticator code or a recovery code |
+| GET | `/api/v1/auth/mfa` | Bearer JWT | - | 200 MfaStatusOut | Is two-step verification on? |
+| POST | `/api/v1/auth/mfa/setup` | Bearer JWT | MfaPasswordRequest | 200 MfaSetupOut | Start two-step verification: returns the authenticator secret (nothing is enforced yet) |
+| POST | `/api/v1/auth/mfa/enable` | Bearer JWT | MfaCodeRequest | 200 RecoveryCodesOut | Confirm the first code to turn two-step verification on; returns recovery codes once |
+| POST | `/api/v1/auth/mfa/disable` | Bearer JWT | MfaDisableRequest | 204 none | Turn two-step verification off (password and a current code required) |
+| POST | `/api/v1/auth/mfa/recovery-codes` | Bearer JWT | MfaDisableRequest | 200 RecoveryCodesOut | Replace the recovery codes (password and a current code required) |
 | POST | `/api/v1/auth/refresh` | public | RefreshRequest | 200 TokenResponse | Exchange a refresh token for a new token pair |
-| POST | `/api/v1/auth/logout` | public | - | 204 none | Clear the refresh cookie on this browser (does not revoke other sessions) |
+| POST | `/api/v1/auth/logout` | public | RefreshRequest | 204 none | Sign out this device: revokes its refresh-token family and clears the cookie |
 | POST | `/api/v1/auth/logout-all` | Bearer JWT | - | 204 none | Sign out of every device: invalidates all issued tokens |
 | GET | `/api/v1/auth/me` | Bearer JWT | - | 200 UserOut | Current user |
 | DELETE | `/api/v1/auth/me` | Bearer JWT | DeleteAccountRequest | 204 none | Delete my account and data |

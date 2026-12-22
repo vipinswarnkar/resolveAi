@@ -12,6 +12,7 @@ from app.agents.schemas import DraftResult
 from app.core.errors import NotFoundError, WorkflowStateError
 from app.models import ComplaintDraft, Investigation, User
 from app.schemas.draft import DraftEditRequest, DraftGenerateRequest
+from app.services import budget
 from app.services.complaints import ComplaintService
 from app.services.events import record_event
 from app.workflows import inputs
@@ -86,6 +87,7 @@ class DraftService:
 
     def generate(self, user: User, complaint_id: uuid.UUID, req: DraftGenerateRequest) -> ComplaintDraft:
         c = ComplaintService(self.db).get(user, complaint_id)
+        budget.check_user(self.db, user.id, kind="draft")
         inv = self._investigation_with_results(c.id)
         inp = self._input(user, c, inv, req.draft_type, req.revision_note)
         result = DraftingAgent().run(inp, build_agent_context(date.today()))

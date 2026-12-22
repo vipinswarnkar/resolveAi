@@ -96,7 +96,7 @@ def test_update_profile_change_password_delete_account(client):
 
 def test_auth_rate_limit(client, monkeypatch):
     from app.core import rate_limit
-    monkeypatch.setattr(rate_limit, "get_settings", lambda: type("S", (), {"rate_limit_per_minute": 3})())
+    monkeypatch.setattr(rate_limit, "get_settings", lambda: type("S", (), {"rate_limit_per_minute": 3, "rate_limit_backend": "memory", "task_runner": "inline"})())
     codes = [client.post(f"{API}/auth/login", json={"email": "a@example.com", "password": "x"}).status_code
              for _ in range(5)]
     assert codes[:3] == [401, 401, 401] and codes[3:] == [429, 429]

@@ -340,6 +340,20 @@ SPECS: dict[str, Spec] = {
 
 
 # ------------------------------------------------------------------- control nodes
+def _budget_stop(state: WorkflowState) -> str | None:
+    import uuid
+
+    from app.db.session import session_scope
+    from app.services import budget
+
+    try:
+        with session_scope() as db:
+            return budget.check_running(db, uuid.UUID(state["investigation_id"]), uuid.UUID(state["user_id"]))
+    except Exception:  # noqa: BLE001 - a failing budget lookup must not take the investigation down with it
+        logger.exception("budget_check_failed")
+        return None
+
+
 def supervisor_node(state: WorkflowState) -> dict[str, Any]:
     inv = state["investigation_id"]
     # 1. A checkpoint (or a code change) can leave malformed values behind: fail clearly instead of crashing later.
@@ -348,6 +362,11 @@ def supervisor_node(state: WorkflowState) -> dict[str, Any]:
         msg = "The saved investigation state is not valid (" + "; ".join(problems[:3]) + "). Start a new investigation."
         recorder.emit(inv, "state_invalid", msg, "supervisor", {"problems": problems})
         return {"next": "finalize", "workflow_status": "failed", "errors": [msg]}
+    # 1b. Spending limits are checked between steps, so a run cannot spend past its cap by more than one agent.
+    reason = _budget_stop(state)
+    if reason:
+        recorder.emit(inv, "budget_exceeded", reason, "supervisor")
+        return {"next": "finalize", "workflow_status": "failed", "errors": [reason]}
     # 2. Cancellation is cooperative: honoured here, between steps, never in the middle of an agent.
     if recorder.cancel_requested(inv):
         recorder.emit(inv, "supervisor_routed", "Supervisor routed to: cancelled", "supervisor", {"next": "cancelled"})

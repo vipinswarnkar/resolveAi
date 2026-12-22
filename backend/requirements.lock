@@ -226,6 +226,8 @@ pymupdf4llm==2.3
     # via
     #   pymupdf
     #   pymupdf-layout
+pyotp==2.12.5
+    # via -r requirements.txt
 python-dateutil==2.9.0.post0
     # via
     #   botocore

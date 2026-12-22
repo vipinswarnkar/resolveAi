@@ -61,8 +61,16 @@ def send_reminders() -> dict:
     return run_due()
 
 
+@celery_app.task(name="resolveai.maintenance")
+def maintenance_task() -> dict:
+    from app.services import maintenance
+
+    return maintenance.run()
+
+
 celery_app.conf.beat_schedule = {
     "send-reminders-hourly": {"task": "resolveai.send_reminders", "schedule": 3600.0},
+    "maintenance-daily": {"task": "resolveai.maintenance", "schedule": 86400.0},
 }
 
 

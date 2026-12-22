@@ -39,6 +39,50 @@ describe("login form", () => {
   });
 });
 
+describe("two-step verification at sign-in", () => {
+  async function fillLogin() {
+    await userEvent.type(screen.getByLabelText("Email"), "asha@example.com");
+    await userEvent.type(screen.getByLabelText("Password"), "Passw0rd!x");
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+  }
+  const mfaStep = { mfa_required: true, mfa_token: "m1", user: null, tokens: null };
+
+  it("asks for a code, stores no session until it is verified, then signs in", async () => {
+    const api = mockApi({ "POST /api/v1/auth/login": { json: mfaStep }, "POST /api/v1/auth/mfa/verify": { json: tokensResp }, "GET /api/v1/auth/me": USER });
+    renderApp(<LoginPage />, { url: "/login", path: "/login" });
+    await fillLogin();
+    expect(await screen.findByText("Two-step verification")).toBeInTheDocument();
+    expect(localStorage.getItem("resolveai.access")).toBeNull();
+    const verify = screen.getByRole("button", { name: "Verify and sign in" });
+    expect(verify).toBeDisabled();
+    await userEvent.type(screen.getByLabelText("Code"), "123456");
+    await userEvent.click(verify);
+    await waitFor(() => expect(screen.getByTestId("elsewhere")).toBeInTheDocument());
+    expect(api.calls.find((c) => c.key === "POST /api/v1/auth/mfa/verify")?.body).toEqual({ mfa_token: "m1", code: "123456" });
+    expect(localStorage.getItem("resolveai.access")).toBe("a1");
+  });
+
+  it("shows a wrong-code error and lets the user retry", async () => {
+    mockApi({ "POST /api/v1/auth/login": { json: mfaStep }, "POST /api/v1/auth/mfa/verify": { status: 401, json: { error: { code: "unauthorized", message: "That code is not correct." } } } });
+    renderApp(<LoginPage />, { url: "/login", path: "/login" });
+    await fillLogin();
+    await userEvent.type(await screen.findByLabelText("Code"), "000000");
+    await userEvent.click(screen.getByRole("button", { name: "Verify and sign in" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("That code is not correct.");
+    expect(screen.getByLabelText("Code")).toBeInTheDocument();
+  });
+
+  it("returns to the password step when the sign-in expired", async () => {
+    mockApi({ "POST /api/v1/auth/login": { json: mfaStep }, "POST /api/v1/auth/mfa/verify": { status: 401, json: { error: { code: "unauthorized", message: "Your sign-in expired. Start again." } } } });
+    renderApp(<LoginPage />, { url: "/login", path: "/login" });
+    await fillLogin();
+    await userEvent.type(await screen.findByLabelText("Code"), "123456");
+    await userEvent.click(screen.getByRole("button", { name: "Verify and sign in" }));
+    expect(await screen.findByRole("button", { name: "Sign in" })).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("expired");
+  });
+});
+
 describe("register form", () => {
   it("enforces the password rules and confirmation", async () => {
     const api = mockApi({});

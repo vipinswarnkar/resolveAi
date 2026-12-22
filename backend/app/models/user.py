@@ -15,6 +15,11 @@ class User(UUIDPk, Timestamps, Base):
     phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
     email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     token_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    # TOTP second factor. The secret is Fernet-encrypted at rest; mfa_enabled_at stays NULL until the user proves
+    # they can generate a code (setup alone never locks anyone out). mfa_last_step blocks replay of a used code.
+    mfa_secret_enc: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    mfa_enabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    mfa_last_step: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notification_prefs: Mapped[dict] = mapped_column(
         JSON, default=lambda: {"email_updates": True, "follow_up_reminders": True}
     )
@@ -22,6 +27,10 @@ class User(UUIDPk, Timestamps, Base):
     complaints = relationship(
         "Complaint", back_populates="user", cascade="all, delete-orphan", passive_deletes=True
     )
+
+    @property
+    def mfa_enabled(self) -> bool:
+        return self.mfa_enabled_at is not None
 
     @property
     def email_verified(self) -> bool:

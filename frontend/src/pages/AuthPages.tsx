@@ -25,22 +25,57 @@ const loginSchema = z.object({
 type LoginValues = z.infer<typeof loginSchema>;
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const { login, completeMfa } = useAuth();
   const nav = useNavigate();
   const loc = useLocation();
   const [error, setError] = useState<string | null>(null);
+  const [mfaToken, setMfaToken] = useState<string | null>(null);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const goHome = () => nav((loc.state as { from?: string } | null)?.from ?? "/dashboard", { replace: true });
   const notice = (loc.state as { notice?: string } | null)?.notice;
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
   const onSubmit = handleSubmit(async (v) => {
     setError(null);
     try {
-      await login(v.email, v.password);
-      nav((loc.state as { from?: string } | null)?.from ?? "/dashboard", { replace: true });
+      const r = await login(v.email, v.password);
+      if (r.mfaToken) { setMfaToken(r.mfaToken); return; }
+      goHome();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not reach the server. Check your connection and try again.");
     }
   });
+
+  async function submitCode(e: React.FormEvent) {
+    e.preventDefault();
+    if (!mfaToken) return;
+    setError(null);
+    setBusy(true);
+    try {
+      await completeMfa(mfaToken, code.trim());
+      goHome();
+    } catch (err) {
+      const expired = err instanceof ApiError && err.status === 401 && /expired/i.test(err.message);
+      if (expired) { setMfaToken(null); setCode(""); }
+      setError(err instanceof ApiError ? err.message : "Could not reach the server. Check your connection and try again.");
+    } finally { setBusy(false); }
+  }
+
+  if (mfaToken) {
+    return (
+      <AuthLayout title="Two-step verification" subtitle="Enter the 6-digit code from your authenticator app."
+        footer={<button type="button" className="font-medium text-accent-600 hover:underline" onClick={() => { setMfaToken(null); setCode(""); setError(null); }}>Back to sign in</button>}>
+        <form onSubmit={submitCode} noValidate className="space-y-4">
+          {error && <Alert tone="error">{error}</Alert>}
+          <Field label="Code" htmlFor="mfa-code" hint="Lost your phone? Enter one of your recovery codes instead.">
+            <Input id="mfa-code" inputMode="text" autoComplete="one-time-code" autoFocus value={code} onChange={(e) => setCode(e.target.value)} />
+          </Field>
+          <Button type="submit" className="w-full" loading={busy} disabled={code.trim().length < 6}>Verify and sign in</Button>
+        </form>
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout

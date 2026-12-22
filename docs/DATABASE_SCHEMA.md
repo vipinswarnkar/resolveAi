@@ -73,6 +73,9 @@ or a complaint cascades to everything beneath it (ORM cascades and `ON DELETE CA
 | `request_id` | VARCHAR(64) | yes |  |
 | `ip` | VARCHAR(45) | yes |  |
 | `detail` | JSON | yes |  |
+| `seq` | BIGINT | yes | unique |
+| `prev_hash` | VARCHAR(64) | yes |  |
+| `row_hash` | VARCHAR(64) | yes |  |
 | `id` | CHAR(32) | no | PK |
 
 ### `complaint_drafts`
@@ -220,6 +223,27 @@ Composite unique constraints: `uq_draft_version`.
 | `created_at` | DATETIME | no |  |
 | `updated_at` | DATETIME | no |  |
 
+### `mfa_recovery_codes`
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `user_id` | CHAR(32) | no | FK -> `users.id`, ON DELETE CASCADE; indexed |
+| `code_hash` | VARCHAR(64) | no |  |
+| `used_at` | DATETIME | yes |  |
+| `id` | CHAR(32) | no | PK |
+
+### `refresh_tokens`
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `jti` | VARCHAR(32) | no | PK |
+| `user_id` | CHAR(32) | no | FK -> `users.id`, ON DELETE CASCADE |
+| `family_id` | VARCHAR(32) | no | indexed |
+| `created_at` | DATETIME | no |  |
+| `expires_at` | DATETIME | no | indexed |
+| `used_at` | DATETIME | yes |  |
+| `revoked_at` | DATETIME | yes |  |
+
 ### `research_sources`
 
 | Column | Type | Null | Notes |
@@ -262,6 +286,9 @@ Composite unique constraints: `uq_draft_version`.
 | `phone` | VARCHAR(20) | yes |  |
 | `email_verified_at` | DATETIME | yes |  |
 | `token_version` | INTEGER | no |  |
+| `mfa_secret_enc` | VARCHAR(255) | yes |  |
+| `mfa_enabled_at` | DATETIME | yes |  |
+| `mfa_last_step` | INTEGER | yes |  |
 | `notification_prefs` | JSON | no |  |
 | `id` | CHAR(32) | no | PK |
 | `created_at` | DATETIME | no |  |

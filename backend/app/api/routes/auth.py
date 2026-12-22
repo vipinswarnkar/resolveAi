@@ -17,6 +17,14 @@ from app.schemas.auth import (
     DeleteAccountRequest,
     ForgotPasswordRequest,
     LoginRequest,
+    LoginResponse,
+    MfaCodeRequest,
+    MfaDisableRequest,
+    MfaPasswordRequest,
+    MfaSetupOut,
+    MfaStatusOut,
+    MfaVerifyRequest,
+    RecoveryCodesOut,
     MessageResponse,
     RefreshRequest,
     RegisterRequest,
@@ -28,6 +36,7 @@ from app.schemas.auth import (
     VerifyEmailRequest,
 )
 from app.services.auth import AuthService
+from app.services.mfa import MfaService
 from app.services.evidence import EvidenceService
 from app.services.data_export import build_export
 
@@ -81,13 +90,57 @@ def register(data: RegisterRequest, db: DbSession, response: Response) -> AuthRe
 
 @router.post(
     "/login",
+    response_model=LoginResponse,
+    dependencies=[Depends(auth_rate_limit)],
+    summary="Log in with email and password (returns mfa_required when two-step verification is on)",
+)
+def login(data: LoginRequest, db: DbSession, response: Response) -> LoginResponse:
+    user, tokens, mfa_token = AuthService(db).login(data)
+    if tokens is None:
+        return LoginResponse(mfa_required=True, mfa_token=mfa_token)
+    return LoginResponse(user=UserOut.model_validate(user), tokens=_with_cookie(response, tokens))
+
+
+@router.post(
+    "/mfa/verify",
     response_model=AuthResponse,
     dependencies=[Depends(auth_rate_limit)],
-    summary="Log in with email and password",
+    summary="Finish sign-in with an authenticator code or a recovery code",
 )
-def login(data: LoginRequest, db: DbSession, response: Response) -> AuthResponse:
-    user, tokens = AuthService(db).login(data)
+def mfa_verify(data: MfaVerifyRequest, db: DbSession, response: Response) -> AuthResponse:
+    user, tokens = AuthService(db).complete_mfa_login(data.mfa_token, data.code)
     return AuthResponse(user=UserOut.model_validate(user), tokens=_with_cookie(response, tokens))
+
+
+@router.get("/mfa", response_model=MfaStatusOut, summary="Is two-step verification on?")
+def mfa_status(user: CurrentUser, db: DbSession) -> MfaStatusOut:
+    return MfaStatusOut(enabled=user.mfa_enabled, recovery_codes_left=MfaService(db).recovery_codes_left(user) if user.mfa_enabled else 0)
+
+
+@router.post("/mfa/setup", response_model=MfaSetupOut, dependencies=[Depends(auth_rate_limit)],
+             summary="Start two-step verification: returns the authenticator secret (nothing is enforced yet)")
+def mfa_setup(data: MfaPasswordRequest, user: CurrentUser, db: DbSession) -> MfaSetupOut:
+    s = MfaService(db).begin_setup(user, data.password)
+    return MfaSetupOut(secret=s.secret, otpauth_uri=s.otpauth_uri, issuer=s.issuer)
+
+
+@router.post("/mfa/enable", response_model=RecoveryCodesOut, dependencies=[Depends(auth_rate_limit)],
+             summary="Confirm the first code to turn two-step verification on; returns recovery codes once")
+def mfa_enable(data: MfaCodeRequest, user: CurrentUser, db: DbSession) -> RecoveryCodesOut:
+    return RecoveryCodesOut(recovery_codes=MfaService(db).enable(user, data.code))
+
+
+@router.post("/mfa/disable", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(auth_rate_limit)],
+             summary="Turn two-step verification off (password and a current code required)")
+def mfa_disable(data: MfaDisableRequest, user: CurrentUser, db: DbSession) -> Response:
+    MfaService(db).disable(user, data.password, data.code)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/mfa/recovery-codes", response_model=RecoveryCodesOut, dependencies=[Depends(auth_rate_limit)],
+             summary="Replace the recovery codes (password and a current code required)")
+def mfa_recovery_codes(data: MfaDisableRequest, user: CurrentUser, db: DbSession) -> RecoveryCodesOut:
+    return RecoveryCodesOut(recovery_codes=MfaService(db).regenerate_recovery_codes(user, data.password, data.code))
 
 
 @router.post(
@@ -108,8 +161,16 @@ def refresh(request: Request, response: Response, db: DbSession, data: RefreshRe
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT,
-             summary="Clear the refresh cookie on this browser (does not revoke other sessions)")
-def logout(response: Response) -> Response:
+             summary="Sign out this device: revokes its refresh-token family and clears the cookie")
+def logout(request: Request, db: DbSession, data: RefreshRequest | None = None) -> Response:
+    token = data.refresh_token if data else None
+    if not token and request.cookies.get(REFRESH_COOKIE):
+        try:
+            _require_csrf_guard(request)  # a cross-site page must not be able to trigger a revoke with the cookie
+            token = request.cookies.get(REFRESH_COOKIE)
+        except ForbiddenError:
+            token = None  # still clear the cookie below; that is harmless
+    AuthService(db).end_session(token)  # revokes this device's token family so a copied refresh token is dead too
     out = Response(status_code=status.HTTP_204_NO_CONTENT)
     _clear_cookie(out)
     return out

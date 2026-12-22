@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { ApiError } from "@/api/client";
 import { download } from "@/api/client";
+import { TwoStepCard } from "@/components/domain/TwoStepCard";
 import { useAccountActions, useHealth, useSecurityActivity } from "@/api/hooks";
 import { useAuth } from "@/auth/AuthContext";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -21,7 +22,7 @@ const pwSchema = z.object({ current_password: z.string().min(1, "Enter your curr
 
 const EVENT_LABELS: Record<string, string> = {
   register: "Account created", login: "Sign-in", login_blocked: "Sign-in blocked (too many failures)", logout_all: "Signed out of all devices",
-  password_changed: "Password changed", password_change: "Password change attempt", password_reset_requested: "Password reset requested",
+  mfa_enabled: "Two-step verification turned on", mfa_disabled: "Two-step verification turned off", mfa_recovery_code_used: "Recovery code used", refresh_reuse_detected: "Session ended: a sign-in token was reused", password_changed: "Password changed", password_change: "Password change attempt", password_reset_requested: "Password reset requested",
   password_reset: "Password reset", email_verified: "Email confirmed", data_exported: "Data exported",
   evidence_uploaded: "File uploaded", evidence_deleted: "File deleted", evidence_rejected: "File rejected", draft_approved: "Draft approved",
 };
@@ -90,6 +91,8 @@ export function SettingsPage() {
             ))}
           </CardContent>
         </Card>
+
+        <TwoStepCard />
 
         <Card>
           <CardHeader><div><CardTitle>Security and your data</CardTitle><CardDescription>Recent sign-in activity, session control and a copy of your data.</CardDescription></div></CardHeader>

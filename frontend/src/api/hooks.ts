@@ -319,6 +319,31 @@ export function useAccountActions() {
   };
 }
 
+export type MfaStatus = { enabled: boolean; recovery_codes_left: number };
+
+export function useMfa() {
+  const qc = useQueryClient();
+  const refresh = () => { qc.invalidateQueries({ queryKey: ["mfa"] }); qc.invalidateQueries({ queryKey: qk.me }); };
+  return {
+    status: useQuery({ queryKey: ["mfa"], queryFn: () => api<MfaStatus>("/auth/mfa") }),
+    setup: useMutation({
+      mutationFn: (password: string) => api<{ secret: string; otpauth_uri: string; issuer: string }>("/auth/mfa/setup", { method: "POST", body: { password } }),
+    }),
+    enable: useMutation({
+      mutationFn: (code: string) => api<{ recovery_codes: string[] }>("/auth/mfa/enable", { method: "POST", body: { code } }),
+      onSuccess: refresh,
+    }),
+    disable: useMutation({
+      mutationFn: (v: { password: string; code: string }) => api<void>("/auth/mfa/disable", { method: "POST", body: v }),
+      onSuccess: refresh,
+    }),
+    regenerate: useMutation({
+      mutationFn: (v: { password: string; code: string }) => api<{ recovery_codes: string[] }>("/auth/mfa/recovery-codes", { method: "POST", body: v }),
+      onSuccess: refresh,
+    }),
+  };
+}
+
 /** Public (no session) calls for the emailed-link flows. */
 export const authLinks = {
   forgot: (email: string) => api<{ message: string }>("/auth/forgot-password", { method: "POST", body: { email } }),

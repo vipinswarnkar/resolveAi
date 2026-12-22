@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     jwt_secret_key: str = DEFAULT_DEV_SECRET
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
+    refresh_reuse_leeway_seconds: int = 10   # a just-used refresh token may be replayed this long (two tabs racing)
     refresh_token_expire_days: int = 7
 
     # Observability (Stage 9)
@@ -60,6 +61,18 @@ class Settings(BaseSettings):
     # Uploads
     storage_dir: str = "./storage"       # local backend root; also holds the SQLite checkpoint file by default
     max_upload_mb: int = 10
+    # Spending caps (0 = off). See app/services/budget.py.
+    budget_user_daily_investigations: int = 25
+    budget_user_daily_drafts: int = 60
+    budget_user_daily_cost_usd: float = 0.0
+    budget_user_daily_tokens: int = 0
+    budget_global_daily_cost_usd: float = 0.0
+    budget_global_daily_tokens: int = 0
+    budget_investigation_cost_usd: float = 0.0
+    budget_investigation_tokens: int = 0
+    mfa_encryption_key: str = ""          # Fernet key(s) for TOTP seeds; empty = derived from JWT_SECRET_KEY (see core/secrets_box.py)
+    mfa_issuer: str = "ResolveAI"
+    pii_redaction: bool = True           # strip Aadhaar/PAN/cards/OTPs/etc. from text sent to real LLM, search and embedding providers
     storage_backend: str = "local"       # local | s3
     storage_encryption_keys: str = ""    # comma-separated Fernet keys; first encrypts, all decrypt (empty = off)
     s3_bucket: str = ""
@@ -81,6 +94,7 @@ class Settings(BaseSettings):
     celery_stale_run_seconds: int = 900
 
     # Rate limiting
+    rate_limit_backend: str = "auto"        # auto | memory | redis (see core/rate_limit.py)
     rate_limit_per_minute: int = 30
 
     # Provider selection (real mode)
@@ -182,6 +196,8 @@ class Settings(BaseSettings):
             raise ValueError("JWT_ALGORITHM must be an HMAC algorithm (HS256/HS384/HS512)")
         if self.log_format not in ("text", "json"):
             raise ValueError("LOG_FORMAT must be 'text' or 'json'")
+        if self.rate_limit_backend not in ("auto", "memory", "redis"):
+            raise ValueError("RATE_LIMIT_BACKEND must be 'auto', 'memory' or 'redis'")
         if self.storage_backend not in ("local", "s3"):
             raise ValueError("STORAGE_BACKEND must be 'local' or 's3'")
         if self.storage_backend == "s3" and not self.s3_bucket:
