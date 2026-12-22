@@ -5,8 +5,23 @@ import operator
 from typing import Annotated, Any, TypedDict
 
 
+RESET = "__reset__"  # write [RESET] to a list-with-reducer to clear it (used when a failed run is retried)
+
+
 def merge_dict(a: dict | None, b: dict | None) -> dict:
     return {**(a or {}), **(b or {})}
+
+
+def append_or_reset(a: list | None, b: list | None) -> list:
+    """Concatenate, so that agents running in parallel can each add to the list; ``[RESET]`` empties it."""
+    if b and b[0] == RESET:
+        return list(b[1:])
+    return [*(a or []), *(b or [])]
+
+
+def last_status(a: str | None, b: str | None) -> str | None:
+    """Several parallel agents may report a failure in the same step; they all write the same value."""
+    return b if b is not None else a
 
 
 class WorkflowState(TypedDict, total=False):
@@ -34,13 +49,13 @@ class WorkflowState(TypedDict, total=False):
     # control
     _nch_submitted_on: str | None
     _nch_resolved: bool
-    workflow_status: str
+    workflow_status: Annotated[str, last_status]
     human_approval: dict[str, Any] | None
     submission_details: dict[str, Any] | None
     next: str
     revision_note: str | None
     regen_count: int
     attempts: Annotated[dict[str, int], merge_dict]
-    failed_agents: Annotated[list[str], operator.add]
-    errors: Annotated[list[str], operator.add]
+    failed_agents: Annotated[list[str], append_or_reset]
+    errors: Annotated[list[str], append_or_reset]
     execution_logs: Annotated[list[dict[str, Any]], operator.add]

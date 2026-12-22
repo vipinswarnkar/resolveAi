@@ -214,6 +214,8 @@ Composite unique constraints: `uq_draft_version`.
 | `missing_information` | JSON | yes |  |
 | `user_answers` | JSON | yes |  |
 | `error_message` | TEXT | yes |  |
+| `cancel_requested_at` | DATETIME | yes |  |
+| `resume_count` | INTEGER | no |  |
 | `id` | CHAR(32) | no | PK |
 | `created_at` | DATETIME | no |  |
 | `updated_at` | DATETIME | no |  |

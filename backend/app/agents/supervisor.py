@@ -24,6 +24,12 @@ PIPELINE: list[tuple[str, str]] = [
 ]
 
 
+# Agents whose inputs are only the intake profile and the facts: they can run at the same time.
+# (``rights`` takes the policy result as an optional input but does not read it.)
+PARALLEL_GROUP: tuple[str, ...] = ("evidence", "policy", "rights")
+_FIELD = dict(PIPELINE)
+
+
 class SupervisorAgent:
     name = "supervisor"
     title = "Supervisor Agent"
@@ -60,6 +66,20 @@ class SupervisorAgent:
         if approval.get("approved") and state.get("submission_details") is None:
             return "filing"
         return "finalize"
+
+    @staticmethod
+    def route_many(state: dict[str, Any]) -> list[str]:
+        """Like :meth:`route`, but returns every node that may run *now*.
+
+        After intake (with nothing blocking) the independent research agents that have no result yet run together;
+        everything else is sequential. The result is never empty. Pure and deterministic.
+        """
+        first = SupervisorAgent.route(state)
+        if first not in PARALLEL_GROUP:
+            return [first]
+        return [a for a in PARALLEL_GROUP
+                if state.get(_FIELD[a]) is None
+                and not (state.get("attempts", {}).get(a, 0) >= MAX_AGENT_ATTEMPTS and a in state.get("failed_agents", []))]
 
     @staticmethod
     def blocking_missing(state: dict[str, Any]) -> list[dict[str, Any]]:

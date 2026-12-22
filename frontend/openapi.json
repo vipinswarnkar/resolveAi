@@ -1649,6 +1649,102 @@
     }
    }
   },
+  "/api/v1/complaints/{complaint_id}/investigation/cancel": {
+   "post": {
+    "tags": [
+     "Investigation"
+    ],
+    "summary": "Cancel the investigation (paused runs end now; running ones stop at the next step)",
+    "operationId": "cancel_investigation_api_v1_complaints__complaint_id__investigation_cancel_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "complaint_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Complaint Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InvestigationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/complaints/{complaint_id}/investigation/resume": {
+   "post": {
+    "tags": [
+     "Investigation"
+    ],
+    "summary": "Resume a failed investigation from its last checkpoint",
+    "operationId": "resume_investigation_api_v1_complaints__complaint_id__investigation_resume_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "complaint_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Complaint Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InvestigationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/complaints/{complaint_id}/investigation/answers": {
    "post": {
     "tags": [
@@ -4535,6 +4631,23 @@
        }
       ],
       "title": "Error Message"
+     },
+     "cancel_requested_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cancel Requested At"
+     },
+     "resume_count": {
+      "type": "integer",
+      "title": "Resume Count",
+      "default": 0
      },
      "executions": {
       "items": {

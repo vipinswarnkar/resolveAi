@@ -31,7 +31,9 @@ def test_full_mock_investigation_pauses_for_approval(client, auth, complaint):
     assert all("[SIMULATED]" in s["title"] for s in inv["sources"] if s["source_type"] == "policy")
 
     names = [e["agent_name"] for e in inv["executions"]]
-    assert names == ["intake", "evidence", "policy", "rights", "eligibility", "drafting"]
+    # intake first; the three independent research agents run in parallel (any order); then eligibility, then drafting
+    assert names[0] == "intake" and names[-2:] == ["eligibility", "drafting"]
+    assert sorted(names[1:4]) == ["evidence", "policy", "rights"]
     assert all(e["status"] == "completed" for e in inv["executions"])
 
     c = client.get(f"{API}/complaints/{cid}", headers=auth).json()
@@ -41,7 +43,10 @@ def test_full_mock_investigation_pauses_for_approval(client, auth, complaint):
     kinds = [e["event_type"] for e in ev["events"]]
     assert kinds[0] == "workflow_started" and kinds[-1] == "workflow_paused"
     started = [e["agent_name"] for e in ev["events"] if e["event_type"] == "agent_started"]
-    assert started == names  # real backend events, one per agent, in order
+    assert sorted(started) == sorted(names)  # real backend events, one per agent
+    assert started[0] == "intake" and started[-2:] == ["eligibility", "drafting"]
+    routed = [e["message"] for e in ev["events"] if e["event_type"] == "supervisor_routed"]
+    assert any("in parallel" in m for m in routed), routed
     # Polling is incremental.
     assert _events(client, auth, cid, after=ev["last_event_id"])["events"] == []
 

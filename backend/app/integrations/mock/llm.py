@@ -9,7 +9,7 @@ import re
 from collections import defaultdict
 from typing import Any
 
-from app.integrations.base import LLMProvider, T
+from app.integrations.base import LLMProvider, T, ToolCallLog, ToolHandler, ToolSpec
 from app.integrations.usage import ProviderCall, record
 
 CATEGORY_LABELS = {
@@ -126,6 +126,29 @@ class MockLLMProvider(LLMProvider):
         out = schema.model_validate(handler(context or {}))
         record(ProviderCall("llm", task, self.name, "mock"))
         return out
+
+    def complete_with_tools(
+        self, *, task: str, system: str, prompt: str, tools: list[ToolSpec], handler: ToolHandler,
+        schema: type[T], max_tool_calls: int = 3, context: dict[str, Any] | None = None,
+    ) -> tuple[T, list[ToolCallLog]]:
+        """Deterministic stand-in: calls ``web_search`` for each candidate query the agent supplied, then answers."""
+        self.calls[task] += 1
+        if self._fail_first.get(task, 0) > 0:
+            self._fail_first[task] -= 1
+            record(ProviderCall("llm", task, self.name, "mock", ok=False, error_type="RuntimeError"))
+            raise RuntimeError(f"simulated transient LLM failure for task '{task}'")
+        log: list[ToolCallLog] = []
+        for q in (context or {}).get("candidate_queries", [])[:max(0, max_tool_calls)]:
+            try:
+                handler("web_search", {"query": q})
+                ok = True
+            except Exception:  # noqa: BLE001 - same contract as the real loop: a failing tool does not stop the answer
+                ok = False
+            log.append(ToolCallLog(name="web_search", arguments={"query": q}, ok=ok))
+        out = schema.model_validate({"rationale": "[SIMULATED] extra searches proposed from the complaint category",
+                                     "queries_run": [c.arguments["query"] for c in log]})
+        record(ProviderCall("llm", task, self.name, "mock"))
+        return out, log
 
     # ---------------------------------------------------------------- intake
     def _task_intake(self, ctx: dict) -> dict:

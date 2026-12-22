@@ -144,6 +144,13 @@ class EvidenceAnalysis(BaseModel):
 
 
 # ------------------------------------------------------------ 3. Policy
+class ResearchPlan(BaseModel):
+    """What the model reports after proposing extra searches. Informational: the findings come from the grounded results."""
+
+    rationale: str = Field(default="", max_length=400)
+    queries_run: list[str] = Field(default_factory=list, max_length=10)
+
+
 class PolicyAgentInput(BaseModel):
     profile: ComplaintProfile
 
@@ -184,7 +191,8 @@ class PolicyResearch(BaseModel):
 # --------------------------------------------------------------- 4. Rights
 class RightsAgentInput(BaseModel):
     profile: ComplaintProfile
-    policy: PolicyResearch
+    # Not read by the agent. Optional so that rights research can run in parallel with policy research.
+    policy: PolicyResearch | None = None
 
 
 class RightFinding(BaseModel):

@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from app.agents.base import AgentContext, BaseAgent
 from app.agents.schemas import (
     PolicyAgentInput,
+    ResearchPlan,
     PolicyFinding,
     PolicyLLMOutput,
     PolicyResearch,
@@ -12,6 +13,7 @@ from app.agents.schemas import (
 from app.core.config import get_settings
 from app.core.errors import ProviderError
 from app.integrations import sourcing
+from app.integrations.base import ToolSpec
 
 # Which policy documents to look for, by complaint category.
 _QUERIES = {
@@ -37,6 +39,20 @@ def _day_counts(text: str) -> set[str]:
     return set(re.findall(r"(\d+)\s*(?:business\s*)?days?", text.lower()))
 
 
+_PLAN_SYSTEM = (
+    "You help research a company's consumer policies for an Indian consumer complaint. Use web_search to find policy "
+    "documents the standard searches may have missed (grievance redressal, return/refund/cancellation terms, "
+    "warranty). Search only for the named company's own policies. Do not search for personal data about anyone. "
+    "Finish by calling submit_result with a one-sentence rationale and the queries you ran."
+)
+_SEARCH_TOOL = ToolSpec(
+    name="web_search",
+    description="Search the web. Returns up to 5 results as 'title | site | snippet'. Use specific queries.",
+    parameters={"type": "object", "properties": {"query": {"type": "string", "minLength": 3, "maxLength": 200}},
+                "required": ["query"], "additionalProperties": False},
+)
+
+
 class PolicyResearchAgent(BaseAgent[PolicyAgentInput, PolicyResearch]):
     name = "policy"
     title = "Policy Research Agent"
@@ -50,6 +66,50 @@ class PolicyResearchAgent(BaseAgent[PolicyAgentInput, PolicyResearch]):
     input_model = PolicyAgentInput
     output_model = PolicyResearch
     critical = False
+
+    def _extra_searches(self, inp, ctx, company, baseline, raw, warnings) -> list[str]:
+        """Optional: let the model propose a few more searches. Anything it finds goes through the same source
+        classification and verbatim-excerpt grounding as the baseline results, so it can add sources, not claims."""
+        cfg = get_settings()
+        if not cfg.policy_agent_tools or cfg.policy_max_extra_searches < 1:
+            return []
+        executed: list[str] = []
+        seen = {q.lower() for q in baseline}
+
+        def handler(name: str, args: dict) -> str:
+            if name != "web_search":
+                return "Unknown tool."
+            q = " ".join(str(args.get("query", "")).split())
+            if not 3 <= len(q) <= 200:
+                return "Invalid query."
+            if q.lower() in seen:
+                return "That query was already run."
+            if len(executed) >= cfg.policy_max_extra_searches:
+                return "Search budget used up. Call submit_result now."
+            seen.add(q.lower())
+            executed.append(q)
+            try:
+                found = ctx.search.search(q, company=company, max_results=3)
+            except ProviderError as exc:
+                warnings.append(f"Extra search '{q}' failed: {getattr(exc, 'message', exc)}")
+                return "The search failed."
+            raw.extend(found)
+            return "\n".join(f"{i}. {r.title[:120]} | {sourcing.host_of(r.url)} | {r.snippet[:160]}"
+                             for i, r in enumerate(found[:5], 1)) or "No results."
+
+        prompt = (f"Company: {company}\nComplaint category: {inp.profile.category}\n"
+                  f"Searches already run: {baseline}\n"
+                  f"Titles found so far: {[r.title[:80] for r in raw[:8]]}\n"
+                  "Propose and run only the extra searches that would add something.")
+        candidates = [f"{company} grievance redressal officer", f"{company} terms of use"]
+        try:
+            ctx.llm.complete_with_tools(
+                task="policy_research_plan", system=_PLAN_SYSTEM, prompt=prompt, tools=[_SEARCH_TOOL], handler=handler,
+                schema=ResearchPlan, max_tool_calls=cfg.policy_max_extra_searches,
+                context={"candidate_queries": candidates})
+        except (ProviderError, NotImplementedError, RuntimeError) as exc:
+            warnings.append(f"Extra research planning was skipped: {getattr(exc, 'message', None) or type(exc).__name__}")
+        return executed
 
     def run(self, inp: PolicyAgentInput, ctx: AgentContext) -> PolicyResearch:
         company = inp.profile.company or ""
@@ -66,6 +126,7 @@ class PolicyResearchAgent(BaseAgent[PolicyAgentInput, PolicyResearch]):
         if failures and len(failures) == len(queries):
             # Every search failed: say so. Never answer from mock data or from memory in real mode.
             raise failures[-1]
+        queries = queries + self._extra_searches(inp, ctx, company, queries, raw, warnings)
         results, notes = sourcing.prepare(
             raw, company, official=sourcing.csv_domains(cfg.search_official_domains),
             preferred=sourcing.csv_domains(cfg.search_preferred_domains),

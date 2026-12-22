@@ -114,7 +114,8 @@ def test_make_briefing_never_raises():
 
 def test_briefing_usage_is_recorded_without_adding_an_agent_row(client, auth, complaint):
     inv = _run(client, auth, complaint["id"])
-    assert [e["agent_name"] for e in inv["executions"]] == [
-        "intake", "evidence", "policy", "rights", "eligibility", "drafting"]
+    names = [e["agent_name"] for e in inv["executions"]]
+    assert names[0] == "intake" and names[-2:] == ["eligibility", "drafting"] and sorted(names[1:4]) == ["evidence", "policy", "rights"]
+    assert len(names) == 6  # no row for the supervisor briefing
     u = inv["final_result"]["validation"]["briefing_usage"]
     assert u["llm_calls"] == 1 and u["input_tokens"] == 0  # mock: a call is counted, tokens are never invented

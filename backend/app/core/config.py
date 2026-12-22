@@ -89,6 +89,9 @@ class Settings(BaseSettings):
 
     # LLM call behaviour (applies to every real LLM provider)
     llm_temperature: float = 0.1            # OpenAI-compatible providers (Qwen) only; not sent to Claude
+    # Let the model propose extra web searches for the policy agent (bounded; results are still source-classified and grounded).
+    policy_agent_tools: bool = False
+    policy_max_extra_searches: int = 3
     llm_max_tokens: int = 4096              # output cap per call; a truncated answer is an error, never accepted
     llm_timeout_seconds: float = 90.0
     llm_max_retries: int = 3                # SDK-level retries for 429 / 5xx / connection errors (honours Retry-After)

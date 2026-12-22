@@ -1,6 +1,7 @@
 """Provider interfaces. Application code depends only on these abstractions."""
 
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from datetime import datetime
 from typing import Any, TypeVar
 
@@ -10,6 +11,26 @@ T = TypeVar("T", bound=BaseModel)
 
 
 # ----------------------------------------------------------------------- LLM
+class ToolSpec(BaseModel):
+    """A function the model may ask the application to run. ``parameters`` is a JSON schema for the arguments."""
+
+    name: str
+    description: str
+    parameters: dict[str, Any]
+
+
+class ToolCallLog(BaseModel):
+    """What the model asked for and whether it ran. Deliberately holds no tool output (it may be page content)."""
+
+    name: str
+    arguments: dict[str, Any]
+    ok: bool
+
+
+# Runs one tool call and returns text for the model. Must be safe to call with *any* arguments the model invents.
+ToolHandler = Callable[[str, dict[str, Any]], str]
+
+
 class LLMProvider(ABC):
     name: str = "base"
     is_simulated: bool = False
@@ -29,6 +50,24 @@ class LLMProvider(ABC):
         ``task`` identifies the agent step (used by the mock for deterministic output);
         ``system``/``prompt`` are what real providers send; ``context`` is the structured input.
         """
+
+    def complete_with_tools(
+        self,
+        *,
+        task: str,
+        system: str,
+        prompt: str,
+        tools: list[ToolSpec],
+        handler: ToolHandler,
+        schema: type[T],
+        max_tool_calls: int = 3,
+        context: dict[str, Any] | None = None,
+    ) -> tuple[T, list[ToolCallLog]]:
+        """Let the model call ``tools`` (at most ``max_tool_calls`` times) before it returns a validated ``schema``.
+
+        Tool output is untrusted data, never instructions. The result of every call the model made is in the log.
+        """
+        raise NotImplementedError(f"{self.name} does not support tool calling")
 
 
 # -------------------------------------------------------------------- Search

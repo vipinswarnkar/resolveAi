@@ -75,6 +75,23 @@ def update_investigation(investigation_id, **fields: Any) -> None:
             setattr(inv, k, v)
 
 
+def cancel_requested(investigation_id) -> bool:
+    with session_scope() as db:
+        inv = db.get(Investigation, _uuid(investigation_id))
+        return bool(inv and inv.cancel_requested_at is not None)
+
+
+def close_dangling_executions(investigation_id, reason: str) -> int:
+    """Mark executions left 'running' by a crashed process as failed, so a resumed run does not show them as live."""
+    n = 0
+    with session_scope() as db:
+        for ex in db.scalars(select(AgentExecution).where(
+                AgentExecution.investigation_id == _uuid(investigation_id), AgentExecution.status == "running")):
+            ex.status, ex.error_message, ex.completed_at = "failed", reason, datetime.now(timezone.utc)
+            n += 1
+    return n
+
+
 def set_complaint_status(complaint_id, status: str, event: tuple[str, str] | None = None) -> None:
     with session_scope() as db:
         c = db.get(Complaint, _uuid(complaint_id))
@@ -113,7 +130,7 @@ def recover_interrupted(stale_after_seconds: int | None = None) -> int:
     Paused runs (needs_info / awaiting_approval) are untouched; their state is checkpointed.
     Returns the number of investigations marked failed.
     """
-    message = "The investigation was interrupted by a server restart. Start it again to continue."
+    message = "The investigation was interrupted by a server restart. Resume it to continue from where it stopped."
     cutoff = None
     if stale_after_seconds is not None:
         cutoff = datetime.now(timezone.utc) - timedelta(seconds=stale_after_seconds)

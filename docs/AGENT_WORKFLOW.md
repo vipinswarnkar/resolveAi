@@ -97,8 +97,10 @@ call**; pause events are recorded by the runner instead.
   result, an `agent_degraded` event is recorded, and the run continues. The supervisor's validation then reports the
   gap (for example "no policy found") instead of hiding it.
 * **Critical agent exhausted**: `workflow_status = "failed"`, `error_message` is stored, `workflow_failed` is emitted.
-  The user can press *Try again*, which starts a **new** investigation (it does not resume the failed one). Starting while
-  one is `pending` or `running` is rejected with 409; starting while one is paused cancels the paused run.
+  The user can press *Resume* (`POST .../investigation/resume`), which re-runs only the failed agent from the saved
+  checkpoint without repeating earlier agents (up to `MAX_RESUMES = 5` times), or *Try again*, which starts a **new**
+  investigation. Starting while one is `pending` or `running` is rejected with 409; starting while one is paused
+  cancels the paused run.
 * **Draft fails validation**: the supervisor regenerates up to `MAX_REGENERATIONS = 2` times
   (`supervisor_regenerating`), then pauses with the failing draft clearly marked; it still cannot be approved.
 * **Process restarts.** With `TASK_RUNNER=background` (default) or `inline` the graph runs inside the API process, so a
@@ -114,6 +116,31 @@ call**; pause events are recorded by the runner instead.
   answers 502 rather than leaving it `pending`. Both behaviours are tested; the worker-crash case was also reproduced
   against a real Redis and worker (see `DOCKER_VALIDATION.md`).
 * Recursion is capped (`recursion_limit = 80`) so a routing bug cannot loop forever.
+
+## State, checkpoints and resume
+
+## Parallel execution, cancellation, validation and tool calling
+
+* **Parallel research.** After intake the supervisor fans out to `evidence`, `policy` and `rights` at once
+  (`route_many`, a conditional edge returning several node names; LangGraph runs them in one superstep). They write
+  disjoint state fields, and the reducers (`append_or_reset`, `last_status`, `operator.add`) make concurrent writes safe.
+  `rights` no longer needs the policy result. A test proves real overlap from execution timestamps. A failure in one
+  branch does not discard the others.
+* **Cancellation** (`POST .../investigation/cancel`). A paused run (`needs_info`, `awaiting_approval`) is cancelled
+  immediately. A running run records `cancel_requested_at` and stops **cooperatively** at the next supervisor boundary
+  or agent retry; an agent call already in flight is not interrupted. The complaint returns to `draft`.
+* **Resume.** `continue` (graph invoked with no input, after a crash) and `retry` (a failed critical agent is re-queued
+  through `update_state(as_node="supervisor")` with its attempt counter reset). Dangling `agent_executions` rows from the
+  interrupted run are closed first.
+* **State validation** (`workflows/validation.py`). The supervisor validates the state before each routing decision
+  (ids, facts, result models, draft, attempt range); an invalid or corrupted checkpoint fails the run with a readable
+  message instead of routing on bad data. Resume replies from the human checkpoints are validated too.
+* **Tool calling.** `LLMProvider.complete_with_tools` is implemented for Claude (Messages API tool use) and Qwen
+  (OpenAI function calling) with a budgeted loop and a forced final `submit_result`. The policy agent can use it to
+  choose a few extra search queries (`POLICY_AGENT_TOOLS=true`, off by default; `POLICY_MAX_EXTRA_SEARCHES`).
+  The model only picks queries: results go through the same source classification and verbatim-excerpt grounding as
+  every other search, tool output is treated as untrusted, and a failure is a warning, never fatal.
+  Not exercised against a live model.
 
 ## State, checkpoints and resume
 
@@ -136,7 +163,7 @@ that simulate progress**. Event types:
 
 `workflow_started`, `workflow_resumed`, `supervisor_routed`, `agent_started`, `agent_completed`, `agent_retrying`, `agent_failed`,
 `agent_degraded`, `supervisor_regenerating`, `validation_completed`, `workflow_paused`, `workflow_completed`,
-`workflow_failed`, `workflow_cancelled` (a paused run superseded by a new investigation).
+`workflow_failed`, `cancel_requested`, `workflow_cancelled` (user cancel, or a paused run superseded by a new investigation).
 
 ## Draft types
 

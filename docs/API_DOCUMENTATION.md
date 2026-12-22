@@ -90,6 +90,8 @@ rejected otherwise.
 | POST | `/api/v1/complaints/{complaint_id}/investigate` | Bearer JWT | - | 202 InvestigationOut | Start the multi-agent investigation |
 | GET | `/api/v1/complaints/{complaint_id}/investigation` | Bearer JWT | - | 200 InvestigationOut | Latest investigation with agent results, executions and sources |
 | GET | `/api/v1/complaints/{complaint_id}/investigation/events` | Bearer JWT | - | 200 EventsOut | Real workflow events (poll with ?after=<last_event_id>) (query: after) |
+| POST | `/api/v1/complaints/{complaint_id}/investigation/cancel` | Bearer JWT | - | 202 InvestigationOut | Cancel the investigation (paused runs end now; running ones stop at the next step) |
+| POST | `/api/v1/complaints/{complaint_id}/investigation/resume` | Bearer JWT | - | 202 InvestigationOut | Resume a failed investigation from its last checkpoint |
 | POST | `/api/v1/complaints/{complaint_id}/investigation/answers` | Bearer JWT | AnswersRequest | 200 InvestigationOut | Provide missing information and resume the investigation |
 | POST | `/api/v1/complaints/{complaint_id}/draft` | Bearer JWT | DraftGenerateRequest | 201 DraftOut | Generate (or regenerate) a draft as a new version |
 | GET | `/api/v1/complaints/{complaint_id}/draft` | Bearer JWT | - | 200 DraftOut | Latest draft version |

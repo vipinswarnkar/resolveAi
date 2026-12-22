@@ -15,6 +15,7 @@ from app.core.context import bind
 from app.observability.tracing import trace_metadata
 from app.workflows import recorder
 from app.workflows.checkpointer import get_graph
+from app.workflows.state import RESET
 
 logger = logging.getLogger("resolveai.runner")
 _executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="workflow")
@@ -40,10 +41,18 @@ def _execute(inv: str, command: dict[str, Any]) -> None:
     started = time.monotonic()
     try:
         graph = get_graph()
-        if command["kind"] == "start":
+        kind = command["kind"]
+        if kind == "start":
             graph.invoke(command["state"], cfg)
-        else:
+        elif kind == "resume":  # answer an interrupt (missing information / approval)
             graph.invoke(Command(resume=command["value"]), cfg)
+        elif kind == "continue":  # a crashed run: pick up from the last checkpoint
+            graph.invoke(None, cfg)
+        elif kind == "retry":  # a run that ended in failure: forget the failure and run the failed agent(s) again
+            _prepare_retry(graph, cfg)
+            graph.invoke(None, cfg)
+        else:
+            raise ValueError(f"unknown workflow command '{kind}'")
         _after_run(graph, inv, cfg)
         logger.info("workflow_run_finished kind=%s ms=%d", command["kind"], int((time.monotonic() - started) * 1000))
     except Exception as exc:  # noqa: BLE001 - never leave an investigation stuck in 'running'
@@ -59,6 +68,41 @@ def _execute(inv: str, command: dict[str, Any]) -> None:
                                               ("investigation_failed", "Investigation failed; you can retry"))
         except Exception:  # noqa: BLE001
             logger.warning("could_not_reset_complaint_status investigation=%s", inv)
+
+
+def resume_kind(investigation_id) -> str | None:
+    """How a *failed* investigation can be continued from its checkpoint: ``continue``, ``retry``, or None (cannot)."""
+    cfg = _config(investigation_id)
+    try:
+        snap = get_graph().get_state(cfg)
+    except Exception:  # noqa: BLE001 - no checkpoint store, or an unreadable one: not resumable
+        return None
+    if not snap or not snap.values:
+        return None
+    if snap.next:
+        return "continue"
+    # The graph ended: resumable only if a critical agent failed (nothing else makes a finished run worth retrying).
+    from app.agents.supervisor import PIPELINE
+
+    fields = dict(PIPELINE)
+    failed = [a for a in snap.values.get("failed_agents", []) if a in fields and snap.values.get(fields[a]) is None]
+    return "retry" if failed and snap.values.get("workflow_status") == "failed" else None
+
+
+def _prepare_retry(graph, cfg: dict[str, Any]) -> None:
+    from app.agents.supervisor import PIPELINE, SupervisorAgent
+
+    vals = graph.get_state(cfg).values
+    fields = dict(PIPELINE)
+    failed = [a for a in vals.get("failed_agents", []) if a in fields and vals.get(fields[a]) is None]
+    kept = [a for a in vals.get("failed_agents", []) if a not in failed]  # degraded agents stay recorded
+    reset_attempts = {a: 0 for a in failed}
+    merged = {**vals, "workflow_status": "running", "attempts": {**vals.get("attempts", {}), **reset_attempts},
+              "failed_agents": kept}
+    nxt = "+".join(SupervisorAgent.route_many(merged))
+    # Written *as the supervisor*, so the conditional edge after it decides what runs next.
+    graph.update_state(cfg, {"workflow_status": "running", "attempts": reset_attempts, "next": nxt,
+                             "failed_agents": [RESET, *kept], "errors": [RESET]}, as_node="supervisor")
 
 
 def _after_run(graph, inv: str, cfg: dict[str, Any]) -> None:
@@ -109,7 +153,7 @@ def dispatch(investigation_id: uuid.UUID, command: dict[str, Any]) -> None:
             msg = "The background queue is unavailable. Please try again shortly."
             recorder.update_investigation(inv, workflow_status="failed", current_agent=None, error_message=msg)
             recorder.emit(inv, "workflow_failed", msg)
-            snap_cid = command.get("state", {}).get("complaint_id")
+            snap_cid = command.get("state", {}).get("complaint_id") or command.get("complaint_id")
             if snap_cid:
                 recorder.set_complaint_status(snap_cid, ComplaintStatus.DRAFT.value,
                                               ("investigation_failed", "Queue unavailable; you can retry"))

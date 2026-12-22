@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import JSON, DateTime, Float, ForeignKey, Integer, String, Text, Uuid
+from sqlalchemy import JSON, DateTime, Float, ForeignKey, Index, Integer, String, Text, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, Timestamps, UUIDPk, utcnow
@@ -10,6 +10,10 @@ from app.models.enums import WorkflowStatus
 
 class Investigation(UUIDPk, Timestamps, Base):
     __tablename__ = "investigations"
+    __table_args__ = (
+        Index("ix_investigations_complaint_created", "complaint_id", "created_at"),  # "latest investigation of a complaint"
+        Index("ix_investigations_status_updated", "workflow_status", "updated_at"),  # stale-run recovery scan
+    )
 
     complaint_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("complaints.id", ondelete="CASCADE"), index=True, nullable=False
@@ -28,6 +32,9 @@ class Investigation(UUIDPk, Timestamps, Base):
     missing_information: Mapped[list | None] = mapped_column(JSON)
     user_answers: Mapped[dict | None] = mapped_column(JSON)
     error_message: Mapped[str | None] = mapped_column(Text)
+    # Cooperative cancellation: set by the API, honoured by the workflow at its next step boundary.
+    cancel_requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    resume_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
 
     complaint = relationship("Complaint", back_populates="investigations")
     sources = relationship(
@@ -63,6 +70,10 @@ class ResearchSource(UUIDPk, Base):
 
 class AgentExecution(UUIDPk, Base):
     __tablename__ = "agent_executions"
+    __table_args__ = (
+        Index("ix_agent_executions_inv_started", "investigation_id", "started_at"),
+        Index("ix_agent_executions_started", "started_at"),  # admin "recent executions"
+    )
 
     investigation_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("investigations.id", ondelete="CASCADE"), index=True, nullable=False
@@ -92,6 +103,7 @@ class InvestigationEvent(Base):
     """Append-only workflow event log. The frontend polls this; nothing is simulated client-side."""
 
     __tablename__ = "investigation_events"
+    __table_args__ = (Index("ix_investigation_events_inv_id", "investigation_id", "id"),)  # poll with ?after=<id>
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     investigation_id: Mapped[uuid.UUID] = mapped_column(

@@ -11,7 +11,10 @@ from app.models.enums import ComplaintStatus
 
 class Complaint(UUIDPk, Timestamps, Base):
     __tablename__ = "complaints"
-    __table_args__ = (Index("ix_complaints_user_status", "user_id", "status"),)
+    __table_args__ = (
+        Index("ix_complaints_user_status", "user_id", "status"),
+        Index("ix_complaints_user_updated", "user_id", "updated_at"),  # default list order
+    )
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
@@ -69,6 +72,7 @@ class Complaint(UUIDPk, Timestamps, Base):
 
 class ComplaintEvent(UUIDPk, Base):
     __tablename__ = "complaint_events"
+    __table_args__ = (Index("ix_complaint_events_complaint_created", "complaint_id", "created_at"),)
 
     complaint_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("complaints.id", ondelete="CASCADE"), index=True, nullable=False
@@ -83,6 +87,7 @@ class ComplaintEvent(UUIDPk, Base):
 
 class FollowUp(UUIDPk, Base):
     __tablename__ = "follow_ups"
+    __table_args__ = (Index("ix_follow_ups_open_due", "completed", "due_date"),)  # reminder scan
 
     complaint_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("complaints.id", ondelete="CASCADE"), index=True, nullable=False

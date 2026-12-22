@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text, Uuid
+from sqlalchemy import JSON, DateTime, ForeignKey, Index, Integer, String, Text, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from app.db.base import Base, UUIDPk, utcnow
@@ -10,6 +10,7 @@ from app.models.enums import EvidenceCategory, ExtractionStatus
 
 class Evidence(UUIDPk, Base):
     __tablename__ = "evidence"
+    __table_args__ = (Index("ix_evidence_extraction_status", "extraction_status"),)  # stuck-extraction recovery
 
     complaint_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("complaints.id", ondelete="CASCADE"), index=True, nullable=False

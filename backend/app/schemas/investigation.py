@@ -56,6 +56,8 @@ class InvestigationOut(BaseModel):
     final_result: dict[str, Any] | None
     missing_information: list[dict[str, Any]] | None
     error_message: str | None
+    cancel_requested_at: datetime | None = None
+    resume_count: int = 0
     executions: list[AgentExecutionOut] = []
     sources: list[ResearchSourceOut] = []
     created_at: datetime

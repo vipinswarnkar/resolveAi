@@ -15,9 +15,11 @@ from app.services.drafts import DraftService
 from app.services.events import record_event
 from app.workflows import inputs, recorder
 from app.workflows.context import build_agent_context
-from app.workflows.runner import dispatch
+from app.workflows.runner import dispatch, resume_kind
 
 logger = logging.getLogger("resolveai.investigation")
+
+MAX_RESUMES = 5  # a run that keeps failing is not made better by pressing the button again and again
 
 ANSWER_FIELDS = {"transaction_amount", "transaction_date", "desired_resolution", "order_reference",
                  "product_or_service", "prior_contact_date", "prior_contact_summary", "description"}
@@ -75,6 +77,60 @@ class InvestigationService:
         }
         recorder.emit(inv.id, "workflow_started", "Investigation started", "supervisor")
         dispatch(inv.id, {"kind": "start", "state": state})
+        self.db.refresh(inv)
+        return inv
+
+    # ------------------------------------------------------------ cancellation
+    def cancel(self, user: User, complaint_id: uuid.UUID) -> Investigation:
+        """Stop an investigation. A paused run ends at once; a running one stops at its next step boundary."""
+        inv = self.latest(user, complaint_id)
+        c = ComplaintService(self.db).get(user, complaint_id)
+        status_now = inv.workflow_status
+        if status_now in ("completed", "failed", "cancelled"):
+            raise WorkflowStateError(f"The investigation is already {status_now}")
+        now = datetime.now(timezone.utc)
+        inv.cancel_requested_at = now
+        paused = status_now in ("needs_info", "awaiting_approval")
+        last = inv.updated_at if inv.updated_at.tzinfo else inv.updated_at.replace(tzinfo=timezone.utc)
+        orphaned = (get_settings().task_runner == "celery"
+                    and (now - last).total_seconds() > get_settings().celery_stale_run_seconds)
+        if paused or orphaned:
+            # Nothing is executing (it is waiting for the user, or its worker is gone), so finish the cancellation here.
+            inv.workflow_status, inv.current_agent = "cancelled", None
+            c.status = ComplaintStatus.DRAFT.value
+            record_event(self.db, c.id, "investigation_cancelled", "You cancelled the investigation")
+            self.db.add(InvestigationEvent(investigation_id=inv.id, event_type="workflow_cancelled",
+                                           message="Investigation cancelled at your request"))
+        else:
+            self.db.add(InvestigationEvent(
+                investigation_id=inv.id, event_type="cancel_requested",
+                message="Cancellation requested. The investigation stops after the step that is running now."))
+        self.db.commit()
+        self.db.refresh(inv)
+        return inv
+
+    # ------------------------------------------------------------- resumption
+    def resume(self, user: User, complaint_id: uuid.UUID) -> Investigation:
+        """Continue a failed investigation from its last checkpoint instead of starting over."""
+        inv = self.latest(user, complaint_id)
+        if inv.workflow_status != "failed":
+            raise WorkflowStateError("Only a failed investigation can be resumed")
+        if inv.resume_count >= MAX_RESUMES:
+            raise ConflictError("This investigation has been resumed too many times. Start a new one.")
+        build_agent_context()  # real mode with a missing credential fails here, before anything is changed
+        kind = resume_kind(inv.id)
+        if kind is None:
+            raise WorkflowStateError("There is no saved progress to continue from. Start a new investigation.")
+        c = ComplaintService(self.db).get(user, complaint_id)
+        recorder.close_dangling_executions(inv.id, "Interrupted before it finished")
+        self.db.refresh(inv)
+        inv.workflow_status, inv.error_message, inv.cancel_requested_at = "pending", None, None
+        inv.resume_count += 1
+        c.status = ComplaintStatus.INVESTIGATING.value
+        record_event(self.db, c.id, "investigation_resumed", "Investigation resumed from its last checkpoint")
+        self.db.commit()
+        recorder.emit(inv.id, "workflow_resumed", "Resuming from the last checkpoint", "supervisor", {"mode": kind})
+        dispatch(inv.id, {"kind": kind, "complaint_id": str(c.id)})
         self.db.refresh(inv)
         return inv
 

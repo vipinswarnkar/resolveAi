@@ -41,6 +41,18 @@ def investigation_events(
     )
 
 
+@router.post("/investigation/cancel", response_model=InvestigationOut, status_code=status.HTTP_202_ACCEPTED,
+             summary="Cancel the investigation (paused runs end now; running ones stop at the next step)")
+def cancel_investigation(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession) -> InvestigationOut:
+    return InvestigationOut.model_validate(InvestigationService(db).cancel(user, complaint_id))
+
+
+@router.post("/investigation/resume", response_model=InvestigationOut, status_code=status.HTTP_202_ACCEPTED,
+             summary="Resume a failed investigation from its last checkpoint")
+def resume_investigation(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession) -> InvestigationOut:
+    return InvestigationOut.model_validate(InvestigationService(db).resume(user, complaint_id))
+
+
 @router.post("/investigation/answers", response_model=InvestigationOut,
              summary="Provide missing information and resume the investigation")
 def answer_questions(complaint_id: uuid.UUID, data: AnswersRequest, user: CurrentUser,

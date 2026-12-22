@@ -50,6 +50,7 @@ from app.models.enums import ComplaintStatus
 from app.workflows import inputs, recorder
 from app.workflows.context import build_agent_context
 from app.workflows.state import WorkflowState
+from app.workflows.validation import check_approval_reply, check_info_reply, check_state
 
 logger = logging.getLogger("resolveai.workflow")
 RETRY_DELAY_SECONDS = 0.5  # multiplied by attempt number; tests set this to 0
@@ -132,6 +133,8 @@ def agent_node(spec: Spec) -> Callable[[WorkflowState], dict[str, Any]]:
                     _observe(agent.name, "failed", t0, attempt)
                     if getattr(exc, "retryable", True) is False:
                         break  # e.g. a rejected API key: three identical attempts only add noise and cost
+                    if recorder.cancel_requested(inv):
+                        break  # do not spend more provider calls on a run the user has cancelled
                     if attempt < MAX_AGENT_ATTEMPTS:
                         recorder.emit(inv, "agent_retrying",
                                       f"{agent.title} failed ({last_error}); retrying", agent.name,
@@ -141,6 +144,9 @@ def agent_node(spec: Spec) -> Callable[[WorkflowState], dict[str, Any]]:
         # Retries exhausted (or the error was not retryable).
         log = {"agent": agent.name, "status": "failed", "attempt": used,
                "at": _now(), "summary": last_error}
+        if recorder.cancel_requested(inv):
+            # The user cancelled while this agent was failing: record the attempt and let the supervisor end the run.
+            return {"attempts": {agent.name: used}, "execution_logs": [log]}
         fb = agent.fallback(last_error)
         if fb is not None and not agent.critical:
             out = fb.model_dump(mode="json")
@@ -308,7 +314,9 @@ SPECS: dict[str, Spec] = {
         _persist_policy),
     "rights": Spec(
         ConsumerRightsAgent(), "consumer_rights_findings",
-        lambda s: RightsAgentInput(profile=_profile(s), policy=PolicyResearch.model_validate(s["policy_findings"])),
+        lambda s: RightsAgentInput(
+            profile=_profile(s),
+            policy=PolicyResearch.model_validate(s["policy_findings"]) if s.get("policy_findings") else None),
         lambda s: f"category {s['intake_profile']['category']}",
         lambda o: f"{_count(o, 'findings')} potentially relevant provision(s), all pending verification",
         _persist_rights),
@@ -333,10 +341,32 @@ SPECS: dict[str, Spec] = {
 
 # ------------------------------------------------------------------- control nodes
 def supervisor_node(state: WorkflowState) -> dict[str, Any]:
-    nxt = SupervisorAgent.route(dict(state))
-    recorder.emit(state["investigation_id"], "supervisor_routed", f"Supervisor routed to: {nxt}",
-                  "supervisor", {"next": nxt})
-    return {"next": nxt}
+    inv = state["investigation_id"]
+    # 1. A checkpoint (or a code change) can leave malformed values behind: fail clearly instead of crashing later.
+    problems = check_state(dict(state))
+    if problems:
+        msg = "The saved investigation state is not valid (" + "; ".join(problems[:3]) + "). Start a new investigation."
+        recorder.emit(inv, "state_invalid", msg, "supervisor", {"problems": problems})
+        return {"next": "finalize", "workflow_status": "failed", "errors": [msg]}
+    # 2. Cancellation is cooperative: honoured here, between steps, never in the middle of an agent.
+    if recorder.cancel_requested(inv):
+        recorder.emit(inv, "supervisor_routed", "Supervisor routed to: cancelled", "supervisor", {"next": "cancelled"})
+        return {"next": "cancelled"}
+    # 3. Independent research agents run in parallel; everything else is one step at a time.
+    names = SupervisorAgent.route_many(dict(state))
+    label = ", ".join(names) + (" (in parallel)" if len(names) > 1 else "")
+    recorder.emit(inv, "supervisor_routed", f"Supervisor routed to: {label}", "supervisor",
+                  {"next": names[0] if len(names) == 1 else names})
+    return {"next": "+".join(names)}
+
+
+def cancelled_node(state: WorkflowState) -> dict[str, Any]:
+    inv = state["investigation_id"]
+    recorder.update_investigation(inv, workflow_status="cancelled", current_agent=None)
+    recorder.set_complaint_status(state["complaint_id"], ComplaintStatus.DRAFT.value,
+                                  ("investigation_cancelled", "You cancelled the investigation"))
+    recorder.emit(inv, "workflow_cancelled", "Investigation cancelled at your request", "supervisor")
+    return {"workflow_status": "cancelled"}
 
 
 def validate_node(state: WorkflowState) -> dict[str, Any]:
@@ -365,6 +395,8 @@ def validate_node(state: WorkflowState) -> dict[str, Any]:
 def await_info_node(state: WorkflowState) -> dict[str, Any]:
     missing = SupervisorAgent.blocking_missing(dict(state))
     reply = interrupt({"type": "missing_information", "items": missing})
+    if (bad := check_info_reply(reply)):
+        raise ValueError("invalid resume value: " + "; ".join(bad))
     return {
         "facts": reply["facts"], "user_answers": {**state.get("user_answers", {}), **reply.get("answers", {})},
         "intake_profile": None, "missing_information": [], "workflow_status": "running",
@@ -375,6 +407,8 @@ def await_approval_node(state: WorkflowState) -> dict[str, Any]:
     d = state.get("complaint_draft") or {}
     reply = interrupt({"type": "approval", "draft_id": d.get("draft_id"),
                        "validation": state.get("validation_result")})
+    if (bad := check_approval_reply(reply)):
+        raise ValueError("invalid resume value: " + "; ".join(bad))
     return {"human_approval": {"approved": True, **reply}, "workflow_status": "approved"}
 
 
