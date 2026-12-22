@@ -1,60 +1,126 @@
+# ResolveAI full stack.  docker compose up --build
+#
+#   frontend (nginx, :5173) --/api--> backend (FastAPI, :8000) --> db (PostgreSQL)
+#                                        |                     \-> redis -> worker (Celery) --> db
+#                                        \-> qdrant (only used when MOCK_MODE=false)
+#
+# Data services (db, redis, qdrant) are bound to 127.0.0.1 for local debugging and are NOT reachable from other
+# machines. On a server, remove those host port mappings entirely. See docs/DEPLOYMENT.md.
+name: resolveai
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+x-app-env: &app-env
+  # Everything below can be overridden from .env (compose substitutes ${VAR:-default}).
+  DATABASE_URL: postgresql+psycopg://resolveai:${POSTGRES_PASSWORD:-resolveai-dev-only}@db:5432/resolveai
+  REDIS_URL: redis://redis:6379/0
+  QDRANT_URL: http://qdrant:6333
+  STORAGE_DIR: /data/storage
+  # Investigations run in the Celery worker, and their checkpoints live in PostgreSQL so that the backend and the
+  # worker (separate containers) share them and they survive restarts of either.
+  TASK_RUNNER: celery
+  CHECKPOINT_BACKEND: postgres
+
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: resolveai
-      POSTGRES_PASSWORD: resolveai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-resolveai-dev-only}
       POSTGRES_DB: resolveai
-    ports: ["5432:5432"]
+    ports: ["127.0.0.1:5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U resolveai"]
+      test: ["CMD-SHELL", "pg_isready -U resolveai -d resolveai"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 12
+      start_period: 10s
+    stop_grace_period: 30s
+    logging: *logging
 
   redis:
     image: redis:7-alpine
-    ports: ["6379:6379"]
+    restart: unless-stopped
+    # AOF so queued work survives a restart of the container.
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging: *logging
 
   qdrant:
-    image: qdrant/qdrant:latest
-    ports: ["6333:6333"]
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    ports: ["127.0.0.1:6333:6333"]
     volumes: [qdrantdata:/qdrant/storage]
+    healthcheck:
+      # The image has no curl/wget; a TCP connect from bash is enough to show the listener is up.
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    logging: *logging
 
   backend:
     build: ./backend
-    env_file: [.env]
-    environment:
-      DATABASE_URL: postgresql+psycopg://resolveai:resolveai@db:5432/resolveai
-      REDIS_URL: redis://redis:6379/0
-      QDRANT_URL: http://qdrant:6333
-      STORAGE_DIR: /data/storage
-      CHECKPOINT_SQLITE_PATH: /data/storage/checkpoints.sqlite
-      # Trust X-Forwarded-For only from private (Docker network) peers, i.e. the nginx frontend container.
-      # Without this every user appears to come from nginx's address and shares one rate-limit bucket.
-      # Do not publish port 8000 on a public interface in production: a direct caller could spoof the header.
-      FORWARDED_ALLOW_IPS: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: .env
+        required: false
     depends_on:
       db: { condition: service_healthy }
-      redis: { condition: service_started }
-    ports: ["8000:8000"]
+      redis: { condition: service_healthy }
+    ports: ["127.0.0.1:8000:8000"]
     volumes: [appdata:/data]
-    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    # Migrations run before the API starts. Start one backend replica at a time (see docs/DEPLOYMENT.md).
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,urllib.request as u; sys.exit(0 if u.urlopen('http://127.0.0.1:8000/health/ready', timeout=4).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 40s
+    stop_grace_period: 30s
+    logging: *logging
+    environment:
+      <<: *app-env
+      # Trust X-Forwarded-For only from private (Docker network) peers, i.e. the nginx frontend container.
+      # Without this every user appears to come from nginx's address and shares one rate-limit bucket.
+      FORWARDED_ALLOW_IPS: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
 
   worker:
     build: ./backend
-    env_file: [.env]
-    environment:
-      DATABASE_URL: postgresql+psycopg://resolveai:resolveai@db:5432/resolveai
-      REDIS_URL: redis://redis:6379/0
-      STORAGE_DIR: /data/storage
-      CHECKPOINT_SQLITE_PATH: /data/storage/checkpoints.sqlite
-      TASK_RUNNER: celery
-    depends_on: [backend, redis]
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    environment: *app-env
+    depends_on:
+      # backend healthy => migrations have been applied and the database is reachable.
+      backend: { condition: service_healthy }
+      redis: { condition: service_healthy }
     volumes: [appdata:/data]
-    command: celery -A app.workflows.tasks.celery_app worker --loglevel=INFO
-    profiles: ["celery"]
+    command: ["sh", "-c", "exec celery -A app.workflows.tasks.celery_app worker --loglevel=INFO --concurrency=2"]
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.workflows.tasks.celery_app inspect ping -d celery@$$HOSTNAME -t 5"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Celery performs a warm shutdown on SIGTERM: it finishes the current task, so allow time.
+    stop_grace_period: 120s
+    logging: *logging
 
   frontend:
     build:
@@ -62,10 +128,20 @@ services:
       args:
         # Empty = same-origin: nginx in the frontend image proxies /api to the backend service.
         VITE_API_BASE_URL: ""
-    depends_on: [backend]
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }
     ports: ["5173:80"]
+    healthcheck:
+      # Goes through nginx to the backend, so it proves the whole chain.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    logging: *logging
 
 volumes:
   pgdata:
+  redisdata:
   qdrantdata:
   appdata:

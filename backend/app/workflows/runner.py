@@ -8,6 +8,7 @@ from typing import Any
 from langgraph.types import Command
 
 from app.core.config import get_settings
+from app.core.errors import ProviderError
 from app.models.enums import ComplaintStatus
 from app.workflows import recorder
 from app.workflows.checkpointer import get_graph
@@ -80,6 +81,18 @@ def dispatch(investigation_id: uuid.UUID, command: dict[str, Any]) -> None:
         execute(inv, command)
     elif mode == "celery":
         from app.workflows.tasks import run_workflow
-        run_workflow.delay(inv, command)
+
+        try:
+            run_workflow.delay(inv, command)
+        except Exception as exc:  # noqa: BLE001 - broker down: do not leave the run 'pending' forever
+            logger.error("enqueue_failed investigation=%s type=%s", inv, type(exc).__name__)
+            msg = "The background queue is unavailable. Please try again shortly."
+            recorder.update_investigation(inv, workflow_status="failed", current_agent=None, error_message=msg)
+            recorder.emit(inv, "workflow_failed", msg)
+            snap_cid = command.get("state", {}).get("complaint_id")
+            if snap_cid:
+                recorder.set_complaint_status(snap_cid, ComplaintStatus.DRAFT.value,
+                                              ("investigation_failed", "Queue unavailable; you can retry"))
+            raise ProviderError("The background queue is unavailable. Please try again shortly.") from exc
     else:
         _executor.submit(_safe_execute, inv, command)

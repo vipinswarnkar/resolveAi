@@ -2115,7 +2115,7 @@
     "tags": [
      "Health"
     ],
-    "summary": "Liveness and database check",
+    "summary": "Liveness and database check (always HTTP 200; read the body)",
     "operationId": "health_health_get",
     "responses": {
      "200": {
@@ -2126,6 +2126,29 @@
          "additionalProperties": true,
          "type": "object",
          "title": "Response Health Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health/ready": {
+   "get": {
+    "tags": [
+     "Health"
+    ],
+    "summary": "Readiness: HTTP 503 when the database or queue is down",
+    "operationId": "ready_health_ready_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Ready Health Ready Get"
         }
        }
       }

@@ -101,9 +101,12 @@ Conventions:
   `CREATE INDEX CONCURRENTLY`, which waits for every older open transaction. Building it lazily inside a request that
   already holds a database transaction deadlocks against itself, which is how the problem was found. Do not make this lazy.
 * **Interrupted runs are recovered on boot** when the runner is in-process (see `AGENT_WORKFLOW.md`).
-* **Task runners.** `background` (FastAPI background task; default), `inline` (synchronous; tests), `celery`
-  (Redis broker, separate `worker` service). Celery is wired and shipped in `docker-compose.yml` but has **not** been
-  exercised in automated tests.
+* **Task runners.** `background` (FastAPI background task; default for local development), `inline` (synchronous;
+  tests), `celery` (Redis broker, separate `worker` service; **what `docker compose` uses**, together with the
+  PostgreSQL checkpointer so the API and the worker share checkpoints). `GET /health` always answers 200 with a body;
+  `GET /health/ready` answers 503 when the database, or Redis in Celery mode, is down, and is what container health
+  checks use. Celery was exercised outside Docker against a real Redis, worker and PostgreSQL (see
+  `DOCKER_VALIDATION.md`), not yet in automated tests.
 * **Reverse proxy and client IPs.** The rate limiter keys on the client address. Behind nginx every request would
   otherwise appear to come from the proxy and share one bucket, so `docker-compose.yml` sets `FORWARDED_ALLOW_IPS` to the
   private ranges so uvicorn honours `X-Forwarded-For` from the nginx container only. Do not publish the API port on a

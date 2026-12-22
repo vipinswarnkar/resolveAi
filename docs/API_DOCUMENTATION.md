@@ -93,5 +93,6 @@ rejected otherwise.
 | GET | `/api/v1/complaints/{complaint_id}/follow-ups` | Bearer JWT | - | 200 FollowUpOut[] | Follow-up history |
 | PATCH | `/api/v1/complaints/{complaint_id}/follow-ups/{follow_up_id}` | Bearer JWT | FollowUpUpdate | 200 FollowUpOut | Mark a follow-up done / not done |
 | GET | `/api/v1/complaints/{complaint_id}/tracker` | Bearer JWT | - | 200 TrackerOut | Resolution tracker: stage, reference, response and next recommended action |
-| GET | `/health` | public | - | 200 object | Liveness and database check |
+| GET | `/health` | public | - | 200 object | Liveness and database check (always HTTP 200; read the body) |
+| GET | `/health/ready` | public | - | 200 object | Readiness: HTTP 503 when the database or queue is down |
 <!-- END GENERATED -->

@@ -1,0 +1,18 @@
+# Never bake local state, uploads, secrets or virtualenvs into an image.
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+storage/
+*.db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example
+.git/

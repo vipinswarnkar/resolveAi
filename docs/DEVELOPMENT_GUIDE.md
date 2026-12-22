@@ -42,9 +42,13 @@ docker compose up --build     # db, redis, qdrant, backend, worker, frontend (ng
 # App: http://localhost:5173    API docs: http://localhost:8000/docs
 ```
 
-> **Not yet verified.** The Dockerfiles and `docker-compose.yml` were written but could not be built in the environment
-> they were developed in (no Docker daemon). Treat the first `docker compose up --build` as the real test and fix what it
-> finds. The backend container runs `alembic upgrade head` before starting.
+This starts PostgreSQL, Redis, Qdrant, the API, a Celery worker and the nginx frontend, each with a health check and a
+restart policy. Data services listen on `127.0.0.1` only. The API container applies migrations before it starts.
+
+> **Image builds and container health checks are not verified.** `docker compose config` validates the file, and the
+> same wiring (API in Celery mode, a separate worker, Redis, PostgreSQL checkpoints) was run and tested as plain
+> processes, but no image has been built because the development sandbox cannot reach a container registry. Follow the
+> checklist in [DOCKER_VALIDATION.md](DOCKER_VALIDATION.md) on a machine with Docker and fix what it finds.
 
 ## Tests
 

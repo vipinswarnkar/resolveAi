@@ -5,7 +5,7 @@ The frontend reads these rows; nothing about progress is simulated client-side.
 """
 
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from sqlalchemy import select
@@ -99,21 +99,31 @@ def replace_sources(investigation_id, source_type: str, items: list[dict[str, An
             db.add(ResearchSource(investigation_id=_uuid(investigation_id), source_type=source_type, **it))
 
 
-def recover_interrupted() -> int:
+def recover_interrupted(stale_after_seconds: int | None = None) -> int:
     """Fail investigations left 'pending' or 'running' by a process that died mid-run.
 
-    Only meaningful when the workflow runs inside the API process (TASK_RUNNER=background or inline): such a run
-    cannot survive a restart, and without this the row stays 'running' forever, so ``start`` would refuse a retry
-    ("already running"). Paused runs (needs_info / awaiting_approval) are untouched; their state is checkpointed.
+    * ``stale_after_seconds=None`` (in-process runners): the API process owns every run, so after a restart *all*
+      pending/running runs are dead and are failed immediately.
+    * ``stale_after_seconds=N`` (Celery): other workers may be running healthy runs, so only runs with no activity
+      (``updated_at``) for N seconds are failed. Each agent step updates the row, so a live run is never stale.
+
+    Paused runs (needs_info / awaiting_approval) are untouched; their state is checkpointed.
     Returns the number of investigations marked failed.
     """
     message = "The investigation was interrupted by a server restart. Start it again to continue."
+    cutoff = None
+    if stale_after_seconds is not None:
+        cutoff = datetime.now(timezone.utc) - timedelta(seconds=stale_after_seconds)
     count = 0
     with session_scope() as db:
         stuck = db.scalars(
             select(Investigation).where(Investigation.workflow_status.in_(("pending", "running")))
         ).all()
         for inv in stuck:
+            if cutoff is not None:
+                last = inv.updated_at if inv.updated_at.tzinfo else inv.updated_at.replace(tzinfo=timezone.utc)
+                if last > cutoff:
+                    continue
             inv.workflow_status = "failed"
             inv.current_agent = None
             inv.error_message = message

@@ -351,3 +351,61 @@ def test_paused_runs_survive_startup(client, auth, complaint):
     with TestClient(app):
         pass
     assert client.get(f"{API}/complaints/{cid}/investigation", headers=auth).json()["workflow_status"] == "awaiting_approval"
+
+
+def test_celery_recovery_only_fails_stale_runs(client, auth, complaint):
+    """With several workers, a restarting worker must not kill a sibling's live run."""
+    from datetime import datetime, timedelta, timezone
+
+    from app.db.session import session_scope
+    from app.models import Investigation
+    from app.workflows import recorder
+
+    cid = uuid.UUID(complaint["id"])
+    with session_scope() as db:
+        stale = Investigation(complaint_id=cid, workflow_status="running")
+        fresh = Investigation(complaint_id=cid, workflow_status="running")
+        db.add_all([stale, fresh])
+        db.flush()
+        stale.updated_at = datetime.now(timezone.utc) - timedelta(minutes=30)
+        stale_id, fresh_id = stale.id, fresh.id
+
+    assert recorder.recover_interrupted(stale_after_seconds=900) == 1
+    with session_scope() as db:
+        assert db.get(Investigation, stale_id).workflow_status == "failed"
+        assert db.get(Investigation, fresh_id).workflow_status == "running"
+
+
+def test_queue_outage_fails_the_run_cleanly_and_allows_retry(client, auth, complaint, monkeypatch):
+    """If the broker is down at enqueue time the run must not stay 'pending' forever."""
+    from app.core.config import get_settings
+    from app.workflows import tasks
+
+    cid = complaint["id"]
+    monkeypatch.setattr(get_settings(), "task_runner", "celery")
+
+    def boom(*a, **k):
+        raise ConnectionError("redis down")
+
+    monkeypatch.setattr(tasks.run_workflow, "delay", boom)
+    r = client.post(f"{API}/complaints/{cid}/investigate", headers=auth)
+    assert r.status_code == 502 and "queue" in r.json()["error"]["message"].lower()
+
+    inv = client.get(f"{API}/complaints/{cid}/investigation", headers=auth).json()
+    assert inv["workflow_status"] == "failed"
+    assert client.get(f"{API}/complaints/{cid}", headers=auth).json()["status"] == "draft"
+
+    # broker back: the user can retry (inline runner here)
+    monkeypatch.setattr(get_settings(), "task_runner", "inline")
+    assert client.post(f"{API}/complaints/{cid}/investigate", headers=auth).status_code == 202
+
+
+def test_health_reports_queue_state(client, monkeypatch):
+    from app.core.config import get_settings
+
+    assert client.get("/health").json()["queue"] == "not_used"
+    s = get_settings()
+    monkeypatch.setattr(s, "task_runner", "celery")
+    monkeypatch.setattr(s, "redis_url", "redis://127.0.0.1:1/0")  # nothing listens here
+    body = client.get("/health").json()
+    assert body["queue"] == "down" and body["status"] == "degraded"

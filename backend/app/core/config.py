@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     checkpoint_backend: str = "sqlite"  # sqlite | memory | postgres
     checkpoint_sqlite_path: str = "./storage/checkpoints.sqlite"
+    # Celery: a pending/running investigation with no activity for this long is treated as dead (worker lost).
+    celery_stale_run_seconds: int = 900
 
     # Rate limiting
     rate_limit_per_minute: int = 30

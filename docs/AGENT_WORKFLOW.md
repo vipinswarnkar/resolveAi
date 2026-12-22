@@ -107,6 +107,12 @@ call**; pause events are recorded by the runner instead.
   of being blocked by a run that no longer exists. Paused runs are left alone: their state is in the checkpoint. This
   recovery is skipped for `TASK_RUNNER=celery`, where a separate worker owns the run. Run **one** API process with the
   background runner (several would each fail the others' live runs on boot), or use Celery.
+* **Celery.** Tasks are acknowledged when received (at-most-once). Redelivery after a crash would re-execute a run that
+  already partly happened, so it is deliberately off. Instead, each time a worker starts it fails runs with no activity
+  for `CELERY_STALE_RUN_SECONDS` (default 900) -- an agent step updates the row, so a live run is never stale -- and the
+  user presses *Try again*. If the broker is unreachable when a run is started, the run is failed immediately and the API
+  answers 502 rather than leaving it `pending`. Both behaviours are tested; the worker-crash case was also reproduced
+  against a real Redis and worker (see `DOCKER_VALIDATION.md`).
 * Recursion is capped (`recursion_limit = 80`) so a routing bug cannot loop forever.
 
 ## State, checkpoints and resume
