@@ -70,7 +70,7 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-Request-ID"],
-        expose_headers=["X-Request-ID", "Content-Disposition"],
+        expose_headers=["X-Request-ID", "Content-Disposition", "X-Total-Count"],
     )
     app.add_middleware(SecurityMiddleware)  # added last = outermost: request id and headers cover CORS preflights too
     register_error_handlers(app)

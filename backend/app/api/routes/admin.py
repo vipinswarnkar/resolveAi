@@ -6,10 +6,11 @@ Returns metadata and aggregates only. It never returns complaint or document tex
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Response
 from sqlalchemy import func, select
 
 from app.api.deps import AdminUser, DbSession
+from app.api.paging import set_total
 from app.core import audit
 from app.core.config import get_settings
 from app.models import AgentExecution, AuditEvent, Complaint, EmailDelivery, Evidence, Investigation, User
@@ -72,8 +73,18 @@ def overview(admin: AdminUser, db: DbSession) -> AdminOverview:
 
 
 @router.get("/executions", response_model=list[ExecutionRow], summary="Recent agent executions (durations, tokens, cost)")
-def executions(admin: AdminUser, db: DbSession, limit: Annotated[int, Query(ge=1, le=200)] = 50) -> list[ExecutionRow]:
-    rows = db.scalars(select(AgentExecution).order_by(AgentExecution.started_at.desc()).limit(limit))
+def executions(
+    admin: AdminUser, db: DbSession, response: Response,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0, le=1_000_000)] = 0,
+    agent: Annotated[str | None, Query(max_length=30)] = None,
+    status: Annotated[str | None, Query(max_length=20)] = None,
+) -> list[ExecutionRow]:
+    conds = [c for c in (AgentExecution.agent_name == agent if agent else None,
+                         AgentExecution.status == status if status else None) if c is not None]
+    set_total(response, db.scalar(select(func.count()).select_from(AgentExecution).where(*conds)) or 0)
+    rows = db.scalars(select(AgentExecution).where(*conds).order_by(AgentExecution.started_at.desc(), AgentExecution.id)
+                      .offset(offset).limit(limit))
     out = []
     for e in rows:
         dur = int((e.completed_at - e.started_at).total_seconds() * 1000) if e.completed_at else None
@@ -123,8 +134,18 @@ def get_metrics(admin: AdminUser) -> AdminMetrics:
 
 
 @router.get("/audit", response_model=list[AuditRow], summary="Recent audit events across all users")
-def audit_events(admin: AdminUser, db: DbSession, limit: Annotated[int, Query(ge=1, le=200)] = 50) -> list[AuditRow]:
+def audit_events(
+    admin: AdminUser, db: DbSession, response: Response,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0, le=1_000_000)] = 0,
+    event: Annotated[str | None, Query(max_length=60)] = None,
+    outcome: Annotated[str | None, Query(max_length=20)] = None,
+) -> list[AuditRow]:
     audit.record("admin_viewed_audit", user_id=admin.id)
-    rows = db.scalars(select(AuditEvent).order_by(AuditEvent.created_at.desc()).limit(limit))
+    conds = [c for c in (AuditEvent.event == event if event else None,
+                         AuditEvent.outcome == outcome if outcome else None) if c is not None]
+    set_total(response, db.scalar(select(func.count()).select_from(AuditEvent).where(*conds)) or 0)
+    rows = db.scalars(select(AuditEvent).where(*conds).order_by(AuditEvent.created_at.desc(), AuditEvent.id)
+                      .offset(offset).limit(limit))
     return [AuditRow(created_at=r.created_at, event=r.event, outcome=r.outcome,
                      user=str(r.user_id)[:8] if r.user_id else None, ip=r.ip, request_id=r.request_id) for r in rows]

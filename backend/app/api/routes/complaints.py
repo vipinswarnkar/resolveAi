@@ -3,6 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query, Response, status
 
+from app.api.paging import PagingParams, paginate
 from app.api.deps import CurrentUser, DbSession
 from app.models.enums import ComplaintStatus
 from app.schemas.complaint import (
@@ -69,8 +70,12 @@ def delete_complaint(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession) 
 
 @router.get("/{complaint_id}/timeline", response_model=list[ComplaintEventOut],
             summary="Complaint timeline")
-def timeline(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession):
-    return [ComplaintEventOut.model_validate(e) for e in ComplaintService(db).timeline(user, complaint_id)]
+def timeline(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession, paging: PagingParams, response: Response,
+             event_type: Annotated[str | None, Query(max_length=50)] = None):
+    events = ComplaintService(db).timeline(user, complaint_id)
+    if event_type:
+        events = [e for e in events if e.event_type == event_type]
+    return [ComplaintEventOut.model_validate(e) for e in paginate(events, paging, response)]
 
 
 _ = ComplaintStatus  # re-exported for OpenAPI enum documentation

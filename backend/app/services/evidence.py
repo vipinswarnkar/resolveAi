@@ -1,6 +1,6 @@
 import logging
 import uuid
-from pathlib import Path
+from collections.abc import Iterator
 
 from fastapi import UploadFile
 from sqlalchemy.orm import Session
@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.agents.tools import extractors
 from app.core import audit
 from app.core.config import get_settings
-from app.core.errors import FileTooLargeError, NotFoundError, ValidationAppError
+from app.core.errors import FileTooLargeError, NotFoundError, StorageUnavailableError, ValidationAppError
 from app.integrations.factory import get_ocr
 from app.models import Complaint, Evidence, User
 from app.models.enums import EvidenceCategory, ExtractionStatus
@@ -19,6 +19,7 @@ from app.schemas.evidence import EvidenceDetail, EvidenceOut, ExtractedInfo, Vau
 from app.services import document_intel, evidence_jobs, extraction
 from app.services.complaints import ComplaintService
 from app.services.events import record_event
+from app.storage import StorageError, StorageNotFound, get_storage
 from app.utils.files import safe_filename, sniff_and_validate
 
 logger = logging.getLogger("resolveai.evidence")
@@ -47,16 +48,20 @@ class EvidenceService:
         self.db = db
         self.repo = EvidenceRepository(db)
 
-    # -------------------------------------------------------------- paths
+    # ------------------------------------------------------------ storage
     @staticmethod
-    def _root() -> Path:
-        return get_settings().storage_path.resolve()
+    def _storage():
+        return get_storage()
 
-    def _abs(self, storage_path: str) -> Path:
-        p = (self._root() / storage_path).resolve()
-        if not p.is_relative_to(self._root()):  # defence in depth against path traversal
-            raise NotFoundError("File not found")
-        return p
+    def read_file(self, ev: Evidence) -> bytes:
+        """The stored bytes for this evidence row (any backend). Missing/unreadable files become API errors."""
+        try:
+            return self._storage().get(ev.storage_path)
+        except StorageNotFound as exc:
+            raise NotFoundError("Stored file is missing") from exc
+        except StorageError as exc:
+            logger.error("evidence_read_failed id=%s", ev.id)
+            raise StorageUnavailableError("File storage is temporarily unavailable") from exc
 
     # --------------------------------------------------------------- views
     @staticmethod
@@ -89,11 +94,12 @@ class EvidenceService:
         c = ComplaintService(self.db).get(user, complaint_id)
         return self.repo.list_for_complaint(c.id)
 
-    def vault(self, user: User) -> list[VaultItem]:
-        return [
-            VaultItem(**self.to_out(e).model_dump(), complaint_title=title)
-            for e, title in self.repo.list_for_user(user.id)
-        ]
+    def vault(self, user: User, *, q: str | None = None, category: str | None = None,
+              extraction_status: str | None = None, limit: int | None = None,
+              offset: int = 0) -> tuple[list[VaultItem], int]:
+        rows, total = self.repo.list_for_user(user.id, q=q, category=category, extraction_status=extraction_status,
+                                              limit=limit, offset=offset)
+        return [VaultItem(**self.to_out(e).model_dump(), complaint_title=title) for e, title in rows], total
 
     # -------------------------------------------------------------- upload
     def _hints(self, c: Complaint) -> dict:
@@ -126,13 +132,15 @@ class EvidenceService:
             raise ValidationAppError("Unknown evidence category")
 
         stored_name = f"{uuid.uuid4().hex}{ext}"
-        rel = Path(str(user.id)) / str(complaint.id) / stored_name
-        abs_path = self._root() / rel
-        abs_path.parent.mkdir(parents=True, exist_ok=True)
-        abs_path.write_bytes(data)
+        key = f"{user.id}/{complaint.id}/{stored_name}"
+        try:
+            self._storage().put(key, data, mime)
+        except StorageError as exc:
+            logger.error("evidence_write_failed")
+            raise StorageUnavailableError("File storage is temporarily unavailable. Please try again.") from exc
 
         ev = Evidence(
-            complaint_id=complaint.id, original_filename=original, storage_path=str(rel),
+            complaint_id=complaint.id, original_filename=original, storage_path=key,
             mime_type=mime, file_size=len(data),
             category=category or suggest_category(original),
             extraction_status=ExtractionStatus.PROCESSING.value,
@@ -181,11 +189,8 @@ class EvidenceService:
         if ev.extraction_status == ExtractionStatus.PROCESSING.value:
             raise ValidationAppError("This file is still being processed.")
         complaint = ComplaintService(self.db).get(user, ev.complaint_id)
-        path = self._abs(ev.storage_path)
-        if not path.exists():
-            raise NotFoundError("Stored file is missing")
-        _, _, kind = sniff_and_validate(ev.original_filename, path.read_bytes())
-        data = path.read_bytes()
+        data = self.read_file(ev)
+        _, _, kind = sniff_and_validate(ev.original_filename, data)
         if evidence_jobs.should_defer(kind, data):
             evidence_jobs.mark_processing(ev)
             self.db.commit()
@@ -204,18 +209,22 @@ class EvidenceService:
         self.db.refresh(ev)
         return ev
 
-    def file_path(self, user: User, evidence_id: uuid.UUID) -> tuple[Path, Evidence]:
+    def open_download(self, user: User, evidence_id: uuid.UUID) -> tuple[Iterator[bytes], Evidence]:
+        """Ownership-checked byte stream for the original file. Raises NotFoundError if it is gone."""
         ev = self.get(user, evidence_id)
-        p = self._abs(ev.storage_path)
-        if not p.exists():
-            raise NotFoundError("Stored file is missing")
-        return p, ev
+        try:
+            return self._storage().stream(ev.storage_path), ev
+        except StorageNotFound as exc:
+            raise NotFoundError("Stored file is missing") from exc
+        except StorageError as exc:
+            logger.error("evidence_read_failed id=%s", ev.id)
+            raise StorageUnavailableError("File storage is temporarily unavailable") from exc
 
     # -------------------------------------------------------------- delete
     def _unlink(self, storage_path: str) -> None:
         try:
-            self._abs(storage_path).unlink(missing_ok=True)
-        except (OSError, NotFoundError):
+            self._storage().delete(storage_path)
+        except StorageError:
             logger.warning("evidence_file_unlink_failed")
 
     def delete(self, user: User, evidence_id: uuid.UUID) -> None:

@@ -1,9 +1,11 @@
 import json
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, Response, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, Query, Request, Response, status
+from sqlalchemy import func, select
 
 from app.api.deps import CurrentUser, DbSession
+from app.api.paging import set_total
 from app.core import audit
 from app.core.config import get_settings
 from app.core.errors import ForbiddenError, UnauthorizedError
@@ -205,6 +207,11 @@ def export_me(user: CurrentUser, db: DbSession) -> Response:
 
 
 @router.get("/me/activity", response_model=list[SecurityEventOut], summary="My recent security events")
-def my_activity(user: CurrentUser, db: DbSession) -> list[AuditEvent]:
-    q = select(AuditEvent).where(AuditEvent.user_id == user.id).order_by(AuditEvent.created_at.desc()).limit(50)
+def my_activity(user: CurrentUser, db: DbSession, response: Response,
+                limit: Annotated[int, Query(ge=1, le=200)] = 50,
+                offset: Annotated[int, Query(ge=0, le=100_000)] = 0) -> list[AuditEvent]:
+    total = db.scalar(select(func.count()).select_from(AuditEvent).where(AuditEvent.user_id == user.id)) or 0
+    set_total(response, total)
+    q = (select(AuditEvent).where(AuditEvent.user_id == user.id)
+         .order_by(AuditEvent.created_at.desc(), AuditEvent.id).offset(offset).limit(limit))
     return list(db.scalars(q))

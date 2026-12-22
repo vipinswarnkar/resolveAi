@@ -69,6 +69,7 @@ const EVENT_LABEL: Record<string, string> = {
   workflow_started: "Workflow started", workflow_paused: "Paused", workflow_resumed: "Resumed", workflow_completed: "Completed",
   workflow_failed: "Failed", agent_started: "Agent started", agent_completed: "Agent finished", agent_failed: "Agent failed",
   agent_retry: "Retrying", agent_degraded: "Continued without agent", supervisor_routed: "Supervisor", validation_completed: "Validation",
+  cancel_requested: "Cancel requested", workflow_cancelled: "Cancelled", state_invalid: "Stopped: invalid state",
 };
 
 export function ActivityFeed({ events }: { events: InvestigationEvent[] }) {

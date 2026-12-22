@@ -64,8 +64,47 @@ describe("investigation workspace", () => {
     open();
     expect(await screen.findByText("The investigation could not finish")).toBeInTheDocument();
     expect(screen.getByText("Policy search failed after 3 attempts")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Try again/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Resume from where it stopped/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Start over/ })).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Agent progress" })).toHaveTextContent("attempt 3");
+  });
+
+  it("resumes a failed run from its checkpoint instead of starting a new one", async () => {
+    const api = mockApi({
+      ...common(investigation({ workflow_status: "failed", error_message: "boom", resume_count: 1 }), "failed"),
+      "POST /api/v1/complaints/c1/investigation/resume": investigation({ workflow_status: "running" }),
+    });
+    open();
+    await userEvent.click(await screen.findByRole("button", { name: /Resume from where it stopped/ }));
+    await screen.findByRole("list", { name: "Agent progress" });
+    expect(api.count("POST /api/v1/complaints/c1/investigation/resume")).toBe(1);
+    expect(api.count("POST /api/v1/complaints/c1/investigate")).toBe(0);
+  });
+
+  it("hides Resume once the resume limit is used", async () => {
+    mockApi(common(investigation({ workflow_status: "failed", error_message: "boom", resume_count: 5 }), "failed"));
+    open();
+    await screen.findByText("The investigation could not finish");
+    expect(screen.queryByRole("button", { name: /Resume from where it stopped/ })).toBeNull();
+    expect(screen.getByRole("button", { name: /Start over/ })).toBeInTheDocument();
+  });
+
+  it("cancels a paused investigation and reports an API refusal", async () => {
+    const api = mockApi({
+      ...common(investigation({ workflow_status: "awaiting_approval" })),
+      "POST /api/v1/complaints/c1/investigation/cancel": { status: 409, json: { error: { code: "workflow_state_error", message: "Already finished" } } },
+    });
+    open();
+    await userEvent.click(await screen.findByRole("button", { name: /Cancel investigation/ }));
+    expect(await screen.findByText("Already finished")).toBeInTheDocument();
+    expect(api.count("POST /api/v1/complaints/c1/investigation/cancel")).toBe(1);
+  });
+
+  it("shows a cancelled run with nothing submitted", async () => {
+    mockApi(common(investigation({ workflow_status: "cancelled" }), "cancelled"));
+    open();
+    expect(await screen.findByText("This investigation was cancelled")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Cancel investigation/ })).toBeNull();
   });
 
   it("keeps AI findings, simulated sources and verification status distinguishable", async () => {

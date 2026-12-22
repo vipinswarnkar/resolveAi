@@ -1,8 +1,9 @@
 import uuid
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Response, status
 
 from app.api.deps import CurrentUser, DbSession
+from app.api.paging import PagingParams, paginate
 from app.schemas.submission import (
     FollowUpCreate,
     FollowUpOut,
@@ -30,8 +31,10 @@ def get_submission(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession):
 
 
 @router.get("/submissions", response_model=list[SubmissionOut], summary="Submission history")
-def list_submissions(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession):
-    return [SubmissionOut.model_validate(s) for s in SubmissionService(db).list(user, complaint_id)]
+def list_submissions(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession, paging: PagingParams,
+                     response: Response):
+    return [SubmissionOut.model_validate(s) for s in
+            paginate(SubmissionService(db).list(user, complaint_id), paging, response)]
 
 
 @router.patch("/submission", response_model=SubmissionOut,
@@ -53,8 +56,12 @@ def add_follow_up(complaint_id: uuid.UUID, data: FollowUpCreate, user: CurrentUs
 
 
 @router.get("/follow-ups", response_model=list[FollowUpOut], summary="Follow-up history")
-def list_follow_ups(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession):
-    return [FollowUpOut.model_validate(f) for f in SubmissionService(db).list_follow_ups(user, complaint_id)]
+def list_follow_ups(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession, paging: PagingParams,
+                    response: Response, completed: bool | None = None):
+    items = SubmissionService(db).list_follow_ups(user, complaint_id)
+    if completed is not None:
+        items = [f for f in items if f.completed == completed]
+    return [FollowUpOut.model_validate(f) for f in paginate(items, paging, response)]
 
 
 @router.patch("/follow-ups/{follow_up_id}", response_model=FollowUpOut,

@@ -64,6 +64,13 @@ class WorkflowStateError(AppError):
     code = "invalid_workflow_state"
 
 
+class StorageUnavailableError(AppError):
+    """The file-storage backend failed (disk, S3). Safe message; the cause is logged, never returned."""
+
+    status_code = 503
+    code = "storage_unavailable"
+
+
 class ProviderConfigurationError(AppError):
     """A real provider was requested (MOCK_MODE=false) but is not configured."""
 

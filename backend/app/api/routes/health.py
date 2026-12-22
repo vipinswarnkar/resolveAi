@@ -3,6 +3,7 @@ from sqlalchemy import text
 
 from app.api.deps import DbSession
 from app.core.config import get_settings
+from app.storage import get_storage
 
 router = APIRouter(tags=["Health"])
 
@@ -26,11 +27,17 @@ def _health_body(db: DbSession) -> dict:
     queue = "not_used"
     if s.task_runner == "celery":
         queue = "up" if _redis_ok(s.redis_url) else "down"
-    healthy = db_ok and queue != "down"
+    try:
+        get_storage().check()
+        storage_ok = True
+    except Exception:  # noqa: BLE001 - any failure means uploads and downloads will not work
+        storage_ok = False
+    healthy = db_ok and queue != "down" and storage_ok
     return {
         "status": "ok" if healthy else "degraded",
         "database": "up" if db_ok else "down",
         "queue": queue,
+        "storage": "up" if storage_ok else "down",
         "mock_mode": s.mock_mode,
         "environment": s.app_env,
     }

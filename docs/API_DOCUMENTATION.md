@@ -66,21 +66,21 @@ rejected otherwise.
 | POST | `/api/v1/auth/verify-email/request` | Bearer JWT | - | 202 MessageResponse | Email me a verification link |
 | POST | `/api/v1/auth/verify-email` | public | VerifyEmailRequest | 204 none | Confirm an email address using an emailed token |
 | GET | `/api/v1/auth/me/export` | Bearer JWT | - | 200 file | Download everything held about me as JSON |
-| GET | `/api/v1/auth/me/activity` | Bearer JWT | - | 200 SecurityEventOut[] | My recent security events |
+| GET | `/api/v1/auth/me/activity` | Bearer JWT | - | 200 SecurityEventOut[] | My recent security events (query: limit, offset) |
 | GET | `/api/v1/admin/overview` | Bearer JWT | - | 200 AdminOverview | Runtime configuration summary and counts |
-| GET | `/api/v1/admin/executions` | Bearer JWT | - | 200 ExecutionRow[] | Recent agent executions (durations, tokens, cost) (query: limit) |
+| GET | `/api/v1/admin/executions` | Bearer JWT | - | 200 ExecutionRow[] | Recent agent executions (durations, tokens, cost) (query: limit, offset, agent, status) |
 | GET | `/api/v1/admin/usage` | Bearer JWT | - | 200 UsageReport | LLM usage and estimated cost by provider/model (from the database) (query: hours) |
 | GET | `/api/v1/admin/metrics` | Bearer JWT | - | 200 AdminMetrics | In-process request, provider and agent metrics (this process only) |
-| GET | `/api/v1/admin/audit` | Bearer JWT | - | 200 AuditRow[] | Recent audit events across all users (query: limit) |
+| GET | `/api/v1/admin/audit` | Bearer JWT | - | 200 AuditRow[] | Recent audit events across all users (query: limit, offset, event, outcome) |
 | POST | `/api/v1/complaints` | Bearer JWT | ComplaintCreate | 201 ComplaintOut | Create a complaint |
 | GET | `/api/v1/complaints` | Bearer JWT | - | 200 Page | List my complaints (search, filter, sort, paginate) (query: q, status, category, sort, order, page, page_size) |
 | GET | `/api/v1/complaints/{complaint_id}` | Bearer JWT | - | 200 ComplaintOut | Get a complaint |
 | PATCH | `/api/v1/complaints/{complaint_id}` | Bearer JWT | ComplaintUpdate | 200 ComplaintOut | Update a complaint |
 | DELETE | `/api/v1/complaints/{complaint_id}` | Bearer JWT | - | 204 none | Delete a complaint and its evidence |
-| GET | `/api/v1/complaints/{complaint_id}/timeline` | Bearer JWT | - | 200 ComplaintEventOut[] | Complaint timeline |
+| GET | `/api/v1/complaints/{complaint_id}/timeline` | Bearer JWT | - | 200 ComplaintEventOut[] | Complaint timeline (query: event_type, limit, offset) |
 | POST | `/api/v1/complaints/{complaint_id}/evidence` | Bearer JWT | Body_upload_evidence_api_v1_complaints__complaint_id__evidence_post | 201 EvidenceOut | Upload an evidence file (PDF, image, text, email export) |
-| GET | `/api/v1/complaints/{complaint_id}/evidence` | Bearer JWT | - | 200 EvidenceOut[] | List evidence for a complaint |
-| GET | `/api/v1/evidence` | Bearer JWT | - | 200 VaultItem[] | Evidence Vault: all my evidence |
+| GET | `/api/v1/complaints/{complaint_id}/evidence` | Bearer JWT | - | 200 EvidenceOut[] | List evidence for a complaint (query: limit, offset) |
+| GET | `/api/v1/evidence` | Bearer JWT | - | 200 VaultItem[] | Evidence Vault: all my evidence (query: q, category, extraction_status, limit, offset) |
 | GET | `/api/v1/evidence/{evidence_id}` | Bearer JWT | - | 200 EvidenceDetail | Evidence detail with extracted text |
 | PATCH | `/api/v1/evidence/{evidence_id}` | Bearer JWT | EvidenceUpdate | 200 EvidenceOut | Change category |
 | DELETE | `/api/v1/evidence/{evidence_id}` | Bearer JWT | - | 204 none | Delete an evidence file |
@@ -96,16 +96,16 @@ rejected otherwise.
 | POST | `/api/v1/complaints/{complaint_id}/draft` | Bearer JWT | DraftGenerateRequest | 201 DraftOut | Generate (or regenerate) a draft as a new version |
 | GET | `/api/v1/complaints/{complaint_id}/draft` | Bearer JWT | - | 200 DraftOut | Latest draft version |
 | PATCH | `/api/v1/complaints/{complaint_id}/draft` | Bearer JWT | DraftEditRequest | 200 DraftOut | Save your edits as a new version (re-validated) |
-| GET | `/api/v1/complaints/{complaint_id}/drafts` | Bearer JWT | - | 200 DraftOut[] | All draft versions |
+| GET | `/api/v1/complaints/{complaint_id}/drafts` | Bearer JWT | - | 200 DraftOut[] | All draft versions (query: limit, offset) |
 | POST | `/api/v1/complaints/{complaint_id}/approve-draft` | Bearer JWT | ApproveDraftRequest | 200 ApprovalOut | Approve a draft (human-in-the-loop gate) and prepare the filing package |
 | GET | `/api/v1/complaints/{complaint_id}/draft/export` | Bearer JWT | - | 200 file | Download a draft as .txt or .pdf (query: format, version) |
 | POST | `/api/v1/complaints/{complaint_id}/submission` | Bearer JWT | SubmissionRecord | 201 SubmissionOut | Record that you filed on the official channel (reference number + date) |
 | GET | `/api/v1/complaints/{complaint_id}/submission` | Bearer JWT | - | 200 SubmissionOut | Latest submission, including the guided filing package |
 | PATCH | `/api/v1/complaints/{complaint_id}/submission` | Bearer JWT | SubmissionUpdate | 200 SubmissionOut | Update status, reference number, notes or record the company's response |
-| GET | `/api/v1/complaints/{complaint_id}/submissions` | Bearer JWT | - | 200 SubmissionOut[] | Submission history |
+| GET | `/api/v1/complaints/{complaint_id}/submissions` | Bearer JWT | - | 200 SubmissionOut[] | Submission history (query: limit, offset) |
 | POST | `/api/v1/complaints/{complaint_id}/submission/simulate` | Bearer JWT | - | 200 SubmissionOut | MOCK_MODE only: simulate filing (clearly labelled; nothing is filed) |
 | POST | `/api/v1/complaints/{complaint_id}/follow-ups` | Bearer JWT | FollowUpCreate | 201 FollowUpOut | Add a follow-up, reminder, company response or escalation note |
-| GET | `/api/v1/complaints/{complaint_id}/follow-ups` | Bearer JWT | - | 200 FollowUpOut[] | Follow-up history |
+| GET | `/api/v1/complaints/{complaint_id}/follow-ups` | Bearer JWT | - | 200 FollowUpOut[] | Follow-up history (query: completed, limit, offset) |
 | PATCH | `/api/v1/complaints/{complaint_id}/follow-ups/{follow_up_id}` | Bearer JWT | FollowUpUpdate | 200 FollowUpOut | Mark a follow-up done / not done |
 | GET | `/api/v1/complaints/{complaint_id}/tracker` | Bearer JWT | - | 200 TrackerOut | Resolution tracker: stage, reference, response and next recommended action |
 | GET | `/health` | public | - | 200 object | Liveness and database check (always HTTP 200; read the body) |

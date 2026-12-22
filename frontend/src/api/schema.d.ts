@@ -2309,7 +2309,10 @@ export interface operations {
     };
     my_activity_api_v1_auth_me_activity_get: {
         parameters: {
-            query?: never;
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2323,6 +2326,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SecurityEventOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -2351,6 +2363,9 @@ export interface operations {
         parameters: {
             query?: {
                 limit?: number;
+                offset?: number;
+                agent?: string | null;
+                status?: string | null;
             };
             header?: never;
             path?: never;
@@ -2433,6 +2448,9 @@ export interface operations {
         parameters: {
             query?: {
                 limit?: number;
+                offset?: number;
+                event?: string | null;
+                outcome?: string | null;
             };
             header?: never;
             path?: never;
@@ -2628,7 +2646,13 @@ export interface operations {
     };
     timeline_api_v1_complaints__complaint_id__timeline_get: {
         parameters: {
-            query?: never;
+            query?: {
+                event_type?: string | null;
+                /** @description Maximum rows to return (omit for all) */
+                limit?: number | null;
+                /** @description Rows to skip */
+                offset?: number;
+            };
             header?: never;
             path: {
                 complaint_id: string;
@@ -2659,7 +2683,12 @@ export interface operations {
     };
     list_evidence_api_v1_complaints__complaint_id__evidence_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Maximum rows to return (omit for all) */
+                limit?: number | null;
+                /** @description Rows to skip */
+                offset?: number;
+            };
             header?: never;
             path: {
                 complaint_id: string;
@@ -2725,7 +2754,16 @@ export interface operations {
     };
     vault_api_v1_evidence_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Search file name */
+                q?: string | null;
+                category?: string | null;
+                extraction_status?: string | null;
+                /** @description Maximum rows to return (omit for all) */
+                limit?: number | null;
+                /** @description Rows to skip */
+                offset?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2739,6 +2777,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VaultItem"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -3215,7 +3262,12 @@ export interface operations {
     };
     list_drafts_api_v1_complaints__complaint_id__drafts_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Maximum rows to return (omit for all) */
+                limit?: number | null;
+                /** @description Rows to skip */
+                offset?: number;
+            };
             header?: never;
             path: {
                 complaint_id: string;
@@ -3416,7 +3468,12 @@ export interface operations {
     };
     list_submissions_api_v1_complaints__complaint_id__submissions_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Maximum rows to return (omit for all) */
+                limit?: number | null;
+                /** @description Rows to skip */
+                offset?: number;
+            };
             header?: never;
             path: {
                 complaint_id: string;
@@ -3478,7 +3535,13 @@ export interface operations {
     };
     list_follow_ups_api_v1_complaints__complaint_id__follow_ups_get: {
         parameters: {
-            query?: never;
+            query?: {
+                completed?: boolean | null;
+                /** @description Maximum rows to return (omit for all) */
+                limit?: number | null;
+                /** @description Rows to skip */
+                offset?: number;
+            };
             header?: never;
             path: {
                 complaint_id: string;

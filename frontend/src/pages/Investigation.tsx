@@ -1,9 +1,9 @@
-import { ArrowRight, FileText, Play, RefreshCw, Route } from "lucide-react";
+import { ArrowRight, FileText, Play, RefreshCw, Route, StopCircle } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useParams } from "react-router-dom";
 import { ApiError } from "@/api/client";
-import { useComplaint, useInvestigation, useInvestigationEvents, useStartInvestigation, useSubmitAnswers } from "@/api/hooks";
+import { useCancelInvestigation, useComplaint, useInvestigation, useInvestigationEvents, useResumeInvestigation, useStartInvestigation, useSubmitAnswers } from "@/api/hooks";
 import type { MissingItem } from "@/api/types";
 import { ActivityFeed, AgentPipeline, agentStates } from "@/components/domain/AgentPipeline";
 import { VerificationBadge, StatusBadge } from "@/components/domain/badges";
@@ -57,6 +57,8 @@ export function InvestigationPage() {
   const running = !!inv.data && ["pending", "running"].includes(inv.data.workflow_status);
   const live = useInvestigationEvents(id, running);
   const start = useStartInvestigation(id);
+  const cancel = useCancelInvestigation(id);
+  const resume = useResumeInvestigation(id);
   const [startError, setStartError] = useState<string | null>(null);
   const results = useResults(inv.data);
 
@@ -64,6 +66,13 @@ export function InvestigationPage() {
     setStartError(null);
     live.reset();
     try { await start.mutateAsync(); } catch (e) { setStartError(e instanceof ApiError ? e.message : "Could not start the investigation."); }
+  }
+
+  async function control(action: "cancel" | "resume") {
+    setStartError(null);
+    if (action === "resume") live.reset();
+    try { await (action === "cancel" ? cancel : resume).mutateAsync(); }
+    catch (e) { setStartError(e instanceof ApiError ? e.message : `Could not ${action} the investigation.`); }
   }
 
   if (complaint.isPending || inv.isPending) return <div className="space-y-4"><Skeleton className="h-10 w-80" /><Skeleton className="h-64" /></div>;
@@ -82,6 +91,12 @@ export function InvestigationPage() {
         description={`${c.company_name} · ${titleCase(c.category)}`}
         actions={<>
           {status && <StatusBadge status={status} />}
+          {status && ["pending", "running", "needs_info", "awaiting_approval"].includes(status) && (
+            <Button size="sm" variant="outline" onClick={() => control("cancel")} loading={cancel.isPending}
+              disabled={!!data?.cancel_requested_at}>
+              <StopCircle />{data?.cancel_requested_at ? "Stopping…" : "Cancel investigation"}
+            </Button>
+          )}
           {data?.is_simulated && <VerificationBadge status="simulated" />}
         </>}
       />
@@ -122,6 +137,12 @@ export function InvestigationPage() {
                 <Button asChild size="sm" className="mt-2"><Link to={`/complaints/${id}/builder`}><FileText />Review the draft<ArrowRight /></Link></Button>
               </Alert>
             )}
+            {status === "cancelled" && (
+              <Alert tone="info" title="This investigation was cancelled">
+                <p>Nothing was submitted. Your complaint is back to a draft; start a new investigation whenever you are ready.</p>
+                <Button size="sm" variant="outline" className="mt-2" onClick={run} loading={start.isPending}><Play />Start a new investigation</Button>
+              </Alert>
+            )}
             {(status === "approved" || status === "completed") && (
               <Alert tone="success" title="Investigation complete">
                 <Button asChild size="sm" variant="outline" className="mt-1"><Link to={`/tracker?complaint=${id}`}><Route />Open the resolution tracker</Link></Button>
@@ -130,7 +151,12 @@ export function InvestigationPage() {
             {status === "failed" && (
               <Alert tone="error" title="The investigation could not finish">
                 <p>{data.error_message ?? "An agent failed after several attempts."}</p>
-                <Button size="sm" variant="outline" className="mt-2" onClick={run} loading={start.isPending}><RefreshCw />Try again</Button>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {(data.resume_count ?? 0) < 5 && (
+                    <Button size="sm" onClick={() => control("resume")} loading={resume.isPending}><RefreshCw />Resume from where it stopped</Button>
+                  )}
+                  <Button size="sm" variant="outline" onClick={run} loading={start.isPending}>Start over</Button>
+                </div>
               </Alert>
             )}
 

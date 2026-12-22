@@ -1,10 +1,13 @@
 import uuid
+from urllib.parse import quote
 from typing import Annotated
 
-from fastapi import APIRouter, File, Form, Response, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, File, Form, Query, Response, UploadFile, status
+from fastapi.responses import StreamingResponse
 
 from app.api.deps import CurrentUser, DbSession
+from app.api.paging import PagingParams, paginate, set_total
+from app.utils.files import safe_filename
 from app.schemas.evidence import EvidenceDetail, EvidenceOut, EvidenceUpdate, VaultItem
 from app.services.evidence import EvidenceService
 
@@ -30,14 +33,22 @@ def upload_evidence(
 
 @router.get("/complaints/{complaint_id}/evidence", response_model=list[EvidenceOut],
             summary="List evidence for a complaint")
-def list_evidence(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession):
+def list_evidence(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession, paging: PagingParams, response: Response):
     svc = EvidenceService(db)
-    return [svc.to_out(e) for e in svc.list_for_complaint(user, complaint_id)]
+    return [svc.to_out(e) for e in paginate(svc.list_for_complaint(user, complaint_id), paging, response)]
 
 
 @router.get("/evidence", response_model=list[VaultItem], summary="Evidence Vault: all my evidence")
-def vault(user: CurrentUser, db: DbSession):
-    return EvidenceService(db).vault(user)
+def vault(
+    user: CurrentUser, db: DbSession, paging: PagingParams, response: Response,
+    q: Annotated[str | None, Query(max_length=100, description="Search file name")] = None,
+    category: Annotated[str | None, Query(max_length=30)] = None,
+    extraction_status: Annotated[str | None, Query(max_length=20)] = None,
+):
+    items, total = EvidenceService(db).vault(user, q=q, category=category, extraction_status=extraction_status,
+                                             limit=paging.limit, offset=paging.offset)
+    set_total(response, total)
+    return items
 
 
 @router.get("/evidence/{evidence_id}", response_model=EvidenceDetail,
@@ -61,11 +72,15 @@ def reprocess(evidence_id: uuid.UUID, user: CurrentUser, db: DbSession):
 
 
 @router.get("/evidence/{evidence_id}/download", summary="Download the original file (owner only)")
-def download(evidence_id: uuid.UUID, user: CurrentUser, db: DbSession) -> FileResponse:
-    path, ev = EvidenceService(db).file_path(user, evidence_id)
-    return FileResponse(
-        path, media_type=ev.mime_type, filename=ev.original_filename,
-        headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store"},
+def download(evidence_id: uuid.UUID, user: CurrentUser, db: DbSession) -> StreamingResponse:
+    chunks, ev = EvidenceService(db).open_download(user, evidence_id)
+    ascii_name = safe_filename(ev.original_filename).encode("ascii", "ignore").decode() or "download"
+    disposition = (f'attachment; filename="{ascii_name.replace(chr(34), "")}"; '
+                   f"filename*=UTF-8''{quote(ev.original_filename, safe='')}")
+    return StreamingResponse(
+        chunks, media_type=ev.mime_type,
+        headers={"Content-Disposition": disposition, "Content-Length": str(ev.file_size),
+                 "X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store"},
     )
 
 

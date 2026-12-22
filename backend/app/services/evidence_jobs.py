@@ -55,7 +55,7 @@ def process_evidence(evidence_id: str) -> None:
                 return  # deleted meanwhile, or already handled
             complaint = db.get(Complaint, ev.complaint_id)
             svc = EvidenceService(db)
-            data = svc._abs(ev.storage_path).read_bytes()
+            data = svc.read_file(ev)
             _, _, kind = sniff_and_validate(ev.original_filename, data)
             svc._run_extraction(ev, data, kind, complaint)
     except Exception:  # noqa: BLE001

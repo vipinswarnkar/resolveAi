@@ -150,6 +150,22 @@ export function useStartInvestigation(complaintId: string) {
   });
 }
 
+export function useCancelInvestigation(complaintId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<Investigation>(`/complaints/${complaintId}/investigation/cancel`, { method: "POST" }),
+    onSuccess: () => invalidateComplaint(qc, complaintId),
+  });
+}
+
+export function useResumeInvestigation(complaintId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<Investigation>(`/complaints/${complaintId}/investigation/resume`, { method: "POST" }),
+    onSuccess: () => invalidateComplaint(qc, complaintId),
+  });
+}
+
 export function useSubmitAnswers(complaintId: string) {
   const qc = useQueryClient();
   return useMutation({

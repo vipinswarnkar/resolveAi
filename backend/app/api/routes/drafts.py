@@ -4,6 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Query, Response, status
 
 from app.api.deps import CurrentUser, DbSession
+from app.api.paging import PagingParams, paginate
 from app.core import audit
 from app.schemas.draft import ApproveDraftRequest, DraftEditRequest, DraftGenerateRequest, DraftOut
 from app.schemas.investigation import ApprovalOut
@@ -28,8 +29,8 @@ def latest_draft(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession) -> D
 
 
 @router.get("/drafts", response_model=list[DraftOut], summary="All draft versions")
-def list_drafts(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession):
-    return [DraftOut.model_validate(d) for d in DraftService(db).list(user, complaint_id)]
+def list_drafts(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession, paging: PagingParams, response: Response):
+    return [DraftOut.model_validate(d) for d in paginate(DraftService(db).list(user, complaint_id), paging, response)]
 
 
 @router.patch("/draft", response_model=DraftOut,

@@ -58,8 +58,19 @@ class Settings(BaseSettings):
     malware_scan_fail_closed: bool = True   # scanner unreachable => reject the upload (only when malware_scan != off)
 
     # Uploads
-    storage_dir: str = "./storage"
+    storage_dir: str = "./storage"       # local backend root; also holds the SQLite checkpoint file by default
     max_upload_mb: int = 10
+    storage_backend: str = "local"       # local | s3
+    storage_encryption_keys: str = ""    # comma-separated Fernet keys; first encrypts, all decrypt (empty = off)
+    s3_bucket: str = ""
+    s3_prefix: str = ""
+    s3_region: str = ""
+    s3_endpoint_url: str = ""            # for MinIO / R2 / B2 (empty = AWS)
+    s3_access_key_id: str = ""           # empty = boto3's standard credential chain (IAM role etc.)
+    s3_secret_access_key: str = ""
+    s3_sse: str = "AES256"               # AES256 | aws:kms | "" (none; not recommended)
+    s3_kms_key_id: str = ""
+    s3_addressing_style: str = "auto"    # auto | path | virtual
 
     # Workflow
     task_runner: str = "background"  # background | inline | celery
@@ -171,6 +182,14 @@ class Settings(BaseSettings):
             raise ValueError("JWT_ALGORITHM must be an HMAC algorithm (HS256/HS384/HS512)")
         if self.log_format not in ("text", "json"):
             raise ValueError("LOG_FORMAT must be 'text' or 'json'")
+        if self.storage_backend not in ("local", "s3"):
+            raise ValueError("STORAGE_BACKEND must be 'local' or 's3'")
+        if self.storage_backend == "s3" and not self.s3_bucket:
+            raise ValueError("S3_BUCKET is required when STORAGE_BACKEND=s3")
+        if self.s3_sse not in ("AES256", "aws:kms", ""):
+            raise ValueError("S3_SSE must be 'AES256', 'aws:kms' or empty")
+        if bool(self.s3_access_key_id) != bool(self.s3_secret_access_key):
+            raise ValueError("S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY must be set together (or both empty)")
         if self.malware_scan not in ("off", "clamav"):
             raise ValueError("MALWARE_SCAN must be 'off' or 'clamav'")
         return self

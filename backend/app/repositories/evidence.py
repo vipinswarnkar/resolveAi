@@ -1,6 +1,6 @@
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Complaint, Evidence
@@ -26,14 +26,27 @@ class EvidenceRepository:
             )
         )
 
-    def list_for_user(self, user_id: uuid.UUID) -> list[tuple[Evidence, str]]:
-        rows = self.db.execute(
-            select(Evidence, Complaint.title)
-            .join(Complaint, Complaint.id == Evidence.complaint_id)
-            .where(Complaint.user_id == user_id)
-            .order_by(Evidence.created_at.desc())
-        ).all()
-        return [(e, t) for e, t in rows]
+    def list_for_user(
+        self, user_id: uuid.UUID, *, q: str | None = None, category: str | None = None,
+        extraction_status: str | None = None, limit: int | None = None, offset: int = 0,
+    ) -> tuple[list[tuple[Evidence, str]], int]:
+        """The user's evidence, newest first, filtered and sliced in SQL. Returns (rows, total before slicing)."""
+        conds = [Complaint.user_id == user_id]
+        if q:
+            like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+            conds.append(Evidence.original_filename.ilike(like, escape="\\"))
+        if category:
+            conds.append(Evidence.category == category)
+        if extraction_status:
+            conds.append(Evidence.extraction_status == extraction_status)
+        total = self.db.scalar(
+            select(func.count()).select_from(Evidence).join(Complaint, Complaint.id == Evidence.complaint_id).where(*conds)
+        ) or 0
+        stmt = (select(Evidence, Complaint.title).join(Complaint, Complaint.id == Evidence.complaint_id)
+                .where(*conds).order_by(Evidence.created_at.desc(), Evidence.id).offset(offset))
+        if limit is not None:
+            stmt = stmt.limit(limit)
+        return [(e, t) for e, t in self.db.execute(stmt).all()], int(total)
 
     def storage_paths_for_user(self, user_id: uuid.UUID) -> list[str]:
         return list(
