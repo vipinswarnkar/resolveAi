@@ -132,6 +132,15 @@ export async function api<T>(path: string, opts: Options = {}): Promise<T> {
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
+/** A list endpoint that reports its full size in ``X-Total-Count`` (falls back to the page length if absent). */
+export async function apiPaged<T>(path: string, opts: Options = {}): Promise<{ items: T[]; total: number }> {
+  const r = await raw(path, opts);
+  const text = await r.text();
+  const items = (text ? JSON.parse(text) : []) as T[];
+  const header = Number(r.headers.get("X-Total-Count"));
+  return { items, total: Number.isFinite(header) && r.headers.has("X-Total-Count") ? header : items.length };
+}
+
 /** Download a file endpoint with the auth header and hand it to the browser as a save-as. */
 export async function download(path: string, filename: string, query?: Options["query"]): Promise<void> {
   const r = await raw(path, { query });

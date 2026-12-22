@@ -52,7 +52,7 @@ export function DashboardPage() {
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Stat icon={Scale} label="Total complaints" value={data.total_complaints} to="/complaints" />
-            <Stat icon={FileSearch} label="Active" value={data.active_complaints} to="/complaints?status=investigating" />
+            <Stat icon={FileSearch} label="Active" value={data.active_complaints} to="/complaints?status=active" />
             <Stat icon={Hourglass} label="Awaiting your approval" value={data.awaiting_approval} to="/complaints?status=awaiting_approval" tone="text-warn-600 bg-warn-50" />
             <Stat icon={CheckCircle2} label="Resolved" value={data.resolved_complaints} to="/complaints?status=resolved" tone="text-ok-600 bg-ok-50" />
             <Stat icon={FolderOpen} label="Pending follow-ups" value={data.pending_follow_ups} to="/tracker" />

@@ -3,6 +3,7 @@ import uuid
 from sqlalchemy import asc, desc, func, or_, select
 from sqlalchemy.orm import Session
 
+from app.models.enums import ACTIVE_STATUSES
 from app.models import Complaint, ComplaintEvent
 
 
@@ -32,7 +33,11 @@ class ComplaintRepository:
                 )
             )
         if status:
-            stmt = stmt.where(Complaint.status == status)
+            # "active" = every open status (what the dashboard counts); a comma list selects several statuses
+            wanted: set[str] = set()
+            for part in (x.strip() for x in status.split(",") if x.strip()):
+                wanted |= {s.value for s in ACTIVE_STATUSES} if part == "active" else {part}
+            stmt = stmt.where(Complaint.status.in_(wanted))
         if category:
             stmt = stmt.where(Complaint.category == category)
         total = self.db.scalar(select(func.count()).select_from(stmt.subquery())) or 0

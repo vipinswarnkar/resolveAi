@@ -1196,14 +1196,17 @@
       "schema": {
        "anyOf": [
         {
-         "type": "string"
+         "type": "string",
+         "maxLength": 200
         },
         {
          "type": "null"
         }
        ],
+       "description": "A status, a comma-separated list, or `active` (every open status)",
        "title": "Status"
-      }
+      },
+      "description": "A status, a comma-separated list, or `active` (every open status)"
      },
      {
       "name": "category",

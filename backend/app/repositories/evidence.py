@@ -1,6 +1,6 @@
 import uuid
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import Complaint, Evidence
@@ -34,7 +34,7 @@ class EvidenceRepository:
         conds = [Complaint.user_id == user_id]
         if q:
             like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-            conds.append(Evidence.original_filename.ilike(like, escape="\\"))
+            conds.append(or_(Evidence.original_filename.ilike(like, escape="\\"), Complaint.title.ilike(like, escape="\\")))
         if category:
             conds.append(Evidence.category == category)
         if extraction_status:

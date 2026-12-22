@@ -5,7 +5,8 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { vi } from "vitest";
 import { AuthProvider } from "@/auth/AuthContext";
 
-type Handler = (req: { url: URL; body: unknown; method: string }) => { status?: number; json?: unknown } | Promise<{ status?: number; json?: unknown }>;
+type Out = { status?: number; json?: unknown; headers?: Record<string, string> };
+type Handler = (req: { url: URL; body: unknown; method: string }) => Out | Promise<Out>;
 
 /** Replace fetch with an in-memory router: keys look like "GET /api/v1/complaints". Records every call. */
 export function mockApi(routes: Record<string, Handler | unknown>) {
@@ -19,11 +20,11 @@ export function mockApi(routes: Record<string, Handler | unknown>) {
     calls.push({ key, body });
     const route = routes[key];
     if (route === undefined) return new Response(JSON.stringify({ error: { code: "not_found", message: `No mock for ${key}` } }), { status: 404 });
-    const isResponse = (r: unknown): r is { status?: number; json?: unknown } =>
-      typeof r === "object" && r !== null && !Array.isArray(r) && Object.keys(r).length > 0 && Object.keys(r).every((k) => k === "status" || k === "json");
+    const isResponse = (r: unknown): r is Out =>
+      typeof r === "object" && r !== null && !Array.isArray(r) && Object.keys(r).length > 0 && Object.keys(r).every((k) => k === "status" || k === "json" || k === "headers");
     const out = typeof route === "function" ? await (route as Handler)({ url, body, method }) : isResponse(route) ? route : { json: route };
     const status = out.status ?? 200;
-    return new Response(status === 204 ? null : JSON.stringify(out.json ?? {}), { status, headers: { "Content-Type": "application/json" } });
+    return new Response(status === 204 ? null : JSON.stringify(out.json ?? {}), { status, headers: { "Content-Type": "application/json", ...(out.headers ?? {}) } });
   });
   vi.stubGlobal("fetch", fn);
   return { calls, fn, count: (key: string) => calls.filter((c) => c.key === key).length };
@@ -78,3 +79,10 @@ export const investigation = (over: Record<string, unknown> = {}) => ({
 export const eventsPage = (status = "awaiting_approval", events: unknown[] = []) => ({
   investigation_id: "i1", workflow_status: status, current_agent: null, events, last_event_id: events.length,
 });
+
+/** Run axe-core on a rendered container. jsdom has no layout, so colour-contrast is excluded (check it in a browser). */
+export async function axeViolations(container: Element): Promise<string[]> {
+  const axe = (await import("axe-core")).default;
+  const res = await axe.run(container, { rules: { "color-contrast": { enabled: false } }, resultTypes: ["violations"] });
+  return res.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(" ")).join(" | ")})`);
+}

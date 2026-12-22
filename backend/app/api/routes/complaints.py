@@ -32,7 +32,7 @@ def list_complaints(
     user: CurrentUser,
     db: DbSession,
     q: str | None = Query(default=None, max_length=100, description="Search title/company/description"),
-    status_filter: Annotated[str | None, Query(alias="status")] = None,
+    status_filter: Annotated[str | None, Query(alias="status", max_length=200, description="A status, a comma-separated list, or `active` (every open status)")] = None,
     category: str | None = None,
     sort: SortField = "created_at",
     order: Annotated[str, Query(pattern="^(asc|desc)$")] = "desc",

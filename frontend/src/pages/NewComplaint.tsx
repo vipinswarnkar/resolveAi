@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Alert } from "@/components/ui/feedback";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
+import { ACCEPTED_LABEL, ACCEPTED_TYPES } from "@/lib/uploads";
 import { cn, formatBytes, formatDate, formatINR, titleCase } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -46,7 +47,7 @@ const STEPS = [
 ];
 
 interface Picked { file: File; category: string }
-const ACCEPT = ".pdf,.png,.jpg,.jpeg,.txt,.eml";
+const ACCEPT = ACCEPTED_TYPES;
 
 export function NewComplaintPage() {
   const nav = useNavigate();
@@ -58,6 +59,7 @@ export function NewComplaintPage() {
   const [error, setError] = useState<string | null>(null);
   // Kept across retries so a failed upload never creates a second complaint.
   const created = useRef<Complaint | null>(null);
+  const [saved, setSaved] = useState(false); // mirrors created.current for rendering (refs must not be read in render)
   const uploaded = useRef<Set<File>>(new Set());
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -100,6 +102,7 @@ export function NewComplaintPage() {
           consumer_phone: v.consumer_phone || null, consumer_address: v.consumer_address || null,
         });
       }
+      setSaved(true);
       const id = created.current.id;
       for (const p of files) {
         if (uploaded.current.has(p.file)) continue;
@@ -208,7 +211,7 @@ export function NewComplaintPage() {
           </div>
 
           <div hidden={step !== 4} className="space-y-4">
-            <p className="text-sm text-ink-600">Upload invoices, receipts, screenshots, emails or warranty cards (PDF, PNG, JPG, TXT or EML). Text is extracted and checked against what you wrote.</p>
+            <p className="text-sm text-ink-600">Upload invoices, receipts, screenshots, emails or warranty cards ({ACCEPTED_LABEL}). Text is extracted and checked against what you wrote.</p>
             <input ref={inputRef} id="evidence-input" type="file" multiple accept={ACCEPT} className="sr-only" onChange={(e) => addFiles(e.target.files)} />
             <label htmlFor="evidence-input" className="flex cursor-pointer flex-col items-center gap-2 rounded-card border-2 border-dashed border-line-strong bg-surface px-6 py-8 text-center hover:border-accent-500 focus-within:outline-2">
               <FileUp className="size-6 text-accent-600" aria-hidden />
@@ -254,7 +257,7 @@ export function NewComplaintPage() {
         <div className="flex items-center justify-between border-t border-line px-5 py-4">
           <Button variant="ghost" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0 || busy}><ArrowLeft />Back</Button>
           {last ? (
-            <Button onClick={submit} loading={busy}><Rocket />{created.current ? "Retry" : "Create and investigate"}</Button>
+            <Button onClick={submit} loading={busy}><Rocket />{saved ? "Retry" : "Create and investigate"}</Button>
           ) : (
             <Button onClick={next}>Continue<ArrowRight /></Button>
           )}

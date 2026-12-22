@@ -2847,6 +2847,7 @@ export interface operations {
             query?: {
                 /** @description Search title/company/description */
                 q?: string | null;
+                /** @description A status, a comma-separated list, or `active` (every open status) */
                 status?: string | null;
                 category?: string | null;
                 sort?: "created_at" | "updated_at" | "transaction_amount" | "title" | "company_name";

@@ -2,7 +2,6 @@ import { Suspense, lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import { AdminRoute, ProtectedRoute, PublicOnlyRoute } from "@/auth/ProtectedRoute";
 import { AdminShell } from "@/components/layout/AdminShell";
-import { AdminPage } from "@/pages/AdminPage";
 import { AppShell } from "@/components/layout/AppShell";
 import { Spinner } from "@/components/ui/feedback";
 import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage, VerifyEmailPage } from "@/pages/AuthPages";
@@ -13,6 +12,7 @@ import { NotFoundPage } from "@/pages/NotFound";
 const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, key: K) =>
   lazy(() => load().then((m) => ({ default: m[key] })));
 
+const AdminPage = named(() => import("@/pages/AdminPage"), "AdminPage");
 const DashboardPage = named(() => import("@/pages/Dashboard"), "DashboardPage");
 const ComplaintsPage = named(() => import("@/pages/Complaints"), "ComplaintsPage");
 const NewComplaintPage = named(() => import("@/pages/NewComplaint"), "NewComplaintPage");

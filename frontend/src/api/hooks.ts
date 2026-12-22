@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useCallback, useRef } from "react";
-import { ApiError, api, health } from "./client";
+import { ApiError, api, apiPaged, health } from "./client";
 import type {
   AdminAuditRow, AdminExecution, AdminMetrics, AdminOverview, AdminUsage, Approval, Complaint, ComplaintCreate, ComplaintEvent, ComplaintPage, ComplaintUpdate, Dashboard, Draft, Evidence,
   EvidenceDetail, EventsPage, FollowUp, Investigation, InvestigationEvent, Submission, Tracker, User, VaultItem,
@@ -99,7 +99,15 @@ export const useEvidence = (complaintId: string) =>
     refetchInterval: (q) => (q.state.data?.some((e) => e.extraction_status === "processing") ? 2000 : false),
   });
 
-export const useVault = () => useQuery({ queryKey: qk.vault, queryFn: () => api<VaultItem[]>("/evidence") });
+export const VAULT_PAGE_SIZE = 20;
+export const useVault = (p: { q?: string; category?: string; page?: number } = {}) => {
+  const page = p.page ?? 1;
+  return useQuery({
+    queryKey: [...qk.vault, p.q ?? "", p.category ?? "", page],
+    queryFn: () => apiPaged<VaultItem>("/evidence", { query: { q: p.q, category: p.category, limit: VAULT_PAGE_SIZE, offset: (page - 1) * VAULT_PAGE_SIZE } }),
+    placeholderData: keepPreviousData,
+  });
+};
 
 export const useEvidenceItem = (id: string | null) =>
   useQuery({ queryKey: qk.evidenceItem(id ?? ""), queryFn: () => api<EvidenceDetail>(`/evidence/${id}`), enabled: !!id });
@@ -357,7 +365,16 @@ export const useSecurityActivity = () =>
 
 /** Operator monitoring (ADMIN_EMAILS accounts only). Polled gently; each call is metadata only. */
 export const useAdminOverview = (on: boolean) => useQuery({ queryKey: ["admin", "overview"], queryFn: () => api<AdminOverview>("/admin/overview"), enabled: on, refetchInterval: 15_000, retry: false });
-export const useAdminExecutions = (on: boolean) => useQuery({ queryKey: ["admin", "executions"], queryFn: () => api<AdminExecution[]>("/admin/executions", { query: { limit: 50 } }), enabled: on, refetchInterval: 15_000, retry: false });
+export const ADMIN_PAGE_SIZE = 25;
+export const useAdminExecutions = (on: boolean, page = 1) => useQuery({
+  queryKey: ["admin", "executions", page],
+  queryFn: () => apiPaged<AdminExecution>("/admin/executions", { query: { limit: ADMIN_PAGE_SIZE, offset: (page - 1) * ADMIN_PAGE_SIZE } }),
+  enabled: on, refetchInterval: 15_000, retry: false, placeholderData: keepPreviousData,
+});
 export const useAdminUsage = (on: boolean, hours: number) => useQuery({ queryKey: ["admin", "usage", hours], queryFn: () => api<AdminUsage>("/admin/usage", { query: { hours } }), enabled: on, retry: false });
 export const useAdminMetrics = (on: boolean) => useQuery({ queryKey: ["admin", "metrics"], queryFn: () => api<AdminMetrics>("/admin/metrics"), enabled: on, refetchInterval: 15_000, retry: false });
-export const useAdminAudit = (on: boolean) => useQuery({ queryKey: ["admin", "audit"], queryFn: () => api<AdminAuditRow[]>("/admin/audit", { query: { limit: 50 } }), enabled: on, retry: false });
+export const useAdminAudit = (on: boolean, page = 1) => useQuery({
+  queryKey: ["admin", "audit", page],
+  queryFn: () => apiPaged<AdminAuditRow>("/admin/audit", { query: { limit: ADMIN_PAGE_SIZE, offset: (page - 1) * ADMIN_PAGE_SIZE } }),
+  enabled: on, retry: false, placeholderData: keepPreviousData,
+});

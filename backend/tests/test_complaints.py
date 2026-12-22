@@ -101,3 +101,16 @@ def test_dashboard_reflects_database(client, auth):
     assert s["total_complaints"] == 2 and s["active_complaints"] == 1 and s["resolved_complaints"] == 1
     assert {d["status"]: d["count"] for d in s["status_distribution"]} == {"draft": 1, "resolved": 1}
     assert len(s["recent_activity"]) >= 2
+
+
+def test_status_filter_accepts_lists_and_the_active_keyword(client, auth, complaint):
+    from tests.conftest import API
+
+    cid = complaint["id"]
+    assert client.get(f"{API}/complaints?status=active", headers=auth).json()["total"] == 1
+    assert client.get(f"{API}/complaints?status=draft,resolved", headers=auth).json()["total"] == 1
+    assert client.get(f"{API}/complaints?status=resolved,closed", headers=auth).json()["total"] == 0
+    assert client.get(f"{API}/complaints?status=investigating", headers=auth).json()["total"] == 0
+    client.patch(f"{API}/complaints/{cid}", json={"status": "resolved"}, headers=auth)
+    assert client.get(f"{API}/complaints?status=active", headers=auth).json()["total"] == 0
+    assert client.get(f"{API}/complaints?status=active,resolved", headers=auth).json()["total"] == 1

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Alert, EmptyState, Skeleton } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
+import { Pagination } from "@/components/ui/pagination";
 import { formatDate, formatINR, titleCase } from "@/lib/utils";
 
 const PAGE_SIZE = 10;
@@ -37,16 +38,16 @@ export function ComplaintsPage() {
   }
 
   const { data, isPending, error, isFetching } = useComplaints({ q: q || undefined, status: status || undefined, category: category || undefined, sort, order, page, page_size: PAGE_SIZE });
-  const pages = data ? Math.max(1, Math.ceil(data.total / data.page_size)) : 1;
   const filtered = !!(q || status || category);
 
   function sortBy(col: string) {
     set({ sort: col, order: sort === col && order === "desc" ? "asc" : "desc", page: "1" });
   }
-  const SortHead = ({ col, children, className = "" }: { col: string; children: string; className?: string }) => (
+  // A plain render helper (not a component) so it is not re-created as a new component type on every render.
+  const sortHead = (col: string, label: string, className = "") => (
     <th scope="col" className={`px-4 py-2.5 font-medium ${className}`} aria-sort={sort === col ? (order === "asc" ? "ascending" : "descending") : "none"}>
       <button className="inline-flex items-center gap-1 hover:text-ink-900" onClick={() => sortBy(col)}>
-        {children}{sort === col && (order === "asc" ? <ArrowUp className="size-3" aria-hidden /> : <ArrowDown className="size-3" aria-hidden />)}
+        {label}{sort === col && (order === "asc" ? <ArrowUp className="size-3" aria-hidden /> : <ArrowDown className="size-3" aria-hidden />)}
       </button>
     </th>
   );
@@ -64,6 +65,7 @@ export function ComplaintsPage() {
           </div>
           <Select aria-label="Filter by status" className="w-44" value={status} onChange={(e) => set({ status: e.target.value, page: "1" })}>
             <option value="">All statuses</option>
+            <option value="active">Active (all open)</option>
             {COMPLAINT_STATUSES.map((s) => <option key={s} value={s}>{titleCase(s)}</option>)}
           </Select>
           <Select aria-label="Filter by category" className="w-52" value={category} onChange={(e) => set({ category: e.target.value, page: "1" })}>
@@ -86,11 +88,11 @@ export function ComplaintsPage() {
             <table className="w-full text-sm">
               <thead className="border-b border-line bg-surface text-left text-xs text-ink-500">
                 <tr>
-                  <SortHead col="title">Complaint</SortHead>
+                  {sortHead("title", "Complaint")}
                   <th scope="col" className="px-4 py-2.5 font-medium">Category</th>
-                  <SortHead col="transaction_amount" className="text-right">Amount</SortHead>
+                  {sortHead("transaction_amount", "Amount", "text-right")}
                   <th scope="col" className="px-4 py-2.5 font-medium">Status</th>
-                  <SortHead col="updated_at">Updated</SortHead>
+                  {sortHead("updated_at", "Updated")}
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -111,15 +113,7 @@ export function ComplaintsPage() {
           </div>
         )}
 
-        {data && data.total > PAGE_SIZE && (
-          <div className="flex items-center justify-between border-t border-line px-4 py-3 text-sm text-ink-600">
-            <span>Page {page} of {pages} · {data.total} complaints</span>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => set({ page: String(page - 1) })}>Previous</Button>
-              <Button variant="outline" size="sm" disabled={page >= pages} onClick={() => set({ page: String(page + 1) })}>Next</Button>
-            </div>
-          </div>
-        )}
+        {data && <Pagination page={page} pageSize={PAGE_SIZE} total={data.total} noun="complaints" onPage={(p) => set({ page: String(p) })} busy={isFetching} />}
       </Card>
     </>
   );

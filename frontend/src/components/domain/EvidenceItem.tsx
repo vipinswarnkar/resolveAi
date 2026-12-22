@@ -10,6 +10,67 @@ import { Select } from "@/components/ui/form";
 import { Alert, Spinner } from "@/components/ui/feedback";
 import { formatBytes, formatDate, formatDateTime, formatINR, titleCase } from "@/lib/utils";
 
+type IntelField = { value: string | number; page?: number | null; source_text?: string; confidence?: number; needs_review?: boolean };
+type IntelLink = { field: string; status: "match" | "mismatch" | "not_found"; expected: string | number; extracted?: string | number; page?: number | null };
+type Intel = {
+  warnings?: string[]; missing?: string[]; document_type?: string; classification_confidence?: number;
+  fields?: Record<string, IntelField>; links?: IntelLink[];
+};
+
+const FIELD_LABEL: Record<string, string> = {
+  seller: "Seller", total_amount: "Total amount", invoice_number: "Invoice number", order_id: "Order reference", seller_gstin: "Seller GSTIN",
+  document_date: "Document date", warranty_period: "Warranty", from: "From", to: "To", subject: "Subject", date: "Date",
+};
+const LINK_LABEL: Record<string, string> = { total_amount: "Amount", document_date: "Date", seller: "Company", order_id: "Order reference" };
+const LINK_TONE = { match: "success", mismatch: "warn", not_found: "neutral" } as const;
+const LINK_TEXT = { match: "Matches your complaint", mismatch: "Differs from your complaint", not_found: "Not found in this file" } as const;
+const pct = (n?: number) => (n == null ? "unknown" : `${Math.round(n * 100)}%`);
+
+/** What was read from the file and how it lines up with the complaint. Confidence is a guide to what to check first, not a probability. */
+function IntelPanel({ intel }: { intel: Intel }) {
+  const fields = Object.entries(intel.fields ?? {});
+  const links = intel.links ?? [];
+  if (!fields.length && !links.length) return null;
+  return (
+    <div className="space-y-3 text-sm">
+      {fields.length > 0 && (
+        <section aria-label="Values found in this file">
+          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-500">
+            Read from this {intel.document_type?.replace(/_/g, " ") ?? "file"}{intel.classification_confidence != null ? ` (type confidence ${pct(intel.classification_confidence)})` : ""}
+          </h3>
+          <table className="w-full text-left text-xs">
+            <thead className="text-ink-500"><tr><th scope="col" className="py-1 pr-2 font-medium">Field</th><th scope="col" className="py-1 pr-2 font-medium">Value</th><th scope="col" className="py-1 pr-2 font-medium">Page</th><th scope="col" className="py-1 font-medium">Confidence</th></tr></thead>
+            <tbody className="divide-y divide-line">
+              {fields.map(([k, f]) => (
+                <tr key={k} title={f.source_text ? `From: ${f.source_text}` : undefined}>
+                  <th scope="row" className="py-1 pr-2 font-medium text-ink-800">{FIELD_LABEL[k] ?? titleCase(k)}</th>
+                  <td className="py-1 pr-2 text-ink-700">{k === "total_amount" ? formatINR(Number(f.value)) : String(f.value)}</td>
+                  <td className="py-1 pr-2 text-ink-600">{f.page ?? "-"}</td>
+                  <td className="py-1 text-ink-600">{pct(f.confidence)}{f.needs_review ? " · check" : ""}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {links.length > 0 && (
+        <section aria-label="Compared with your complaint">
+          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-500">Compared with your complaint</h3>
+          <ul className="space-y-1">
+            {links.map((l) => (
+              <li key={l.field} className="flex flex-wrap items-center gap-2 text-xs text-ink-700">
+                <Badge tone={LINK_TONE[l.status]}>{LINK_TEXT[l.status]}</Badge>
+                <span className="font-medium">{LINK_LABEL[l.field] ?? titleCase(l.field)}:</span>
+                <span>you wrote {String(l.expected)}{l.status !== "not_found" ? `; the file says ${String(l.extracted)}${l.page ? ` (page ${l.page})` : ""}` : ""}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
 const EXTRACT_TONE: Record<string, "success" | "warn" | "danger" | "neutral" | "info"> = {
   completed: "success", failed: "danger", pending: "neutral", processing: "info", unsupported: "warn",
 };
@@ -21,7 +82,7 @@ export function EvidenceRow({ item, extra }: { item: Evidence; extra?: React.Rea
   const detail = useEvidenceItem(open ? item.id : null);
   const Icon = item.mime_type.startsWith("image/") ? ImageIcon : FileText;
   const info = item.extracted_info;
-  const meta = (item.meta ?? {}) as { security?: { pdf_active_content?: string[] }; warnings?: string[]; error?: string; intel?: { warnings?: string[]; missing?: string[]; document_type?: string } };
+  const meta = (item.meta ?? {}) as { security?: { pdf_active_content?: string[] }; warnings?: string[]; error?: string; intel?: Intel };
   const intel = meta.intel;
   const active = meta.security?.pdf_active_content ?? [];
   const warnings = [...new Set([
@@ -64,6 +125,7 @@ export function EvidenceRow({ item, extra }: { item: Evidence; extra?: React.Rea
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent title={item.original_filename} description="Text read from this file. Check it against the original.">
+          {intel ? <IntelPanel intel={intel} /> : null}
           {detail.isPending ? <Spinner label="Loading text" /> : detail.data?.extracted_text ? (
             <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-surface p-3 text-xs leading-relaxed">{detail.data.extracted_text}</pre>
           ) : <Alert tone="warn">No text could be read from this file.</Alert>}

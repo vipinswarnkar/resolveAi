@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { useAdminAudit, useAdminExecutions, useAdminMetrics, useAdminOverview, useAdminUsage } from "@/api/hooks";
+import { ADMIN_PAGE_SIZE, useAdminAudit, useAdminExecutions, useAdminMetrics, useAdminOverview, useAdminUsage } from "@/api/hooks";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, Skeleton } from "@/components/ui/feedback";
+import { Pagination } from "@/components/ui/pagination";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const fmtMs = (ms?: number | null) => (ms == null ? "-" : ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${ms} ms`);
@@ -42,10 +43,12 @@ function Counts({ title, rows }: { title: string; rows: { label: string; count: 
 export function AdminPage() {
   const [hours, setHours] = useState(24);
   const overview = useAdminOverview(true);
-  const executions = useAdminExecutions(true);
+  const [execPage, setExecPage] = useState(1);
+  const [auditPage, setAuditPage] = useState(1);
+  const executions = useAdminExecutions(true, execPage);
   const usage = useAdminUsage(true, hours);
   const metrics = useAdminMetrics(true);
-  const audit = useAdminAudit(true);
+  const audit = useAdminAudit(true, auditPage);
   const o = overview.data;
 
   return (
@@ -101,7 +104,7 @@ export function AdminPage() {
           <Card>
             <CardHeader><div><CardTitle>Recent agent executions</CardTitle><CardDescription>Newest first. Durations are wall-clock; tokens and cost come from the provider and your configured prices.</CardDescription></div></CardHeader>
             <Table head={["Started", "Investigation", "Agent", "Status", "Try", "Duration", "LLM", "Tokens in/out", "Cost"]} empty="No executions yet.">
-              {(executions.data ?? []).map((e) => (
+              {(executions.data?.items ?? []).map((e) => (
                 <tr key={e.id} data-testid="execution-row">
                   <Td>{when(e.started_at)}</Td><Td mono>{e.investigation_id.slice(0, 8)}</Td><Td>{e.agent_name}</Td>
                   <Td><span className={e.status === "failed" ? "font-medium text-bad-600" : ""}>{e.status}{e.has_error ? " (error)" : ""}</span></Td>
@@ -111,6 +114,7 @@ export function AdminPage() {
                 </tr>
               ))}
             </Table>
+            <Pagination page={execPage} pageSize={ADMIN_PAGE_SIZE} total={executions.data?.total ?? 0} noun="executions" onPage={setExecPage} busy={executions.isFetching} />
           </Card>
         </TabsContent>
 
@@ -164,10 +168,11 @@ export function AdminPage() {
           <Card>
             <CardHeader><div><CardTitle>Recent audit events</CardTitle><CardDescription>Users appear as the first 8 characters of their id; addresses are truncated. Viewing this list is itself recorded.</CardDescription></div></CardHeader>
             <Table head={["When", "Event", "Outcome", "User", "Address", "Request"]} empty="No events.">
-              {(audit.data ?? []).map((a) => (
+              {(audit.data?.items ?? []).map((a) => (
                 <tr key={`${a.created_at}${a.request_id}${a.event}`} data-testid="audit-row"><Td>{when(a.created_at)}</Td><Td>{a.event}</Td><Td>{a.outcome}</Td><Td mono>{a.user ?? "-"}</Td><Td mono>{a.ip ?? "-"}</Td><Td mono>{a.request_id?.slice(0, 8) ?? "-"}</Td></tr>
               ))}
             </Table>
+            <Pagination page={auditPage} pageSize={ADMIN_PAGE_SIZE} total={audit.data?.total ?? 0} noun="events" onPage={setAuditPage} busy={audit.isFetching} />
           </Card>
         </TabsContent>
       </Tabs>
