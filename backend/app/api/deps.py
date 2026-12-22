@@ -5,7 +5,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.errors import UnauthorizedError
-from app.core.security import decode_token
+from app.core.security import decode_claims
 from app.db.session import get_db
 from app.models import User
 from app.repositories.user import UserRepository
@@ -21,10 +21,12 @@ def get_current_user(
 ) -> User:
     if creds is None:
         raise UnauthorizedError("Not authenticated")
-    user_id = decode_token(creds.credentials, "access")
+    user_id, version = decode_claims(creds.credentials, "access")
     user = UserRepository(db).get(user_id)
     if user is None:
         raise UnauthorizedError("User no longer exists")
+    if version != user.token_version:
+        raise UnauthorizedError("Your session has ended. Sign in again.")
     return user
 
 

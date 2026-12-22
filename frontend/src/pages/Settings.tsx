@@ -4,7 +4,8 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { ApiError } from "@/api/client";
-import { useAccountActions, useHealth } from "@/api/hooks";
+import { download } from "@/api/client";
+import { useAccountActions, useHealth, useSecurityActivity } from "@/api/hooks";
 import { useAuth } from "@/auth/AuthContext";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -18,11 +19,19 @@ const profileSchema = z.object({ name: z.string().trim().min(2, "Enter your name
 const pwSchema = z.object({ current_password: z.string().min(1, "Enter your current password"), new_password: passwordSchema, confirm: z.string() })
   .refine((v) => v.new_password === v.confirm, { path: ["confirm"], message: "Passwords do not match" });
 
+const EVENT_LABELS: Record<string, string> = {
+  register: "Account created", login: "Sign-in", login_blocked: "Sign-in blocked (too many failures)", logout_all: "Signed out of all devices",
+  password_changed: "Password changed", password_change: "Password change attempt", password_reset_requested: "Password reset requested",
+  password_reset: "Password reset", email_verified: "Email confirmed", data_exported: "Data exported",
+  evidence_uploaded: "File uploaded", evidence_deleted: "File deleted", evidence_rejected: "File rejected", draft_approved: "Draft approved",
+};
+
 export function SettingsPage() {
   const { user, logout } = useAuth();
   const nav = useNavigate();
   const acct = useAccountActions();
   const health = useHealth();
+  const activity = useSecurityActivity();
   const [saved, setSaved] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [delOpen, setDelOpen] = useState(false);
@@ -83,9 +92,40 @@ export function SettingsPage() {
         </Card>
 
         <Card>
-          <CardHeader><CardTitle>Change password</CardTitle></CardHeader>
+          <CardHeader><div><CardTitle>Security and your data</CardTitle><CardDescription>Recent sign-in activity, session control and a copy of your data.</CardDescription></div></CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <h3 className="text-sm font-medium text-ink-800">Recent activity</h3>
+              {activity.isLoading ? <p className="mt-1 text-sm text-ink-500">Loading…</p> : (activity.data ?? []).length === 0 ? (
+                <p className="mt-1 text-sm text-ink-500">No activity recorded yet.</p>
+              ) : (
+                <ul className="mt-2 divide-y divide-line text-sm" data-testid="security-activity">
+                  {(activity.data ?? []).slice(0, 8).map((e, i) => (
+                    <li key={`${e.created_at}-${i}`} className="flex justify-between gap-3 py-1.5">
+                      <span>{EVENT_LABELS[e.event] ?? e.event.replace(/_/g, " ")}{e.outcome !== "ok" && <span className="ml-2 text-xs text-bad-600">{e.outcome === "denied" ? "failed" : e.outcome}</span>}</span>
+                      <time className="text-ink-500" dateTime={e.created_at}>{new Date(e.created_at).toLocaleString()}</time>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button variant="outline" loading={acct.logoutAll.isPending}
+                onClick={async () => { setErr(null); try { await acct.logoutAll.mutateAsync(); logout(); nav("/login", { replace: true, state: { notice: "Signed out of all devices." } }); } catch (e) { fail(e); } }}>
+                Sign out everywhere
+              </Button>
+              <Button variant="outline" onClick={async () => { setErr(null); try { await download("/auth/me/export", "resolveai-export.json"); flash("Your data export has been downloaded."); } catch (e) { fail(e); } }}>
+                Download my data
+              </Button>
+            </div>
+            <p className="text-xs text-ink-500">The export lists your profile, complaints, evidence text, drafts and investigations as JSON. Original files can be downloaded from the Evidence Vault.</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader><div><CardTitle>Change password</CardTitle><CardDescription>Changing your password signs you out on every device.</CardDescription></div></CardHeader>
           <CardContent>
-            <form className="max-w-sm space-y-4" noValidate onSubmit={pw.handleSubmit(async (v) => { setErr(null); try { await acct.changePassword.mutateAsync({ current_password: v.current_password, new_password: v.new_password }); pw.reset(); flash("Password changed."); } catch (e) { fail(e); } })}>
+            <form className="max-w-sm space-y-4" noValidate onSubmit={pw.handleSubmit(async (v) => { setErr(null); try { await acct.changePassword.mutateAsync({ current_password: v.current_password, new_password: v.new_password }); pw.reset(); logout(); nav("/login", { replace: true, state: { notice: "Password changed. Sign in again with your new password." } }); } catch (e) { fail(e); } })}>
               <Field label="Current password" htmlFor="p-cur" error={pw.formState.errors.current_password?.message}><Input id="p-cur" type="password" autoComplete="current-password" {...pw.register("current_password")} /></Field>
               <Field label="New password" htmlFor="p-new" error={pw.formState.errors.new_password?.message}><Input id="p-new" type="password" autoComplete="new-password" {...pw.register("new_password")} /></Field>
               <Field label="Confirm new password" htmlFor="p-conf" error={pw.formState.errors.confirm?.message}><Input id="p-conf" type="password" autoComplete="new-password" {...pw.register("confirm")} /></Field>

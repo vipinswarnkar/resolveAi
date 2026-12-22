@@ -21,6 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const me = useMe(hasToken);
 
   const logout = useCallback(() => {
+    if (tokens.cookieMode) void api("/auth/logout", { method: "POST", auth: false }).catch(() => undefined); // clears the HttpOnly cookie
     tokens.clear();
     setHasToken(false);
     qc.clear(); // never leave one user's data in the cache for the next sign-in

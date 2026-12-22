@@ -40,7 +40,9 @@ class LoginRequest(BaseModel):
 
 
 class RefreshRequest(BaseModel):
-    refresh_token: str
+    """The body is optional: with AUTH_REFRESH_COOKIE=true the refresh token travels in an HttpOnly cookie instead."""
+
+    refresh_token: str | None = None
 
 
 class TokenResponse(BaseModel):
@@ -111,3 +113,12 @@ class VerifyEmailRequest(BaseModel):
 
 class MessageResponse(BaseModel):
     message: str
+
+
+class SecurityEventOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    event: str
+    outcome: str
+    created_at: datetime
+    ip: str | None = None

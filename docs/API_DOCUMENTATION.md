@@ -55,6 +55,8 @@ rejected otherwise.
 | POST | `/api/v1/auth/register` | public | RegisterRequest | 201 AuthResponse | Create an account |
 | POST | `/api/v1/auth/login` | public | LoginRequest | 200 AuthResponse | Log in with email and password |
 | POST | `/api/v1/auth/refresh` | public | RefreshRequest | 200 TokenResponse | Exchange a refresh token for a new token pair |
+| POST | `/api/v1/auth/logout` | public | - | 204 none | Clear the refresh cookie on this browser (does not revoke other sessions) |
+| POST | `/api/v1/auth/logout-all` | Bearer JWT | - | 204 none | Sign out of every device: invalidates all issued tokens |
 | GET | `/api/v1/auth/me` | Bearer JWT | - | 200 UserOut | Current user |
 | DELETE | `/api/v1/auth/me` | Bearer JWT | DeleteAccountRequest | 204 none | Delete my account and data |
 | PATCH | `/api/v1/auth/me` | Bearer JWT | UpdateProfileRequest | 200 UserOut | Update profile / notification preferences |
@@ -63,6 +65,8 @@ rejected otherwise.
 | POST | `/api/v1/auth/reset-password` | public | ResetPasswordRequest | 204 none | Set a new password using an emailed token |
 | POST | `/api/v1/auth/verify-email/request` | Bearer JWT | - | 202 MessageResponse | Email me a verification link |
 | POST | `/api/v1/auth/verify-email` | public | VerifyEmailRequest | 204 none | Confirm an email address using an emailed token |
+| GET | `/api/v1/auth/me/export` | Bearer JWT | - | 200 file | Download everything held about me as JSON |
+| GET | `/api/v1/auth/me/activity` | Bearer JWT | - | 200 SecurityEventOut[] | My recent security events |
 | POST | `/api/v1/complaints` | Bearer JWT | ComplaintCreate | 201 ComplaintOut | Create a complaint |
 | GET | `/api/v1/complaints` | Bearer JWT | - | 200 Page | List my complaints (search, filter, sort, paginate) (query: q, status, category, sort, order, page, page_size) |
 | GET | `/api/v1/complaints/{complaint_id}` | Bearer JWT | - | 200 ComplaintOut | Get a complaint |

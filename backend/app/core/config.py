@@ -33,6 +33,21 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 7
 
+    # Hardening (Stage 8)
+    trusted_proxy_hops: int = 0             # number of reverse proxies in front; 0 = never trust X-Forwarded-For
+    docs_enabled: bool | None = None        # None = on outside production, off in production
+    login_max_failures: int = 10            # failed sign-ins per account before a temporary block (in-process counter)
+    login_lockout_minutes: int = 15
+    export_rate_per_hour: int = 5
+    audit_retention_days: int = 365
+    auth_refresh_cookie: bool = False       # opt-in: carry the refresh token in an HttpOnly cookie instead of the JSON body
+    cookie_secure: bool | None = None       # None = Secure in production only
+    malware_scan: str = "off"               # off | clamav
+    clamav_host: str = "localhost"
+    clamav_port: int = 3310
+    clamav_timeout_s: float = 10.0
+    malware_scan_fail_closed: bool = True   # scanner unreachable => reject the upload (only when malware_scan != off)
+
     # Uploads
     storage_dir: str = "./storage"
     max_upload_mb: int = 10
@@ -135,7 +150,28 @@ class Settings(BaseSettings):
     def _production_guards(self) -> "Settings":
         if self.app_env == "production" and self.jwt_secret_key == DEFAULT_DEV_SECRET:
             raise ValueError("JWT_SECRET_KEY must be set to a strong secret in production")
+        if self.app_env == "production":
+            if len(self.jwt_secret_key) < 32:
+                raise ValueError("JWT_SECRET_KEY must be at least 32 characters in production")
+            if "*" in self.cors_origins:
+                raise ValueError("CORS_ORIGINS must list explicit origins in production (no '*')")
+        if self.jwt_algorithm not in ("HS256", "HS384", "HS512"):
+            raise ValueError("JWT_ALGORITHM must be an HMAC algorithm (HS256/HS384/HS512)")
+        if self.malware_scan not in ("off", "clamav"):
+            raise ValueError("MALWARE_SCAN must be 'off' or 'clamav'")
         return self
+
+    @property
+    def is_production(self) -> bool:
+        return self.app_env == "production"
+
+    @property
+    def docs_on(self) -> bool:
+        return self.docs_enabled if self.docs_enabled is not None else not self.is_production
+
+    @property
+    def cookie_is_secure(self) -> bool:
+        return self.cookie_secure if self.cookie_secure is not None else self.is_production
 
     @property
     def cors_origin_list(self) -> list[str]:

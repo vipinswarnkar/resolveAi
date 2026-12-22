@@ -83,7 +83,11 @@ def test_update_profile_change_password_delete_account(client):
                        json={"current_password": "wrong", "new_password": "Newpass123"}).status_code == 422
     assert client.post(f"{API}/auth/change-password", headers=h,
                        json={"current_password": "Passw0rd!x", "new_password": "Newpass123"}).status_code == 204
-    assert client.post(f"{API}/auth/login", json={"email": "asha@example.com", "password": "Newpass123"}).status_code == 200
+    # Changing the password ends every existing session, this one included.
+    assert client.get(f"{API}/auth/me", headers=h).status_code == 401
+    r = client.post(f"{API}/auth/login", json={"email": "asha@example.com", "password": "Newpass123"})
+    assert r.status_code == 200
+    h = headers_for(r.json())
 
     assert client.request("DELETE", f"{API}/auth/me", headers=h, json={"password": "bad"}).status_code == 422
     assert client.request("DELETE", f"{API}/auth/me", headers=h, json={"password": "Newpass123"}).status_code == 204

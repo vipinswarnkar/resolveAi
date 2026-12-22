@@ -17,6 +17,7 @@ from app.api.routes import (
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
+from app.core.middleware import SecurityMiddleware
 
 logger = logging.getLogger("resolveai")
 
@@ -54,14 +55,20 @@ def create_app() -> FastAPI:
             "Nothing here is legal advice."
         ),
         lifespan=lifespan,
+        # Interactive docs load scripts from a CDN, so they are off in production unless DOCS_ENABLED=true.
+        docs_url="/docs" if s.docs_on else None,
+        redoc_url="/redoc" if s.docs_on else None,
+        openapi_url="/openapi.json" if s.docs_on else None,
     )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=s.cors_origin_list,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-Request-ID"],
+        expose_headers=["X-Request-ID", "Content-Disposition"],
     )
+    app.add_middleware(SecurityMiddleware)  # added last = outermost: request id and headers cover CORS preflights too
     register_error_handlers(app)
 
     api = APIRouter(prefix=s.api_v1_prefix)

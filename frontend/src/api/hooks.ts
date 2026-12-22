@@ -294,6 +294,9 @@ export function useAccountActions() {
     deleteAccount: useMutation({
       mutationFn: (password: string) => api<void>("/auth/me", { method: "DELETE", body: { password } }),
     }),
+    logoutAll: useMutation({
+      mutationFn: () => api<void>("/auth/logout-all", { method: "POST" }),
+    }),
     requestVerification: useMutation({
       mutationFn: () => api<{ message: string }>("/auth/verify-email/request", { method: "POST" }),
     }),
@@ -306,3 +309,7 @@ export const authLinks = {
   reset: (token: string, new_password: string) => api<void>("/auth/reset-password", { method: "POST", body: { token, new_password } }),
   verify: (token: string) => api<void>("/auth/verify-email", { method: "POST", body: { token } }),
 };
+
+export type SecurityEvent = { event: string; outcome: string; created_at: string; ip?: string | null };
+export const useSecurityActivity = () =>
+  useQuery({ queryKey: ["security-activity"], queryFn: () => api<SecurityEvent[]>("/auth/me/activity"), staleTime: 30_000 });

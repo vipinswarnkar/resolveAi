@@ -21,9 +21,13 @@ export function EvidenceRow({ item, extra }: { item: Evidence; extra?: React.Rea
   const detail = useEvidenceItem(open ? item.id : null);
   const Icon = item.mime_type.startsWith("image/") ? ImageIcon : FileText;
   const info = item.extracted_info;
-  const meta = (item.meta ?? {}) as { warnings?: string[]; error?: string; intel?: { warnings?: string[]; missing?: string[]; document_type?: string } };
+  const meta = (item.meta ?? {}) as { security?: { pdf_active_content?: string[] }; warnings?: string[]; error?: string; intel?: { warnings?: string[]; missing?: string[]; document_type?: string } };
   const intel = meta.intel;
-  const warnings = [...new Set([...(meta.warnings ?? []), ...(intel?.warnings ?? [])])];
+  const active = meta.security?.pdf_active_content ?? [];
+  const warnings = [...new Set([
+    ...(meta.warnings ?? []), ...(intel?.warnings ?? []),
+    ...(active.length ? ["This PDF contains active content (scripts or embedded files). It was not run, but open it with care."] : []),
+  ])];
 
   return (
     <li className="space-y-3 px-4 py-3">

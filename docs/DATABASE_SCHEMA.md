@@ -62,6 +62,19 @@ or a complaint cascades to everything beneath it (ORM cascades and `ON DELETE CA
 | `llm_latency_ms` | INTEGER | no |  |
 | `id` | CHAR(32) | no | PK |
 
+### `audit_events`
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `created_at` | DATETIME | no | indexed |
+| `event` | VARCHAR(40) | no | indexed |
+| `outcome` | VARCHAR(10) | no |  |
+| `user_id` | CHAR(32) | yes |  |
+| `request_id` | VARCHAR(64) | yes |  |
+| `ip` | VARCHAR(45) | yes |  |
+| `detail` | JSON | yes |  |
+| `id` | CHAR(32) | no | PK |
+
 ### `complaint_drafts`
 
 | Column | Type | Null | Notes |
@@ -246,6 +259,7 @@ Composite unique constraints: `uq_draft_version`.
 | `hashed_password` | VARCHAR(128) | no |  |
 | `phone` | VARCHAR(20) | yes |  |
 | `email_verified_at` | DATETIME | yes |  |
+| `token_version` | INTEGER | no |  |
 | `notification_prefs` | JSON | no |  |
 | `id` | CHAR(32) | no | PK |
 | `created_at` | DATETIME | no |  |

@@ -6,12 +6,15 @@ from fastapi import UploadFile
 from sqlalchemy.orm import Session
 
 from app.agents.tools import extractors
+from app.core import audit
 from app.core.config import get_settings
 from app.core.errors import FileTooLargeError, NotFoundError, ValidationAppError
 from app.integrations.factory import get_ocr
 from app.models import Complaint, Evidence, User
 from app.models.enums import EvidenceCategory, ExtractionStatus
 from app.repositories.evidence import EvidenceRepository
+from app.security import pdf_risk
+from app.security.malware import scan_upload
 from app.schemas.evidence import EvidenceDetail, EvidenceOut, ExtractedInfo, VaultItem
 from app.services import document_intel, evidence_jobs, extraction
 from app.services.complaints import ComplaintService
@@ -114,6 +117,11 @@ class EvidenceService:
 
         original = safe_filename(file.filename or "upload")
         ext, mime, kind = sniff_and_validate(original, data)
+        try:
+            scan = scan_upload(data, original)
+        except ValidationAppError:
+            audit.record("evidence_rejected", user_id=user.id, outcome="denied", detail={"reason": "malware"})
+            raise
         if category is not None and category not in {c.value for c in EvidenceCategory}:
             raise ValidationAppError("Unknown evidence category")
 
@@ -128,6 +136,7 @@ class EvidenceService:
             mime_type=mime, file_size=len(data),
             category=category or suggest_category(original),
             extraction_status=ExtractionStatus.PROCESSING.value,
+            meta={"security": {"scan": scan.meta, "pdf_active_content": pdf_risk.active_content(data)}},
         )
         self.db.add(ev)
         self.db.flush()
@@ -143,6 +152,7 @@ class EvidenceService:
             evidence_jobs.dispatch(str(ev.id))
         self.db.refresh(ev)
         logger.info("evidence_uploaded id=%s status=%s", ev.id, ev.extraction_status)
+        audit.record("evidence_uploaded", user_id=user.id, detail={"evidence_id": str(ev.id), "scan": scan.status})
         return ev
 
     def _run_extraction(self, ev: Evidence, data: bytes, kind: str, complaint: Complaint) -> None:
@@ -215,6 +225,7 @@ class EvidenceService:
         self.db.delete(ev)
         record_event(self.db, cid, "evidence_deleted", f"Evidence deleted: {name}")
         self.db.commit()
+        audit.record("evidence_deleted", user_id=user.id, detail={"evidence_id": str(evidence_id)})
 
     def delete_files_for_complaint(self, complaint: Complaint) -> None:
         for ev in complaint.evidence:

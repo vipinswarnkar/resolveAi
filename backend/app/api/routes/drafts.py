@@ -4,6 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Query, Response, status
 
 from app.api.deps import CurrentUser, DbSession
+from app.core import audit
 from app.schemas.draft import ApproveDraftRequest, DraftEditRequest, DraftGenerateRequest, DraftOut
 from app.schemas.investigation import ApprovalOut
 from app.services import export
@@ -43,6 +44,7 @@ def edit_draft(complaint_id: uuid.UUID, data: DraftEditRequest, user: CurrentUse
 def approve_draft(complaint_id: uuid.UUID, user: CurrentUser, db: DbSession,
                   data: ApproveDraftRequest | None = None) -> ApprovalOut:
     draft, inv = InvestigationService(db).approve(user, complaint_id, data.draft_id if data else None)
+    audit.record("draft_approved", user_id=user.id, detail={"complaint_id": str(complaint_id), "draft_id": str(draft.id)})
     return ApprovalOut(draft=DraftOut.model_validate(draft), workflow_status=inv.workflow_status)
 
 

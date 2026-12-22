@@ -1,3 +1,4 @@
+from app.models.audit import AuditEvent
 from app.models.complaint import Complaint, ComplaintEvent, FollowUp, Submission
 from app.models.draft import ComplaintDraft
 from app.models.evidence import Evidence
@@ -12,6 +13,7 @@ from app.models.user import User
 
 __all__ = [
     "AgentExecution",
+    "AuditEvent",
     "Complaint",
     "ComplaintDraft",
     "ComplaintEvent",

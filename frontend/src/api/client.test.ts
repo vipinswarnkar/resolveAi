@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, api, setSessionExpiredHandler, tokens } from "./client";
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -51,5 +51,56 @@ describe("api client", () => {
     await api("/auth/login", { method: "POST", body: {}, auth: false });
     const init = (f.mock.calls[0] as unknown as [unknown, RequestInit])[1];
     expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
+  });
+});
+
+afterEach(() => { vi.unstubAllGlobals(); localStorage.clear(); });
+
+describe("session tokens", () => {
+  it("stores both tokens in the default mode", () => {
+    tokens.set("a", "r");
+    expect(tokens.access).toBe("a");
+    expect(tokens.refresh).toBe("r");
+    expect(tokens.cookieMode).toBe(false);
+  });
+
+  it("an empty refresh token means the server keeps it in an HttpOnly cookie", () => {
+    tokens.set("a", "r");
+    tokens.set("a2", "");
+    expect(tokens.refresh).toBeNull();
+    expect(tokens.cookieMode).toBe(true);
+    tokens.clear();
+    expect(tokens.cookieMode).toBe(false);
+    expect(tokens.access).toBeNull();
+  });
+});
+
+describe("refresh on 401", () => {
+  it("cookie mode: refreshes with the CSRF header, credentials and no body, then retries", async () => {
+    tokens.set("old", "");
+    const calls: { url: string; init?: RequestInit }[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      calls.push({ url, init });
+      if (url.endsWith("/auth/refresh")) return json(200, { access_token: "new", refresh_token: "", token_type: "bearer" });
+      const auth = (init?.headers as Record<string, string>)?.Authorization;
+      return auth === "Bearer new" ? json(200, { ok: true }) : json(401, { error: { code: "unauthorized", message: "expired" } });
+    }));
+    await expect(api("/complaints")).resolves.toEqual({ ok: true });
+    const refresh = calls.find((c) => c.url.endsWith("/auth/refresh"))!;
+    expect(refresh.init?.credentials).toBe("include");
+    expect((refresh.init?.headers as Record<string, string>)["X-Requested-With"]).toBe("resolveai");
+    expect(refresh.init?.body).toBeUndefined();
+    expect(tokens.access).toBe("new");
+    expect(tokens.cookieMode).toBe(true);
+  });
+
+  it("does not try to refresh when there is no refresh token and no cookie mode", async () => {
+    tokens.set("old", "r");
+    localStorage.removeItem("resolveai.refresh");
+    const fn = vi.fn(async () => json(401, { error: { code: "unauthorized", message: "expired" } }));
+    vi.stubGlobal("fetch", fn);
+    await expect(api("/complaints")).rejects.toMatchObject({ status: 401 });
+    expect(fn).toHaveBeenCalledTimes(1);
   });
 });

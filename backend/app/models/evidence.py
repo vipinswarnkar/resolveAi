@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text, Uuid
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from app.db.base import Base, UUIDPk, utcnow
 from app.models.enums import EvidenceCategory, ExtractionStatus
@@ -27,3 +27,11 @@ class Evidence(UUIDPk, Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     complaint = relationship("Complaint", back_populates="evidence")
+
+    @validates("meta")
+    def _keep_security(self, _key: str, value):
+        """Extraction rewrites ``meta`` wholesale; the upload-time scan result must survive every rewrite."""
+        old = self.__dict__.get("meta")
+        if isinstance(value, dict) and isinstance(old, dict) and "security" in old and "security" not in value:
+            value = {**value, "security": old["security"]}
+        return value

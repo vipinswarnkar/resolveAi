@@ -24,7 +24,7 @@ def verify_password(password: str, hashed: str) -> bool:
         return False
 
 
-def create_token(user_id: uuid.UUID, token_type: TokenType) -> str:
+def create_token(user_id: uuid.UUID, token_type: TokenType, version: int = 0) -> str:
     s = get_settings()
     now = datetime.now(timezone.utc)
     delta = (
@@ -38,14 +38,17 @@ def create_token(user_id: uuid.UUID, token_type: TokenType) -> str:
         "iat": int(now.timestamp()),
         "exp": int((now + delta).timestamp()),
         "jti": uuid.uuid4().hex,
+        "ver": version,  # compared with users.token_version: bumping it signs the user out everywhere
     }
     return jwt.encode(payload, s.jwt_secret_key, algorithm=s.jwt_algorithm)
 
 
-def decode_token(token: str, expected_type: TokenType) -> uuid.UUID:
+def decode_claims(token: str, expected_type: TokenType) -> tuple[uuid.UUID, int]:
     s = get_settings()
     try:
-        payload = jwt.decode(token, s.jwt_secret_key, algorithms=[s.jwt_algorithm])
+        payload = jwt.decode(
+            token, s.jwt_secret_key, algorithms=[s.jwt_algorithm], options={"require": ["exp", "iat", "sub", "type"]}
+        )
     except jwt.ExpiredSignatureError as exc:
         raise UnauthorizedError("Token has expired") from exc
     except jwt.PyJWTError as exc:
@@ -53,6 +56,10 @@ def decode_token(token: str, expected_type: TokenType) -> uuid.UUID:
     if payload.get("type") != expected_type:
         raise UnauthorizedError("Wrong token type")
     try:
-        return uuid.UUID(payload["sub"])
-    except (KeyError, ValueError) as exc:
+        return uuid.UUID(payload["sub"]), int(payload.get("ver", 0))
+    except (KeyError, ValueError, TypeError) as exc:
         raise UnauthorizedError("Invalid token subject") from exc
+
+
+def decode_token(token: str, expected_type: TokenType) -> uuid.UUID:
+    return decode_claims(token, expected_type)[0]

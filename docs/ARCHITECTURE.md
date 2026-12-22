@@ -114,32 +114,29 @@ Conventions:
 
 ## Security
 
-What is implemented:
+The full statement of what is implemented, tested, unverified and missing is `docs/SECURITY.md`. In short:
 
-* bcrypt password hashing; JWT access and refresh tokens with typed claims. In `APP_ENV=production` the app refuses to
-  start with the default development `JWT_SECRET_KEY`.
-* Ownership is enforced in the repositories (`WHERE user_id = :me`); another user's resource returns **404**, not 403,
-  so existence is not revealed. Tests cover complaints, evidence, drafts, investigations, submissions and follow-ups
-  (`test_ownership_is_enforced_everywhere`, `test_workflow_ownership`, `test_follow_up_endpoints`).
-* Upload validation: extension allow-list, magic-byte sniffing, size cap, sanitised filenames, server-generated storage
-  names; files are never served from a static path and downloads go through an authenticated endpoint.
-* CORS allow-list from settings; secrets only from the environment; `.env` is git-ignored.
-* Log redaction masks passwords, tokens and keys; documents' contents are not logged.
-* Rate limiting on register, login and refresh (`RATE_LIMIT_PER_MINUTE`, default 30 per client and path).
-* Provider keys exist only on the server. The frontend bundle contains no secrets.
+* bcrypt passwords; JWT access/refresh tokens with typed claims and a per-user `token_version` (password change/reset or
+  "sign out everywhere" invalidates every issued token). Production refuses a default or short (<32) secret and wildcard CORS.
+* Ownership is enforced in the repositories; another user's resource is a 404. A test walks every route in the OpenAPI
+  document and asserts that all but the documented public ones answer 401 without credentials.
+* One pure-ASGI middleware (`core/middleware.py`) sets the request id, resolves the client address (proxy-aware, off by
+  default), and adds security headers: nosniff, frame-deny, no-referrer, an API-only CSP, `no-store` on API responses and
+  HSTS in production. nginx adds a CSP for the SPA.
+* Uploads: extension allow-list, magic bytes, size cap, generated storage names, attachment-only downloads, a pluggable
+  malware-scan interface (`security/malware.py`; ClamAV adapter, off by default) and a static PDF active-content flag.
+* Audit trail (`core/audit.py`, table `audit_events`), a user-visible activity list, a JSON data export and account deletion.
+* Optional HttpOnly refresh cookie with a CSRF guard (`AUTH_REFRESH_COOKIE`, off by default).
+* Log redaction; SDK loggers pinned to WARNING so prompts and documents are never written to logs.
 
-Trade-offs and limits you should know about:
+Trade-offs you should know about (details in SECURITY.md):
 
-* **Tokens are kept in `localStorage`.** This is simple and survives reloads but is readable by any script that runs in
-  the page, so an XSS bug would expose a session. Mitigations here: React escapes output, there is no
-  `dangerouslySetInnerHTML`, and nginx sends `nosniff`, frame-deny and referrer-policy headers. **No
-  Content-Security-Policy is set**; add one before a public deployment. For a stricter deployment, move the refresh token to an
-  `HttpOnly; SameSite` cookie and add CSRF protection; that is not done.
-* **The rate limiter is in-process memory.** It is per API process and resets on restart; with several workers each has
-  its own counters. Use a gateway or a Redis-backed limiter if you scale out.
-* **No password-reset email.** The "Forgot password" screen is UI only and says plainly that nothing is sent.
-* **No email notifications.** Preferences are stored, but no flow sends email in any mode.
-* **Account deletion** removes the user's complaints, evidence rows and stored files.
+* The access token is still kept in `localStorage`; an XSS bug would expose it for its 30 minutes. Cookie mode protects only
+  the refresh token.
+* The rate limiter and login lock-out are in-process memory (per worker, reset on restart).
+* Refresh tokens are stateless: a stolen one stays valid until it expires, the password changes, or "sign out everywhere".
+* Account deletion removes the user's data and files; anonymised-by-design audit rows (user id, truncated IP) remain until
+  `AUDIT_RETENTION_DAYS`.
 
 ## Ambiguities resolved (documented decisions)
 

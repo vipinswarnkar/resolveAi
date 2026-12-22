@@ -109,6 +109,7 @@ Docker · GitHub Actions · Pytest · Vitest · Playwright
 
 | Document | Contents |
 |---|---|
+| [docs/SECURITY.md](docs/SECURITY.md) | Implemented controls, unverified items, known gaps, deployment checklist |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, design decisions, frontend layout, security and known limits |
 | [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md) | The graph, each agent, routing rules, checkpoints, retries, anti-hallucination controls |
 | [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | Conventions, error codes and the generated endpoint table |
@@ -127,7 +128,7 @@ docs/       Architecture, agent workflow, API, schema, integration and developme
 
 ## Security notes
 
-Never commit `.env` or keys. Provider keys are read on the server only and never reach the browser. Before a public
-deployment, set a strong `JWT_SECRET_KEY` (the app refuses the default in production), restrict `CORS_ORIGINS`, add a
-Content-Security-Policy, consider moving tokens from `localStorage` to `HttpOnly` cookies, and replace the in-process rate
-limiter. These trade-offs are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#security).
+Never commit `.env` or keys. Provider keys are read on the server only and never reach the browser. Hardening for a public
+deployment (headers and CSP, session revocation, audit log, upload scanning interface, data export) is implemented but
+**has had no independent security review and no regulatory assessment**; read [docs/SECURITY.md](docs/SECURITY.md) for what is
+tested, what is unverified, and the pre-deployment checklist.

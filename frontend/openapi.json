@@ -99,11 +99,18 @@
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/RefreshRequest"
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/RefreshRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Data"
        }
       }
-     },
-     "required": true
+     }
     },
     "responses": {
      "200": {
@@ -127,6 +134,39 @@
       }
      }
     }
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "tags": [
+     "Authentication"
+    ],
+    "summary": "Clear the refresh cookie on this browser (does not revoke other sessions)",
+    "operationId": "logout_api_v1_auth_logout_post",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/logout-all": {
+   "post": {
+    "tags": [
+     "Authentication"
+    ],
+    "summary": "Sign out of every device: invalidates all issued tokens",
+    "operationId": "logout_all_api_v1_auth_logout_all_post",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
    }
   },
   "/api/v1/auth/me": {
@@ -408,6 +448,60 @@
       }
      }
     }
+   }
+  },
+  "/api/v1/auth/me/export": {
+   "get": {
+    "tags": [
+     "Authentication"
+    ],
+    "summary": "Download everything held about me as JSON",
+    "operationId": "export_me_api_v1_auth_me_export_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/auth/me/activity": {
+   "get": {
+    "tags": [
+     "Authentication"
+    ],
+    "summary": "My recent security events",
+    "operationId": "my_activity_api_v1_auth_me_activity_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SecurityEventOut"
+         },
+         "type": "array",
+         "title": "Response My Activity Api V1 Auth Me Activity Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
    }
   },
   "/api/v1/complaints": {
@@ -4070,15 +4164,20 @@
    "RefreshRequest": {
     "properties": {
      "refresh_token": {
-      "type": "string",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
       "title": "Refresh Token"
      }
     },
     "type": "object",
-    "required": [
-     "refresh_token"
-    ],
-    "title": "RefreshRequest"
+    "title": "RefreshRequest",
+    "description": "The body is optional: with AUTH_REFRESH_COOKIE=true the refresh token travels in an HttpOnly cookie instead."
    },
    "RegisterRequest": {
     "properties": {
@@ -4196,6 +4295,41 @@
      "new_password"
     ],
     "title": "ResetPasswordRequest"
+   },
+   "SecurityEventOut": {
+    "properties": {
+     "event": {
+      "type": "string",
+      "title": "Event"
+     },
+     "outcome": {
+      "type": "string",
+      "title": "Outcome"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "ip": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ip"
+     }
+    },
+    "type": "object",
+    "required": [
+     "event",
+     "outcome",
+     "created_at"
+    ],
+    "title": "SecurityEventOut"
    },
    "StatusCount": {
     "properties": {
