@@ -61,6 +61,8 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements*
       - run: pip install -r requirements.lock -r requirements-dev.txt
+      - name: Tesseract (so the real-binary OCR test runs instead of skipping)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr
       - name: No provider credentials are visible to the tests
         run: |
           if env | grep -E '^(ANTHROPIC|QWEN|TAVILY|GOOGLE_SEARCH|OCR|EMBEDDING|RESEND|LANGSMITH)_API_KEY=.+'; then

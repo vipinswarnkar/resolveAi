@@ -7,6 +7,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app
 
+# Optional local OCR engine (OCR_PROVIDER=tesseract). Adds ~100 MB, so it is opt-in:
+#   docker build --build-arg INSTALL_TESSERACT=true --build-arg TESSERACT_LANGS="eng hin" backend
+ARG INSTALL_TESSERACT=false
+ARG TESSERACT_LANGS="eng"
+RUN if [ "$INSTALL_TESSERACT" = "true" ]; then \
+      apt-get update && apt-get install -y --no-install-recommends tesseract-ocr \
+        $(for l in $TESSERACT_LANGS; do echo "tesseract-ocr-$l"; done | grep -v 'tesseract-ocr-eng$' || true) \
+      && rm -rf /var/lib/apt/lists/*; \
+    fi
+
 # requirements.lock pins every transitive dependency (requirements.txt holds only the lower bounds we ask for).
 COPY requirements.lock .
 RUN pip install -r requirements.lock

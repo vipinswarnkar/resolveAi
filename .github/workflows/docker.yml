@@ -6,9 +6,9 @@ name: Docker images
 on:
   push:
     branches: [main]
-    paths: ["backend/**", "frontend/**", "docker-compose.yml", ".github/workflows/docker.yml"]
+    paths: ["backend/**", "frontend/**", "docker-compose*.yml", ".github/workflows/docker.yml"]
   pull_request:
-    paths: ["backend/**", "frontend/**", "docker-compose.yml", ".github/workflows/docker.yml"]
+    paths: ["backend/**", "frontend/**", "docker-compose*.yml", ".github/workflows/docker.yml"]
   workflow_dispatch:
 
 permissions:

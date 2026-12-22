@@ -1,0 +1,86 @@
+name: Ops scripts
+
+# Backup/restore round trip against a real PostgreSQL, shell lint, and the production compose overlay. No credentials, nothing
+# is deployed, nothing is pushed.
+
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "docker-compose*.yml", ".env.production.example", "backend/migrations/**", ".github/workflows/ops.yml"]
+  pull_request:
+    paths: ["scripts/**", "docker-compose*.yml", ".env.production.example", "backend/migrations/**", ".github/workflows/ops.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ops-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+
+  compose-prod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Production overlay is valid and refuses to render without its secrets
+        run: |
+          if docker compose -f docker-compose.yml -f docker-compose.prod.yml config -q 2>/dev/null; then
+            echo "the production overlay rendered without POSTGRES_PASSWORD/JWT_SECRET_KEY/CORS_ORIGINS" >&2; exit 1
+          fi
+          cp .env.production.example .env.production
+          sed -i 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=ci-only/; s/^JWT_SECRET_KEY=$/JWT_SECRET_KEY=ci-only-ci-only-ci-only-ci-only-ci-only/' .env.production
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.production config -q
+      - name: Nothing but the frontend publishes a port in production
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.production config --format json > cfg.json
+          python3 - <<'PY'
+          import json
+          c = json.load(open("cfg.json"))
+          pub = {n: [p.get("published") for p in s.get("ports", [])] for n, s in c["services"].items() if s.get("ports")}
+          assert list(pub) == ["frontend"], pub
+          print("published:", pub)
+          PY
+
+  backup-restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: resolveai
+          POSTGRES_PASSWORD: resolveai
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U resolveai" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: resolveai
+      PGPASSWORD: resolveai
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*
+      - run: pip install -r backend/requirements.lock
+      - name: PostgreSQL 16 client tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client-16 || sudo apt-get install -y --no-install-recommends postgresql-client
+      - name: Backup, verify, restore, refuse-to-overwrite and tamper checks
+        run: PYTHON=python scripts/test_backup_restore.sh

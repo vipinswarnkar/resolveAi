@@ -1,0 +1,108 @@
+# Production overlay. Use it WITH the base file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# Needs Docker Compose >= 2.24 (uses !reset / !override). What it changes compared with the development defaults:
+#   * no data service (db, redis, qdrant) or the API publishes a host port; only the frontend does, on loopback, for a
+#     TLS-terminating reverse proxy that you run in front of it (see docs/DEPLOYMENT_GUIDE.md)
+#   * secrets have no default: compose refuses to start if POSTGRES_PASSWORD is missing
+#   * migrations run once in a dedicated `migrate` job; the API no longer migrates on start, so you can run more than one
+#   * our own containers (backend, worker, beat, migrate; already non-root) drop all Linux capabilities and cannot gain
+#     privileges
+#   * the Qdrant and Redis images are pinned, restart policy is always-on, and memory limits are set
+#
+# NOT verified: this file has been validated with `docker compose config` only. No image was built and no container was
+# started in the environment where it was written (see docs/DOCKER_VALIDATION.md). Treat the first deploy as a test.
+name: resolveai
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-prod-env: &prod-env
+  APP_ENV: production
+  MOCK_MODE: "false"
+  DATABASE_URL: postgresql+psycopg://resolveai:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}@db:5432/resolveai
+  JWT_SECRET_KEY: ${JWT_SECRET_KEY:?set JWT_SECRET_KEY (32+ random characters) in .env.production}
+  CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS to your public https origin}
+
+services:
+  db:
+    ports: !reset []
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+    # No capability dropping on the third-party data services: their entrypoints start as root, chown the data
+    # directory and drop to their own user, which needs CAP_CHOWN/SETUID/SETGID. Our own containers run as uid 10001.
+
+  redis:
+    ports: !reset []
+    restart: always
+
+  qdrant:
+    ports: !reset []
+    restart: always
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-}
+
+  migrate:
+    build: ./backend
+    init: true
+    restart: "no"
+    env_file:
+      - path: .env.production
+        required: false
+    depends_on:
+      db: { condition: service_healthy }
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      <<: *prod-env
+    <<: *hardening
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  backend:
+    ports: !reset []
+    restart: always
+    env_file: !override
+      - path: .env.production
+        required: true
+    depends_on: !override
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    command: !override ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers"]
+    environment:
+      <<: *prod-env
+      FORWARDED_ALLOW_IPS: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+    <<: *hardening
+    deploy:
+      resources: { limits: { memory: 1g } }
+
+  worker:
+    restart: always
+    env_file: !override
+      - path: .env.production
+        required: true
+    environment:
+      <<: *prod-env
+    <<: *hardening
+    deploy:
+      resources: { limits: { memory: 2g } }
+
+  beat:
+    restart: always
+    env_file: !override
+      - path: .env.production
+        required: true
+    environment:
+      <<: *prod-env
+    <<: *hardening
+    deploy:
+      resources: { limits: { memory: 256m } }
+
+  frontend:
+    restart: always
+    # Loopback only: put your TLS-terminating proxy (Caddy, nginx, a cloud load balancer) in front of this port.
+    ports: !override
+      - "${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_PORT:-8080}:80"
