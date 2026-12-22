@@ -1,0 +1,3838 @@
+{
+ "alt_drafts": {
+  "commission_prep": {
+   "approved_at": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "content": "CONSUMER COMMISSION FILING PREPARATION DRAFT\nThis is a preparation aid, NOT a legal filing or legal advice. Review it with a qualified legal professional before filing on e-Jagriti.\n\n1. Parties\n- Complainant: Demo Visitor\n  Email: recorder@example.com\n  Phone: [Not provided]\n  Address: [Not provided]\n- Opposite party: CoolBreeze Appliances Pvt Ltd\n\n2. Jurisdiction (to be verified)\nBased on the amount paid (Rs 3,500.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.\n\n3. Limitation (to be verified)\n- Indicative limitation date for a consumer commission case: 11 December 2028. Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.\n\n4. Facts\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n- 11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).\n- Issue: 'Free installation' advertised, then charged at delivery.\n- 17 December 2026: Complaint raised with the company; the matter remains unresolved.\n\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted the company on 17 December 2026, but the matter has not been resolved.\n\n5. Attempts at resolution\n- Contacted the company on 17 December 2026: Called the customer line and emailed; was told the offer terms are 'subject to model'.\n\n6. Provisions that may be relevant (to be confirmed with a legal professional)\n- Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance) (pre-litigation grievance)\n- Consumer Protection Act, 2019 - Section 35 (filing a consumer complaint)\n- Consumer Protection Act, 2019 - Section 69 (limitation period)\n- Consumer Protection Act, 2019 - Section 34 (district commission jurisdiction)\n- Department of Consumer Affairs, Government of India - e-Jagriti (guidance) (online case filing)\n\n7. Relief sought\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Annexures\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n",
+   "created_at": "2026-12-22T08:59:51.769234",
+   "draft_type": "commission_prep",
+   "id": "6e18f832-626f-4a67-93f3-5d31cd077e59",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "advert_screenshot.txt: The transaction date is confirmed by the documents",
+     "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+     "installation_receipt.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-69",
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 6
+  },
+  "company_complaint": {
+   "approved_at": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "content": "Subject: Complaint regarding other: 1.5 ton split air conditioner (Order/Ref: CB-AC-318820)\nTo: The Grievance Officer / Customer Support, CoolBreeze Appliances Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n2. Chronology of facts\n- 11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).\n- Issue: 'Free installation' advertised, then charged at delivery.\n- 17 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted your team on 17 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- The transaction date is confirmed by the documents (advert_screenshot.txt)\n- Payment of Rs 3,500.00 is documented (installation_receipt.txt)\n- The transaction date is confirmed by the documents (installation_receipt.txt)\n\n5. Relevant company policy\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service: \"By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms) [simulated source]\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal: \"Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Resolution requested\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:51.715968",
+   "draft_type": "company_complaint",
+   "id": "375384af-6b32-463c-8861-c3b9e39b16e8",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "advert_screenshot.txt: The transaction date is confirmed by the documents",
+     "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+     "installation_receipt.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-69",
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 2
+  },
+  "escalation_letter": {
+   "approved_at": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "content": "Subject: Escalation of unresolved complaint: 1.5 ton split air conditioner (Order/Ref: CB-AC-318820)\nTo: The Nodal / Appellate Grievance Officer, CoolBreeze Appliances Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\nI first raised this complaint on 17 December 2026 and it remains unresolved. I am escalating it for senior review.\n\n1. Transaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n2. Description of the issue\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted your team on 17 December 2026, but the matter has not been resolved.\n\n3. Previous communication\n- Called the customer line and emailed; was told the offer terms are 'subject to model'.\n\n4. Resolution requested\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\nIf this remains unresolved, I may pursue the remedies available to me, including the National Consumer Helpline and the appropriate Consumer Commission.\n\nSupporting documents\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:51.742452",
+   "draft_type": "escalation_letter",
+   "id": "a3c1e579-5934-4bbf-aef8-6ad15aae8750",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "advert_screenshot.txt: The transaction date is confirmed by the documents",
+     "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+     "installation_receipt.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-69",
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 4
+  },
+  "follow_up": {
+   "approved_at": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "content": "Subject: Follow-up: unresolved complaint (Order/Ref: CB-AC-318820)\nTo: CoolBreeze Appliances Pvt Ltd Customer Support\nDate: 22 December 2026\n\nI wrote to you on 17 December 2026 regarding other for 1.5 ton split air conditioner (Order/Ref: CB-AC-318820), and have not received a satisfactory resolution.\n\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\nPlease confirm the status and expected resolution date.\n\nRegards,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:51.755311",
+   "draft_type": "follow_up",
+   "id": "841b6242-d622-474f-a784-cab30e6e7a40",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "advert_screenshot.txt: The transaction date is confirmed by the documents",
+     "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+     "installation_receipt.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-69",
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 5
+  },
+  "nch_grievance": {
+   "approved_at": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "content": "Grievance against: CoolBreeze Appliances Pvt Ltd\nCategory: other\n\nTransaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\nSteps already taken\n- First contacted the company on: 17 December 2026\n- Outcome: Called the customer line and emailed; was told the offer terms are 'subject to model'.\n\nDescription of the grievance\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted the company on 17 December 2026, but the matter has not been resolved.\n\nEvidence available\n- The transaction date is confirmed by the documents (advert_screenshot.txt)\n- Payment of Rs 3,500.00 is documented (installation_receipt.txt)\n- The transaction date is confirmed by the documents (installation_receipt.txt)\n\nResolution sought\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n",
+   "created_at": "2026-12-22T08:59:51.729255",
+   "draft_type": "nch_grievance",
+   "id": "7c97f235-faad-456b-af9e-947e93034dc5",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "advert_screenshot.txt: The transaction date is confirmed by the documents",
+     "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+     "installation_receipt.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-69",
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 3
+  }
+ },
+ "approved": {
+  "approval": {
+   "draft": {
+    "approved_at": "2026-12-22T08:59:51.604150",
+    "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+    "content": "Subject: Complaint regarding other: 1.5 ton split air conditioner (Order/Ref: CB-AC-318820)\nTo: The Grievance Officer / Customer Support, CoolBreeze Appliances Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n2. Chronology of facts\n- 11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).\n- Issue: 'Free installation' advertised, then charged at delivery.\n- 17 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted your team on 17 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- The transaction date is confirmed by the documents (advert_screenshot.txt)\n- Payment of Rs 3,500.00 is documented (installation_receipt.txt)\n- The transaction date is confirmed by the documents (installation_receipt.txt)\n\n5. Relevant company policy\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service: \"By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms) [simulated source]\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal: \"Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Resolution requested\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+    "created_at": "2026-12-22T08:59:51.510837",
+    "draft_type": "company_complaint",
+    "id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "advert_screenshot.txt: The transaction date is confirmed by the documents",
+      "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+      "installation_receipt.txt: The transaction date is confirmed by the documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      },
+      {
+       "kb_id": "cpa-35",
+       "provision": "Consumer Protection Act, 2019 - Section 35",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      },
+      {
+       "kb_id": "cpa-69",
+       "provision": "Consumer Protection Act, 2019 - Section 69",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-34",
+       "provision": "Consumer Protection Act, 2019 - Section 34",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ejagriti-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      },
+      {
+       "kb_id": "cpa-2-9",
+       "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Some fields are '[Not provided]'. Fill them in before sending.",
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   },
+   "workflow_status": "completed"
+  },
+  "complaint": {
+   "category": "other",
+   "company_name": "CoolBreeze Appliances Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:51.340354",
+   "description": "The advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.",
+   "desired_resolution": "Refund of the Rs 3,500 installation charge as advertised",
+   "id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "order_reference": "CB-AC-318820",
+   "prior_contact_date": "2026-12-17",
+   "prior_contact_summary": "Called the customer line and emailed; was told the offer terms are 'subject to model'.",
+   "product_or_service": "1.5 ton split air conditioner",
+   "status": "approved",
+   "title": "'Free installation' advertised, then charged at delivery",
+   "transaction_amount": "3500.00",
+   "transaction_date": "2026-12-11",
+   "updated_at": "2026-12-22T08:59:51.625711"
+  },
+  "draft": {
+   "approved_at": "2026-12-22T08:59:51.604150",
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "content": "Subject: Complaint regarding other: 1.5 ton split air conditioner (Order/Ref: CB-AC-318820)\nTo: The Grievance Officer / Customer Support, CoolBreeze Appliances Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n2. Chronology of facts\n- 11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).\n- Issue: 'Free installation' advertised, then charged at delivery.\n- 17 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted your team on 17 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- The transaction date is confirmed by the documents (advert_screenshot.txt)\n- Payment of Rs 3,500.00 is documented (installation_receipt.txt)\n- The transaction date is confirmed by the documents (installation_receipt.txt)\n\n5. Relevant company policy\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service: \"By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms) [simulated source]\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal: \"Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Resolution requested\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:51.510837",
+   "draft_type": "company_complaint",
+   "id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "advert_screenshot.txt: The transaction date is confirmed by the documents",
+     "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+     "installation_receipt.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-69",
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": "2026-12-22T08:59:51.604150",
+    "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+    "content": "Subject: Complaint regarding other: 1.5 ton split air conditioner (Order/Ref: CB-AC-318820)\nTo: The Grievance Officer / Customer Support, CoolBreeze Appliances Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n2. Chronology of facts\n- 11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).\n- Issue: 'Free installation' advertised, then charged at delivery.\n- 17 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted your team on 17 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- The transaction date is confirmed by the documents (advert_screenshot.txt)\n- Payment of Rs 3,500.00 is documented (installation_receipt.txt)\n- The transaction date is confirmed by the documents (installation_receipt.txt)\n\n5. Relevant company policy\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service: \"By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms) [simulated source]\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal: \"Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Resolution requested\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+    "created_at": "2026-12-22T08:59:51.510837",
+    "draft_type": "company_complaint",
+    "id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "advert_screenshot.txt: The transaction date is confirmed by the documents",
+      "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+      "installation_receipt.txt: The transaction date is confirmed by the documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      },
+      {
+       "kb_id": "cpa-35",
+       "provision": "Consumer Protection Act, 2019 - Section 35",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      },
+      {
+       "kb_id": "cpa-69",
+       "provision": "Consumer Protection Act, 2019 - Section 69",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-34",
+       "provision": "Consumer Protection Act, 2019 - Section 34",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ejagriti-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      },
+      {
+       "kb_id": "cpa-2-9",
+       "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Some fields are '[Not provided]'. Fill them in before sending.",
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.412071",
+     "event_type": "workflow_started",
+     "id": 109,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.419445",
+     "event_type": "supervisor_routed",
+     "id": 110,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:51.424724",
+     "event_type": "agent_started",
+     "id": 111,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:51.430803",
+     "event_type": "agent_completed",
+     "id": 112,
+     "message": "Intake Agent finished: category 'other', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'other', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.438113",
+     "event_type": "supervisor_routed",
+     "id": 113,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:51.452047",
+     "event_type": "agent_started",
+     "id": 114,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:51.450033",
+     "event_type": "agent_started",
+     "id": 115,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:51.465240",
+     "event_type": "agent_completed",
+     "id": 116,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:51.468914",
+     "event_type": "agent_started",
+     "id": 117,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:51.473707",
+     "event_type": "agent_completed",
+     "id": 118,
+     "message": "Evidence Intelligence Agent finished: 3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)"
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:51.481543",
+     "event_type": "agent_completed",
+     "id": 119,
+     "message": "Policy Research Agent finished: 2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "2 policy finding(s) from 2 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.487501",
+     "event_type": "supervisor_routed",
+     "id": 120,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:51.493914",
+     "event_type": "agent_started",
+     "id": 121,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:51.498327",
+     "event_type": "agent_completed",
+     "id": 122,
+     "message": "Eligibility and Routing Agent finished: recommended channel: company_support; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: company_support; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.502690",
+     "event_type": "supervisor_routed",
+     "id": 123,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:51.507602",
+     "event_type": "agent_started",
+     "id": 124,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:51.514178",
+     "event_type": "agent_completed",
+     "id": 125,
+     "message": "Complaint Drafting Agent finished: company_complaint draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "company_complaint draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.518707",
+     "event_type": "supervisor_routed",
+     "id": 126,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.521125",
+     "event_type": "validation_completed",
+     "id": 127,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 4,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.525536",
+     "event_type": "supervisor_routed",
+     "id": 128,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.533583",
+     "event_type": "workflow_paused",
+     "id": 129,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against CoolBreeze Appliances Pvt Ltd about a consumer grievance is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the company's own support. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "evidence",
+         "message": "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+         "severity": "warning"
+        },
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.606983",
+     "event_type": "workflow_resumed",
+     "id": 130,
+     "message": "Draft v1 approved by you. Preparing the filing package",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.615265",
+     "event_type": "supervisor_routed",
+     "id": 131,
+     "message": "Supervisor routed to: filing",
+     "payload": {
+      "next": "filing"
+     }
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:51.620969",
+     "event_type": "agent_started",
+     "id": 132,
+     "message": "Filing and Tracking Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:51.628537",
+     "event_type": "agent_completed",
+     "id": 133,
+     "message": "Filing and Tracking Agent finished: Company customer support / grievance officer package prepared (SIMULATED); user must file it",
+     "payload": {
+      "summary": "Company customer support / grievance officer package prepared (SIMULATED); user must file it"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.634509",
+     "event_type": "supervisor_routed",
+     "id": 134,
+     "message": "Supervisor routed to: finalize",
+     "payload": {
+      "next": "finalize"
+     }
+    },
+    {
+     "agent_name": null,
+     "created_at": "2026-12-22T08:59:51.639271",
+     "event_type": "workflow_completed",
+     "id": 135,
+     "message": "Investigation complete: filing package is ready",
+     "payload": {
+      "degraded_agents": [],
+      "draft_id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+      "draft_version": 1,
+      "errors": [],
+      "recommended_channel": "company_support",
+      "simulated": true,
+      "submission": {
+       "channel": "company_support",
+       "is_simulated": true,
+       "requires_user_submission": true,
+       "submission_id": "a0d2ea77-24b4-4da9-a44b-847dbd87c227"
+      },
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against CoolBreeze Appliances Pvt Ltd about a consumer grievance is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the company's own support. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "evidence",
+         "message": "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+         "severity": "warning"
+        },
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "22de8adb-381d-44cf-88e4-02df813e0704",
+   "last_event_id": 135,
+   "workflow_status": "completed"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.409640",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "nch"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-12-11",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: Company customer support / grievance officer. You contacted the company only 5 days ago. Allow at least 7 days (a product guideline) before escalating. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 3,500.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [],
+    "next_steps": [
+     "Send a follow-up to the company and keep the proof of sending."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company only 5 days ago. Allow at least 7 days (a product guideline) before escalating."
+    ],
+    "recommended_channel": "company_support",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [
+       "2026-12-11"
+      ],
+      "doc_type": "screenshot",
+      "evidence_id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e",
+      "filename": "advert_screenshot.txt",
+      "key_statements": [],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [
+       3500.0
+      ],
+      "companies": [
+       "CoolBreeze Appliances Pvt Ltd"
+      ],
+      "dates": [
+       "2026-12-11"
+      ],
+      "doc_type": "receipt",
+      "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+      "filename": "installation_receipt.txt",
+      "key_statements": [],
+      "order_ids": [
+       "CB-AC-3188"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "4db0e970-908e-4e66-acc3-3d08e436b74d",
+      "filename": "support_email.txt",
+      "key_statements": [],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [
+     {
+      "description": "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+      "evidence_ids": [
+       "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43"
+      ],
+      "severity": "warning"
+     }
+    ],
+    "links": [
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e",
+      "excerpt": "Date 2026-12-11",
+      "filename": "advert_screenshot.txt"
+     },
+     {
+      "claim": "Payment of Rs 3,500.00 is documented",
+      "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+      "excerpt": "Amount Rs 3,500.00 appears in the document",
+      "filename": "installation_receipt.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+      "excerpt": "Date 2026-12-11",
+      "filename": "installation_receipt.txt"
+     }
+    ],
+    "missing_evidence": [],
+    "overall_strength": "medium",
+    "summary": "3 of 3 uploaded document(s) yielded readable text. 3 statement(s) link directly to your complaint. 1 inconsistency(ies) need your attention.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.429155",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "b498fb31-1f45-467a-a9f5-8a588dd6189b",
+     "input_summary": "other complaint against CoolBreeze Appliances Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'other', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.423227",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.480106",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "34805879-3c08-4b32-89e0-a6ebd221f68d",
+     "input_summary": "policies for CoolBreeze Appliances Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.448215",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.463831",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "dcdf6397-8838-44e7-8cfe-1a342861df70",
+     "input_summary": "category other",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.450434",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.472357",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "d5c30420-1587-405d-8f45-37bca7d0fd1c",
+     "input_summary": "3 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.467621",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.497126",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "cfd95b90-3c2d-4772-a749-77ecf2af3bb8",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: company_support; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.491599",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.512725",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "43e91e08-5e40-498d-bc51-6fcee88fbff0",
+     "input_summary": "draft for channel company_support",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "company_complaint draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.505986",
+     "status": "completed"
+    },
+    {
+     "agent_name": "filing",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.627304",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "9f3315ff-939a-4146-ba89-519a56918cf3",
+     "input_summary": "filing package for company_support",
+     "input_tokens": 0,
+     "llm_calls": 0,
+     "llm_model": null,
+     "llm_provider": null,
+     "output_summary": "Company customer support / grievance officer package prepared (SIMULATED); user must file it",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.619602",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "degraded_agents": [],
+    "draft_id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+    "draft_version": 1,
+    "errors": [],
+    "recommended_channel": "company_support",
+    "simulated": true,
+    "submission": {
+     "channel": "company_support",
+     "is_simulated": true,
+     "requires_user_submission": true,
+     "submission_id": "a0d2ea77-24b4-4da9-a44b-847dbd87c227"
+    },
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against CoolBreeze Appliances Pvt Ltd about a consumer grievance is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the company's own support. Nothing is filed for you.",
+      "strengths": [
+       "3 evidence document(s) were read and checked against your details.",
+       "2 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "evidence",
+       "message": "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+       "severity": "warning"
+      },
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "22de8adb-381d-44cf-88e4-02df813e0704",
+   "intake_result": {
+    "amount": 3500.0,
+    "category": "other",
+    "chronology": [
+     "11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).",
+     "Issue: 'Free installation' advertised, then charged at delivery.",
+     "17 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "CoolBreeze Appliances Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Refund of the Rs 3,500 installation charge as advertised",
+    "follow_up_questions": [
+     "Is there anything else the company told you about this issue?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "CB-AC-318820",
+    "product_or_service": "1.5 ton split air conditioner",
+    "summary": "Complaint against CoolBreeze Appliances Pvt Ltd concerning a consumer grievance. The advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the da",
+    "transaction_date": "2026-12-11",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "terms",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:51.455743Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's terms terms as retrieved from the source.",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service"
+     },
+     {
+      "clause_excerpt": "Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "support",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:51.455775Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's support terms as retrieved from the source.",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "CoolBreeze Appliances Pvt Ltd terms of service",
+     "CoolBreeze Appliances Pvt Ltd customer support grievance"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:51.455743Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:51.455775Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "pre-litigation grievance",
+      "confidence": 0.23,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "nch-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.22821773229381925,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "url": "https://consumerhelpline.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter."
+     },
+     {
+      "concept": "filing a consumer complaint",
+      "confidence": 0.22,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-35",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.21979349113192903,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 35",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline."
+     },
+     {
+      "concept": "limitation period",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-69",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 69",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains."
+     },
+     {
+      "concept": "district commission jurisdiction",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-34",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 34",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This explains where a complaint may eventually be filed if the matter is not resolved through the company or the helpline."
+     },
+     {
+      "concept": "online case filing",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "ejagriti-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "e-Jagriti is the portal for formal consumer commission cases and is the later escalation step if pre-litigation routes fail."
+     },
+     {
+      "concept": "consumer rights",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-9",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(9)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "Your complaint is about a consumer grievance. The consumer rights described here (such as the right to be informed and the right to seek redressal) are the general framework under which a consumer can raise this kind of grievance."
+     },
+     {
+      "concept": "pecuniary jurisdiction",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021",
+      "kb_id": "jur-2021",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The amount you paid determines which Commission would hear a formal case, if you escalate."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter.",
+     "id": "fa88022f-347a-4914-8e5f-af4a1a9024d0",
+     "relevance_score": 0.23,
+     "retrieved_at": "2026-12-22T08:59:51.461985",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+     "url": "https://consumerhelpline.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline.",
+     "id": "68d49fdf-6013-4a90-96f5-b98556d4149b",
+     "relevance_score": 0.22,
+     "retrieved_at": "2026-12-22T08:59:51.462044",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 35",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains.",
+     "id": "cae18206-aa08-4ce5-94cf-b0f71d09420f",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462050",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 69",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This explains where a complaint may eventually be filed if the matter is not resolved through the company or the helpline.",
+     "id": "a89a1b21-1211-4408-9957-64d8b64106ef",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462054",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 34",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "e-Jagriti is the portal for formal consumer commission cases and is the later escalation step if pre-litigation routes fail.",
+     "id": "b7327824-02ff-4c11-bfc7-53ef2aed5e88",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462057",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "Your complaint is about a consumer grievance. The consumer rights described here (such as the right to be informed and the right to seek redressal) are the general framework under which a consumer can raise this kind of grievance.",
+     "id": "dd35f321-3952-4d35-99ae-60f3bb6c4ffe",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462061",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(9)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The amount you paid determines which Commission would hear a formal case, if you escalate.",
+     "id": "2a91624a-233d-441c-823b-27659f79f753",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462064",
+     "source_type": "legal",
+     "title": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+     "id": "4eecf185-3ec9-42fe-8ea8-3e89fa067168",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:51.455743",
+     "source_type": "policy",
+     "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+     "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.",
+     "id": "d7597951-baa4-40ce-81d5-c8f414427597",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:51.455775",
+     "source_type": "policy",
+     "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+     "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support",
+     "verification_status": "simulated"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:51.637689",
+   "workflow_status": "completed"
+  },
+  "submission": {
+   "channel": "company_support",
+   "company_response": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.623375",
+   "id": "a0d2ea77-24b4-4da9-a44b-847dbd87c227",
+   "is_simulated": true,
+   "notes": null,
+   "preparation": {
+    "channel": "company_support",
+    "checklist": [
+     {
+      "done": false,
+      "label": "Company grievance/support contact located",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Approved complaint text ready",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Evidence files attached",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Ticket / acknowledgement number saved",
+      "required": false
+     }
+    ],
+    "escalation_recommendation": "If the company does not resolve this within about 7-14 days, escalate to the National Consumer Helpline (pre-litigation).",
+    "fields": {
+     "company_name": "CoolBreeze Appliances Pvt Ltd",
+     "desired_resolution": "Refund of the Rs 3,500 installation charge as advertised",
+     "evidence_files": [
+      "advert_screenshot.txt",
+      "installation_receipt.txt",
+      "support_email.txt"
+     ],
+     "grievance_text": "Subject: Complaint regarding other: 1.5 ton split air conditioner (Order/Ref: CB-AC-318820)\nTo: The Grievance Officer / Customer Support, CoolBreeze Appliances Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n2. Chronology of facts\n- 11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).\n- Issue: 'Free installation' advertised, then charged at delivery.\n- 17 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted your team on 17 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- The transaction date is confirmed by the documents (advert_screenshot.txt)\n- Payment of Rs 3,500.00 is documented (installation_receipt.txt)\n- The transaction date is confirmed by the documents (installation_receipt.txt)\n\n5. Relevant company policy\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service: \"By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms) [simulated source]\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal: \"Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Resolution requested\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+     "order_reference": "CB-AC-318820",
+     "product_or_service": "1.5 ton split air conditioner",
+     "transaction_amount": 3500.0,
+     "transaction_date": "2026-12-11"
+    },
+    "follow_up_plan": [
+     {
+      "action": "Follow up with the company if you have not received a substantive reply.",
+      "after_days": 7
+     },
+     {
+      "action": "If still unresolved, prepare an escalation to the National Consumer Helpline.",
+      "after_days": 14
+     }
+    ],
+    "is_simulated": true,
+    "note": "SIMULATED: this preparation package was generated in mock mode. No grievance has been filed anywhere.",
+    "portal_name": "Company customer support / grievance officer",
+    "portal_url": "",
+    "requires_user_submission": true,
+    "steps": [
+     "Find CoolBreeze Appliances Pvt Ltd's grievance officer / support email or in-app support form.",
+     "Send the approved complaint in writing; keep a dated copy.",
+     "Attach the evidence listed in the draft.",
+     "Save the ticket or acknowledgement number and record it in ResolveAI.",
+     "Allow about a week for a response before escalating."
+    ],
+    "warnings": []
+   },
+   "reference_number": null,
+   "status": "prepared",
+   "submission_date": null,
+   "updated_at": "2026-12-22T08:59:51.623378"
+  },
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:51.340863",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "de57d413-2680-4e84-81af-b7d945f36267",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.350726",
+    "description": "Evidence uploaded: advert_screenshot.txt",
+    "event_type": "evidence_uploaded",
+    "id": "ef9c98cf-daa3-4c5a-becc-1e72ae0fc187",
+    "meta": {
+     "evidence_id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.369238",
+    "description": "Evidence uploaded: installation_receipt.txt",
+    "event_type": "evidence_uploaded",
+    "id": "caa41a9c-4658-4554-a701-40cc90f925dc",
+    "meta": {
+     "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.388721",
+    "description": "Evidence uploaded: support_email.txt",
+    "event_type": "evidence_uploaded",
+    "id": "0b116722-609a-47af-ba99-7c680f2bb07b",
+    "meta": {
+     "evidence_id": "4db0e970-908e-4e66-acc3-3d08e436b74d"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.409353",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "6fe08748-a127-4da9-af44-45352bef9345",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.510607",
+    "description": "Draft v1 generated (company_complaint)",
+    "event_type": "draft_generated",
+    "id": "f6804450-da45-4e0f-b80d-5c302ad05ab6",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.531971",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "45cd0c70-9de7-4dc0-8ab3-2e5bf994334b",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.604626",
+    "description": "You approved draft v1",
+    "event_type": "draft_approved",
+    "id": "95197990-23c8-495e-845c-6a696f8b1a4b",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.622956",
+    "description": "Filing package prepared for Company customer support / grievance officer",
+    "event_type": "submission_prepared",
+    "id": "0eef8f11-3a96-49eb-abe4-097ce53f3014",
+    "meta": {
+     "channel": "company_support",
+     "simulated": true
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.640584",
+    "description": "Investigation complete; filing package prepared",
+    "event_type": "investigation_completed",
+    "id": "6d35c6f5-a824-4495-97e3-c7c9e027d1f5",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": "company_support",
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": true,
+   "next_action": "File on: Company customer support / grievance officer. Then record the reference number here.",
+   "reference_number": null,
+   "stage": "ready_to_file",
+   "submission_date": null,
+   "submission_status": "prepared"
+  }
+ },
+ "created": {
+  "category": "other",
+  "company_name": "CoolBreeze Appliances Pvt Ltd",
+  "consumer_address": null,
+  "consumer_phone": null,
+  "created_at": "2026-12-22T08:59:51.340354",
+  "description": "The advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.",
+  "desired_resolution": "Refund of the Rs 3,500 installation charge as advertised",
+  "id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+  "order_reference": "CB-AC-318820",
+  "prior_contact_date": "2026-12-17",
+  "prior_contact_summary": "Called the customer line and emailed; was told the offer terms are 'subject to model'.",
+  "product_or_service": "1.5 ton split air conditioner",
+  "status": "draft",
+  "title": "'Free installation' advertised, then charged at delivery",
+  "transaction_amount": "3500.00",
+  "transaction_date": "2026-12-11",
+  "updated_at": "2026-12-22T08:59:51.340357"
+ },
+ "evidence": [
+  {
+   "category": "screenshot",
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.349921",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [
+     "2026-12-11"
+    ],
+    "order_ids": []
+   },
+   "extracted_preview": "Screenshot of product page captured on 11/12/2026\nSplit AC 1.5 ton - FREE standard installation included\n",
+   "extraction_status": "completed",
+   "file_size": 105,
+   "id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.0,
+     "classification_signals": [],
+     "classification_strength": "none",
+     "document_type": "other",
+     "fields": {},
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 3500.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-11",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "CoolBreeze Appliances Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "CB-AC-318820",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      105,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "advert_screenshot.txt"
+  },
+  {
+   "category": "receipt",
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.368165",
+   "extracted_info": {
+    "amounts": [
+     3500.0
+    ],
+    "companies": [
+     "CoolBreeze Appliances Pvt Ltd"
+    ],
+    "dates": [
+     "2026-12-11"
+    ],
+    "order_ids": [
+     "CB-AC-3188"
+    ]
+   },
+   "extracted_preview": "TAX INVOICE\nSold by: CoolBreeze Appliances Pvt Ltd\nOrder ID: CB-AC-3188\nDate: 11/12/2026\nInstallation charge\nTotal Rs 3,500.00\n",
+   "extraction_status": "completed",
+   "file_size": 127,
+   "id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "tax\\s+invoice"
+     ],
+     "classification_strength": "low",
+     "document_type": "invoice",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 11/12/2026 Installation charge",
+       "value": "2026-12-11"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "CB-AC-3188",
+       "value": "CB-AC-3188"
+      },
+      "seller": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Sold by: CoolBreeze Appliances Pvt Ltd",
+       "value": "CoolBreeze Appliances Pvt Ltd"
+      },
+      "total_amount": {
+       "confidence": 0.7,
+       "label": "total",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Total Rs 3,500.00",
+       "value": 3500.0
+      }
+     },
+     "link_summary": {
+      "match": 3,
+      "mismatch": 1,
+      "not_found": 0
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "confidence": 0.7,
+       "expected": 3500.0,
+       "extracted": 3500.0,
+       "field": "total_amount",
+       "page": 1,
+       "source_text": "Total Rs 3,500.00",
+       "status": "match"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-12-11",
+       "extracted": "2026-12-11",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 11/12/2026 Installation charge",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "confidence": 0.7,
+       "expected": "CoolBreeze Appliances Pvt Ltd",
+       "extracted": "CoolBreeze Appliances Pvt Ltd",
+       "field": "seller",
+       "page": 1,
+       "source_text": "Sold by: CoolBreeze Appliances Pvt Ltd",
+       "status": "match"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "CB-AC-318820",
+       "extracted": "CB-AC-3188",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "CB-AC-3188",
+       "status": "mismatch"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "CB-AC-3188"
+     ],
+     "simulated": false,
+     "warnings": [
+      "The order reference on this document (CB-AC-3188) differs from the one in your complaint (CB-AC-318820). Check which is right before you rely on either."
+     ]
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      127,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "installation_receipt.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.387799",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: support@coolbreeze.example\nThe free installation offer is subject to model and city. The installation charge is payable.\n",
+   "extraction_status": "completed",
+   "file_size": 127,
+   "id": "4db0e970-908e-4e66-acc3-3d08e436b74d",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: support@coolbreeze.example",
+       "value": "support@coolbreeze.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 3500.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-11",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "CoolBreeze Appliances Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "CB-AC-318820",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      127,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "support_email.txt"
+  }
+ ],
+ "evidence_detail": [
+  {
+   "category": "screenshot",
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.349921",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [
+     "2026-12-11"
+    ],
+    "order_ids": []
+   },
+   "extracted_preview": "Screenshot of product page captured on 11/12/2026\nSplit AC 1.5 ton - FREE standard installation included\n",
+   "extracted_text": "Screenshot of product page captured on 11/12/2026\nSplit AC 1.5 ton - FREE standard installation included\n",
+   "extraction_status": "completed",
+   "file_size": 105,
+   "id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.0,
+     "classification_signals": [],
+     "classification_strength": "none",
+     "document_type": "other",
+     "fields": {},
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 3500.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-11",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "CoolBreeze Appliances Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "CB-AC-318820",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      105,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "advert_screenshot.txt"
+  },
+  {
+   "category": "receipt",
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.368165",
+   "extracted_info": {
+    "amounts": [
+     3500.0
+    ],
+    "companies": [
+     "CoolBreeze Appliances Pvt Ltd"
+    ],
+    "dates": [
+     "2026-12-11"
+    ],
+    "order_ids": [
+     "CB-AC-3188"
+    ]
+   },
+   "extracted_preview": "TAX INVOICE\nSold by: CoolBreeze Appliances Pvt Ltd\nOrder ID: CB-AC-3188\nDate: 11/12/2026\nInstallation charge\nTotal Rs 3,500.00\n",
+   "extracted_text": "TAX INVOICE\nSold by: CoolBreeze Appliances Pvt Ltd\nOrder ID: CB-AC-3188\nDate: 11/12/2026\nInstallation charge\nTotal Rs 3,500.00\n",
+   "extraction_status": "completed",
+   "file_size": 127,
+   "id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "tax\\s+invoice"
+     ],
+     "classification_strength": "low",
+     "document_type": "invoice",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 11/12/2026 Installation charge",
+       "value": "2026-12-11"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "CB-AC-3188",
+       "value": "CB-AC-3188"
+      },
+      "seller": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Sold by: CoolBreeze Appliances Pvt Ltd",
+       "value": "CoolBreeze Appliances Pvt Ltd"
+      },
+      "total_amount": {
+       "confidence": 0.7,
+       "label": "total",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Total Rs 3,500.00",
+       "value": 3500.0
+      }
+     },
+     "link_summary": {
+      "match": 3,
+      "mismatch": 1,
+      "not_found": 0
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "confidence": 0.7,
+       "expected": 3500.0,
+       "extracted": 3500.0,
+       "field": "total_amount",
+       "page": 1,
+       "source_text": "Total Rs 3,500.00",
+       "status": "match"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-12-11",
+       "extracted": "2026-12-11",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 11/12/2026 Installation charge",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "confidence": 0.7,
+       "expected": "CoolBreeze Appliances Pvt Ltd",
+       "extracted": "CoolBreeze Appliances Pvt Ltd",
+       "field": "seller",
+       "page": 1,
+       "source_text": "Sold by: CoolBreeze Appliances Pvt Ltd",
+       "status": "match"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "CB-AC-318820",
+       "extracted": "CB-AC-3188",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "CB-AC-3188",
+       "status": "mismatch"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "CB-AC-3188"
+     ],
+     "simulated": false,
+     "warnings": [
+      "The order reference on this document (CB-AC-3188) differs from the one in your complaint (CB-AC-318820). Check which is right before you rely on either."
+     ]
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      127,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "installation_receipt.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.387799",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: support@coolbreeze.example\nThe free installation offer is subject to model and city. The installation charge is payable.\n",
+   "extracted_text": "From: support@coolbreeze.example\nThe free installation offer is subject to model and city. The installation charge is payable.\n",
+   "extraction_status": "completed",
+   "file_size": 127,
+   "id": "4db0e970-908e-4e66-acc3-3d08e436b74d",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: support@coolbreeze.example",
+       "value": "support@coolbreeze.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 3500.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-11",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "CoolBreeze Appliances Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "CB-AC-318820",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      127,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "support_email.txt"
+  }
+ ],
+ "expected_channel": "company_support",
+ "files": [
+  {
+   "evidence_id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e",
+   "filename": "advert_screenshot.txt",
+   "text": "Screenshot of product page captured on 11/12/2026\nSplit AC 1.5 ton - FREE standard installation included\n"
+  },
+  {
+   "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+   "filename": "installation_receipt.txt",
+   "text": "TAX INVOICE\nSold by: CoolBreeze Appliances Pvt Ltd\nOrder ID: CB-AC-3188\nDate: 11/12/2026\nInstallation charge\nTotal Rs 3,500.00\n"
+  },
+  {
+   "evidence_id": "4db0e970-908e-4e66-acc3-3d08e436b74d",
+   "filename": "support_email.txt",
+   "text": "From: support@coolbreeze.example\nThe free installation offer is subject to model and city. The installation charge is payable.\n"
+  }
+ ],
+ "investigated": {
+  "complaint": {
+   "category": "other",
+   "company_name": "CoolBreeze Appliances Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:51.340354",
+   "description": "The advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.",
+   "desired_resolution": "Refund of the Rs 3,500 installation charge as advertised",
+   "id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "order_reference": "CB-AC-318820",
+   "prior_contact_date": "2026-12-17",
+   "prior_contact_summary": "Called the customer line and emailed; was told the offer terms are 'subject to model'.",
+   "product_or_service": "1.5 ton split air conditioner",
+   "status": "awaiting_approval",
+   "title": "'Free installation' advertised, then charged at delivery",
+   "transaction_amount": "3500.00",
+   "transaction_date": "2026-12-11",
+   "updated_at": "2026-12-22T08:59:51.531766"
+  },
+  "draft": {
+   "approved_at": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "content": "Subject: Complaint regarding other: 1.5 ton split air conditioner (Order/Ref: CB-AC-318820)\nTo: The Grievance Officer / Customer Support, CoolBreeze Appliances Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n2. Chronology of facts\n- 11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).\n- Issue: 'Free installation' advertised, then charged at delivery.\n- 17 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted your team on 17 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- The transaction date is confirmed by the documents (advert_screenshot.txt)\n- Payment of Rs 3,500.00 is documented (installation_receipt.txt)\n- The transaction date is confirmed by the documents (installation_receipt.txt)\n\n5. Relevant company policy\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service: \"By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms) [simulated source]\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal: \"Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Resolution requested\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:51.510837",
+   "draft_type": "company_complaint",
+   "id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "advert_screenshot.txt: The transaction date is confirmed by the documents",
+     "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+     "installation_receipt.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-69",
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": null,
+    "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+    "content": "Subject: Complaint regarding other: 1.5 ton split air conditioner (Order/Ref: CB-AC-318820)\nTo: The Grievance Officer / Customer Support, CoolBreeze Appliances Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: CoolBreeze Appliances Pvt Ltd\n- Product / service: 1.5 ton split air conditioner\n- Order / booking reference: CB-AC-318820\n- Transaction date: 11 December 2026\n- Amount paid: Rs 3,500.00\n\n2. Chronology of facts\n- 11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).\n- Issue: 'Free installation' advertised, then charged at delivery.\n- 17 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding 1.5 ton split air conditioner purchased from CoolBreeze Appliances Pvt Ltd on 11 December 2026 for Rs 3,500.00 (order/reference: CB-AC-318820).\n\nThe advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.\n\nI first contacted your team on 17 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- The transaction date is confirmed by the documents (advert_screenshot.txt)\n- Payment of Rs 3,500.00 is documented (installation_receipt.txt)\n- The transaction date is confirmed by the documents (installation_receipt.txt)\n\n5. Relevant company policy\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service: \"By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms) [simulated source]\n- [SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal: \"Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.\" (Source: https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Resolution requested\nI request refund of the Rs 3,500 installation charge as advertised. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- advert_screenshot.txt\n- installation_receipt.txt\n- support_email.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+    "created_at": "2026-12-22T08:59:51.510837",
+    "draft_type": "company_complaint",
+    "id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "advert_screenshot.txt: The transaction date is confirmed by the documents",
+      "installation_receipt.txt: Payment of Rs 3,500.00 is documented",
+      "installation_receipt.txt: The transaction date is confirmed by the documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      },
+      {
+       "kb_id": "cpa-35",
+       "provision": "Consumer Protection Act, 2019 - Section 35",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      },
+      {
+       "kb_id": "cpa-69",
+       "provision": "Consumer Protection Act, 2019 - Section 69",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-34",
+       "provision": "Consumer Protection Act, 2019 - Section 34",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ejagriti-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      },
+      {
+       "kb_id": "cpa-2-9",
+       "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Some fields are '[Not provided]'. Fill them in before sending.",
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.412071",
+     "event_type": "workflow_started",
+     "id": 109,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.419445",
+     "event_type": "supervisor_routed",
+     "id": 110,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:51.424724",
+     "event_type": "agent_started",
+     "id": 111,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:51.430803",
+     "event_type": "agent_completed",
+     "id": 112,
+     "message": "Intake Agent finished: category 'other', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'other', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.438113",
+     "event_type": "supervisor_routed",
+     "id": 113,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:51.452047",
+     "event_type": "agent_started",
+     "id": 114,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:51.450033",
+     "event_type": "agent_started",
+     "id": 115,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:51.465240",
+     "event_type": "agent_completed",
+     "id": 116,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:51.468914",
+     "event_type": "agent_started",
+     "id": 117,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:51.473707",
+     "event_type": "agent_completed",
+     "id": 118,
+     "message": "Evidence Intelligence Agent finished: 3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)"
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:51.481543",
+     "event_type": "agent_completed",
+     "id": 119,
+     "message": "Policy Research Agent finished: 2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "2 policy finding(s) from 2 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.487501",
+     "event_type": "supervisor_routed",
+     "id": 120,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:51.493914",
+     "event_type": "agent_started",
+     "id": 121,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:51.498327",
+     "event_type": "agent_completed",
+     "id": 122,
+     "message": "Eligibility and Routing Agent finished: recommended channel: company_support; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: company_support; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.502690",
+     "event_type": "supervisor_routed",
+     "id": 123,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:51.507602",
+     "event_type": "agent_started",
+     "id": 124,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:51.514178",
+     "event_type": "agent_completed",
+     "id": 125,
+     "message": "Complaint Drafting Agent finished: company_complaint draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "company_complaint draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.518707",
+     "event_type": "supervisor_routed",
+     "id": 126,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.521125",
+     "event_type": "validation_completed",
+     "id": 127,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 4,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.525536",
+     "event_type": "supervisor_routed",
+     "id": 128,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.533583",
+     "event_type": "workflow_paused",
+     "id": 129,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "944735be-26e4-41c9-a3ba-56f54699cff9",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against CoolBreeze Appliances Pvt Ltd about a consumer grievance is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the company's own support. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "evidence",
+         "message": "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+         "severity": "warning"
+        },
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "22de8adb-381d-44cf-88e4-02df813e0704",
+   "last_event_id": 129,
+   "workflow_status": "awaiting_approval"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "f806aa6e-c263-4e74-b69a-44fe50f1af08",
+   "created_at": "2026-12-22T08:59:51.409640",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "nch"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-12-11",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: Company customer support / grievance officer. You contacted the company only 5 days ago. Allow at least 7 days (a product guideline) before escalating. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 3,500.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [],
+    "next_steps": [
+     "Send a follow-up to the company and keep the proof of sending."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company only 5 days ago. Allow at least 7 days (a product guideline) before escalating."
+    ],
+    "recommended_channel": "company_support",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [
+       "2026-12-11"
+      ],
+      "doc_type": "screenshot",
+      "evidence_id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e",
+      "filename": "advert_screenshot.txt",
+      "key_statements": [],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [
+       3500.0
+      ],
+      "companies": [
+       "CoolBreeze Appliances Pvt Ltd"
+      ],
+      "dates": [
+       "2026-12-11"
+      ],
+      "doc_type": "receipt",
+      "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+      "filename": "installation_receipt.txt",
+      "key_statements": [],
+      "order_ids": [
+       "CB-AC-3188"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "4db0e970-908e-4e66-acc3-3d08e436b74d",
+      "filename": "support_email.txt",
+      "key_statements": [],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [
+     {
+      "description": "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+      "evidence_ids": [
+       "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43"
+      ],
+      "severity": "warning"
+     }
+    ],
+    "links": [
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e",
+      "excerpt": "Date 2026-12-11",
+      "filename": "advert_screenshot.txt"
+     },
+     {
+      "claim": "Payment of Rs 3,500.00 is documented",
+      "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+      "excerpt": "Amount Rs 3,500.00 appears in the document",
+      "filename": "installation_receipt.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43",
+      "excerpt": "Date 2026-12-11",
+      "filename": "installation_receipt.txt"
+     }
+    ],
+    "missing_evidence": [],
+    "overall_strength": "medium",
+    "summary": "3 of 3 uploaded document(s) yielded readable text. 3 statement(s) link directly to your complaint. 1 inconsistency(ies) need your attention.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.429155",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "b498fb31-1f45-467a-a9f5-8a588dd6189b",
+     "input_summary": "other complaint against CoolBreeze Appliances Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'other', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.423227",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.480106",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "34805879-3c08-4b32-89e0-a6ebd221f68d",
+     "input_summary": "policies for CoolBreeze Appliances Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.448215",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.463831",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "dcdf6397-8838-44e7-8cfe-1a342861df70",
+     "input_summary": "category other",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.450434",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.472357",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "d5c30420-1587-405d-8f45-37bca7d0fd1c",
+     "input_summary": "3 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.467621",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.497126",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "cfd95b90-3c2d-4772-a749-77ecf2af3bb8",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: company_support; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.491599",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.512725",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "43e91e08-5e40-498d-bc51-6fcee88fbff0",
+     "input_summary": "draft for channel company_support",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "company_complaint draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.505986",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "stage": "awaiting_approval",
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against CoolBreeze Appliances Pvt Ltd about a consumer grievance is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the company's own support. Nothing is filed for you.",
+      "strengths": [
+       "3 evidence document(s) were read and checked against your details.",
+       "2 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "evidence",
+       "message": "The order reference 'CB-AC-318820' is not found in the documents that contain order IDs.",
+       "severity": "warning"
+      },
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "22de8adb-381d-44cf-88e4-02df813e0704",
+   "intake_result": {
+    "amount": 3500.0,
+    "category": "other",
+    "chronology": [
+     "11 December 2026: Transaction with CoolBreeze Appliances Pvt Ltd - 1.5 ton split air conditioner for Rs 3,500.00 (order/reference CB-AC-318820).",
+     "Issue: 'Free installation' advertised, then charged at delivery.",
+     "17 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "CoolBreeze Appliances Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Refund of the Rs 3,500 installation charge as advertised",
+    "follow_up_questions": [
+     "Is there anything else the company told you about this issue?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "CB-AC-318820",
+    "product_or_service": "1.5 ton split air conditioner",
+    "summary": "Complaint against CoolBreeze Appliances Pvt Ltd concerning a consumer grievance. The advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the da",
+    "transaction_date": "2026-12-11",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "terms",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:51.455743Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's terms terms as retrieved from the source.",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service"
+     },
+     {
+      "clause_excerpt": "Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "support",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:51.455775Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+       "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's support terms as retrieved from the source.",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "CoolBreeze Appliances Pvt Ltd terms of service",
+     "CoolBreeze Appliances Pvt Ltd customer support grievance"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:51.455743Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:51.455775Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+      "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "pre-litigation grievance",
+      "confidence": 0.23,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "nch-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.22821773229381925,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "url": "https://consumerhelpline.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter."
+     },
+     {
+      "concept": "filing a consumer complaint",
+      "confidence": 0.22,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-35",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.21979349113192903,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 35",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline."
+     },
+     {
+      "concept": "limitation period",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-69",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 69",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains."
+     },
+     {
+      "concept": "district commission jurisdiction",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-34",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 34",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This explains where a complaint may eventually be filed if the matter is not resolved through the company or the helpline."
+     },
+     {
+      "concept": "online case filing",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "ejagriti-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "e-Jagriti is the portal for formal consumer commission cases and is the later escalation step if pre-litigation routes fail."
+     },
+     {
+      "concept": "consumer rights",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-9",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(9)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "Your complaint is about a consumer grievance. The consumer rights described here (such as the right to be informed and the right to seek redressal) are the general framework under which a consumer can raise this kind of grievance."
+     },
+     {
+      "concept": "pecuniary jurisdiction",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021",
+      "kb_id": "jur-2021",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The amount you paid determines which Commission would hear a formal case, if you escalate."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter.",
+     "id": "fa88022f-347a-4914-8e5f-af4a1a9024d0",
+     "relevance_score": 0.23,
+     "retrieved_at": "2026-12-22T08:59:51.461985",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+     "url": "https://consumerhelpline.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline.",
+     "id": "68d49fdf-6013-4a90-96f5-b98556d4149b",
+     "relevance_score": 0.22,
+     "retrieved_at": "2026-12-22T08:59:51.462044",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 35",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains.",
+     "id": "cae18206-aa08-4ce5-94cf-b0f71d09420f",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462050",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 69",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This explains where a complaint may eventually be filed if the matter is not resolved through the company or the helpline.",
+     "id": "a89a1b21-1211-4408-9957-64d8b64106ef",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462054",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 34",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "e-Jagriti is the portal for formal consumer commission cases and is the later escalation step if pre-litigation routes fail.",
+     "id": "b7327824-02ff-4c11-bfc7-53ef2aed5e88",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462057",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "Your complaint is about a consumer grievance. The consumer rights described here (such as the right to be informed and the right to seek redressal) are the general framework under which a consumer can raise this kind of grievance.",
+     "id": "dd35f321-3952-4d35-99ae-60f3bb6c4ffe",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462061",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(9)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The amount you paid determines which Commission would hear a formal case, if you escalate.",
+     "id": "2a91624a-233d-441c-823b-27659f79f753",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:51.462064",
+     "source_type": "legal",
+     "title": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+     "id": "4eecf185-3ec9-42fe-8ea8-3e89fa067168",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:51.455743",
+     "source_type": "policy",
+     "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Terms of Service",
+     "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/terms",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Contact customer support through the app or email. Unresolved complaints can be escalated to the grievance officer, who will acknowledge the complaint and respond within the stated timelines.",
+     "id": "d7597951-baa4-40ce-81d5-c8f414427597",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:51.455775",
+     "source_type": "policy",
+     "title": "[SIMULATED] CoolBreeze Appliances Pvt Ltd - Customer Support and Grievance Redressal",
+     "url": "https://example.com/simulated/coolbreeze-appliances-pvt-ltd/support",
+     "verification_status": "simulated"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:51.529844",
+   "workflow_status": "awaiting_approval"
+  },
+  "submission": null,
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:51.340863",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "de57d413-2680-4e84-81af-b7d945f36267",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.350726",
+    "description": "Evidence uploaded: advert_screenshot.txt",
+    "event_type": "evidence_uploaded",
+    "id": "ef9c98cf-daa3-4c5a-becc-1e72ae0fc187",
+    "meta": {
+     "evidence_id": "39aa9a35-b885-44fe-8dab-e11ca703ca5e"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.369238",
+    "description": "Evidence uploaded: installation_receipt.txt",
+    "event_type": "evidence_uploaded",
+    "id": "caa41a9c-4658-4554-a701-40cc90f925dc",
+    "meta": {
+     "evidence_id": "6d71ef6d-bd42-4b89-abee-ff6eadb8bd43"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.388721",
+    "description": "Evidence uploaded: support_email.txt",
+    "event_type": "evidence_uploaded",
+    "id": "0b116722-609a-47af-ba99-7c680f2bb07b",
+    "meta": {
+     "evidence_id": "4db0e970-908e-4e66-acc3-3d08e436b74d"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.409353",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "6fe08748-a127-4da9-af44-45352bef9345",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.510607",
+    "description": "Draft v1 generated (company_complaint)",
+    "event_type": "draft_generated",
+    "id": "f6804450-da45-4e0f-b80d-5c302ad05ab6",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.531971",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "45cd0c70-9de7-4dc0-8ab3-2e5bf994334b",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": null,
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": false,
+   "next_action": "Review your complaint draft, edit it if needed, then approve it.",
+   "reference_number": null,
+   "stage": "awaiting_approval",
+   "submission_date": null,
+   "submission_status": null
+  }
+ },
+ "key": "misleading_advertisement",
+ "payload": {
+  "category": "other",
+  "company_name": "CoolBreeze Appliances Pvt Ltd",
+  "description": "The advertisement and product page for a split air conditioner promised free standard installation. At delivery the installer demanded an extra payment for installation and said the free offer applied only to a different model. I have a screenshot of the advertisement from the day I ordered.",
+  "desired_resolution": "Refund of the Rs 3,500 installation charge as advertised",
+  "order_reference": "CB-AC-318820",
+  "prior_contact_date": "2026-12-17",
+  "prior_contact_summary": "Called the customer line and emailed; was told the offer terms are 'subject to model'.",
+  "product_or_service": "1.5 ton split air conditioner",
+  "title": "'Free installation' advertised, then charged at delivery",
+  "transaction_amount": "3500.00",
+  "transaction_date": "2026-12-11"
+ },
+ "recorded_on": "2026-12-22",
+ "title": "'Free installation' advertised, then charged at delivery",
+ "user": {
+  "created_at": "2026-12-22T08:59:49.336452",
+  "demo_expires_at": null,
+  "email": "recorder@example.com",
+  "email_verified": false,
+  "id": "0dc24347-7077-411d-8435-8215ebb8c113",
+  "is_admin": false,
+  "is_demo": false,
+  "mfa_enabled": false,
+  "name": "Demo Visitor",
+  "notification_prefs": {
+   "email_updates": true,
+   "follow_up_reminders": true
+  },
+  "phone": null
+ }
+}

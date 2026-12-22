@@ -1,3 +1,4 @@
+import { DEMO_FRONTEND } from "@/demo/flag";
 import type { AuthResponse } from "./types";
 
 const BASE = ((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "").trim().replace(/\/+$/, ""); // a trailing slash would give //api/v1
@@ -47,6 +48,19 @@ export const tokens = {
   },
 };
 
+/**
+ * The one place a request leaves the app. With VITE_DEMO_MODE=true (frontend-only portfolio demo) it is answered by the in-browser
+ * demo engine and never touches the network; otherwise it is a normal fetch. The engine is loaded lazily and, because the flag is a
+ * build-time constant, is not part of a normal build.
+ */
+async function transport(url: URL | string, init: RequestInit): Promise<Response> {
+  if (DEMO_FRONTEND) {
+    const { demoFetch } = await import("@/demo/engine");
+    return demoFetch(new URL(String(url), window.location.origin), init);
+  }
+  return fetch(url, init);
+}
+
 type Listener = () => void;
 let onSessionExpired: Listener = () => {};
 export function setSessionExpiredHandler(fn: Listener) { onSessionExpired = fn; }
@@ -60,7 +74,7 @@ function refreshTokens(): Promise<boolean> {
   const attempt = (async () => {
     try {
       // Cookie mode: no body; the browser attaches the HttpOnly cookie and the custom header is the CSRF guard.
-      const r = await fetch(`${API}/auth/refresh`, {
+      const r = await transport(`${API}/auth/refresh`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json", "X-Requested-With": "resolveai" },
@@ -114,7 +128,7 @@ export async function raw(path: string, opts: Options = {}, retried = false): Pr
   if (opts.form) body = opts.form;
   else if (opts.body !== undefined) { headers["Content-Type"] = "application/json"; body = JSON.stringify(opts.body); }
 
-  const r = await fetch(url, { method: opts.method ?? "GET", headers, body, signal: opts.signal });
+  const r = await transport(url, { method: opts.method ?? "GET", headers, body, signal: opts.signal });
   if (r.status === 401 && opts.auth !== false) {
     // Try one refresh; if that fails, or the retried request is still rejected, the session is over.
     if (!retried && (await refreshTokens())) return raw(path, opts, true);
@@ -156,6 +170,7 @@ export async function download(path: string, filename: string, query?: Options["
 }
 
 export async function health(): Promise<{ status: string; mock_mode: boolean; environment: string }> {
+  if (DEMO_FRONTEND) return { status: "ok", mock_mode: true, environment: "demo" };
   const r = await fetch(`${BASE}/health`);
   if (!r.ok) throw await toError(r);
   return r.json();

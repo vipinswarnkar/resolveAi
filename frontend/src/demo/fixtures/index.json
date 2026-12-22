@@ -1,0 +1,32 @@
+[
+ {
+  "key": "damaged_ecommerce_product",
+  "title": "Dinner set arrived with broken pieces; replacement refused",
+  "category": "defective_product",
+  "company": "KartNest Online Pvt Ltd"
+ },
+ {
+  "key": "refund_not_received",
+  "title": "Refund promised in seven days still not credited after three weeks",
+  "category": "refund_denied",
+  "company": "QuickBazaar Retail Pvt Ltd"
+ },
+ {
+  "key": "defective_electronic_product",
+  "title": "Smartwatch battery swelled within warranty; service centre refused",
+  "category": "defective_product",
+  "company": "PulseTech Wearables Pvt Ltd"
+ },
+ {
+  "key": "service_not_delivered",
+  "title": "Paid for an online course that was never activated",
+  "category": "service_not_delivered",
+  "company": "SkillBridge Learning Pvt Ltd"
+ },
+ {
+  "key": "misleading_advertisement",
+  "title": "'Free installation' advertised, then charged at delivery",
+  "category": "other",
+  "company": "CoolBreeze Appliances Pvt Ltd"
+ }
+]

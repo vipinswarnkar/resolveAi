@@ -1,0 +1,4182 @@
+{
+ "alt_drafts": {
+  "commission_prep": {
+   "approved_at": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "content": "CONSUMER COMMISSION FILING PREPARATION DRAFT\nThis is a preparation aid, NOT a legal filing or legal advice. Review it with a qualified legal professional before filing on e-Jagriti.\n\n1. Parties\n- Complainant: Demo Visitor\n  Email: recorder@example.com\n  Phone: [Not provided]\n  Address: [Not provided]\n- Opposite party: KartNest Online Pvt Ltd\n\n2. Jurisdiction (to be verified)\nBased on the amount paid (Rs 3,299.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.\n\n3. Limitation (to be verified)\n- Indicative limitation date for a consumer commission case: 06 December 2028. Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.\n\n4. Facts\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\n- 06 December 2026: Transaction with KartNest Online Pvt Ltd - 24-piece ceramic dinner set for Rs 3,299.00 (order/reference KN-60418822).\n- Issue: Dinner set arrived with broken pieces; replacement refused.\n- 13 December 2026: Complaint raised with the company; the matter remains unresolved.\n\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted the company on 13 December 2026, but the matter has not been resolved.\n\n5. Attempts at resolution\n- Contacted the company on 13 December 2026: Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\n6. Provisions that may be relevant (to be confirmed with a legal professional)\n- Consumer Protection Act, 2019 - Section 2(10) (defective goods)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 4 (marketplace obligations)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 5 (seller duties)\n- Consumer Protection Act, 2019 - Section 2(47) (unfair trade practice)\n- Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance) (pre-litigation grievance)\n\n7. Relief sought\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Annexures\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n",
+   "created_at": "2026-12-22T08:59:49.946534",
+   "draft_type": "commission_prep",
+   "id": "ac8b9d39-6eca-4332-8fef-ce2e3651da47",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+     "order_confirmation.txt: The order reference matches the purchase documents",
+     "order_confirmation.txt: The transaction date is confirmed by the documents",
+     "delivery_note.txt: The order reference matches the purchase documents",
+     "delivery_note.txt: The transaction date is confirmed by the documents",
+     "support_reply.txt: The company declined the request"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 6
+  },
+  "company_complaint": {
+   "approved_at": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "content": "Subject: Complaint regarding defective product: 24-piece ceramic dinner set (Order/Ref: KN-60418822)\nTo: The Grievance Officer / Customer Support, KartNest Online Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\n2. Chronology of facts\n- 06 December 2026: Transaction with KartNest Online Pvt Ltd - 24-piece ceramic dinner set for Rs 3,299.00 (order/reference KN-60418822).\n- Issue: Dinner set arrived with broken pieces; replacement refused.\n- 13 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted your team on 13 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- Payment of Rs 3,299.00 is documented (order_confirmation.txt)\n- The order reference matches the purchase documents (order_confirmation.txt)\n- The transaction date is confirmed by the documents (order_confirmation.txt)\n- The order reference matches the purchase documents (delivery_note.txt)\n- The transaction date is confirmed by the documents (delivery_note.txt)\n- The company declined the request (support_reply.txt)\n\n5. Relevant company policy\n- [SIMULATED] KartNest Online Pvt Ltd - Refund Policy: \"Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable...\" (Source: https://example.com/simulated/kartnest-online-pvt-ltd/refund) [simulated source]\n- [SIMULATED] KartNest Online Pvt Ltd - Returns Policy: \"Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.\" (Source: https://example.com/simulated/kartnest-online-pvt-ltd/return) [simulated source]\n- [SIMULATED] KartNest Online Pvt Ltd - Warranty Terms: \"Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.\" (Source: https://example.com/simulated/kartnest-online-pvt-ltd/warranty) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(10) (defective goods)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 4 (marketplace obligations)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 5 (seller duties)\n- Consumer Protection Act, 2019 - Section 2(47) (unfair trade practice)\n\n7. Resolution requested\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:49.889891",
+   "draft_type": "company_complaint",
+   "id": "213e219a-a095-4458-9015-4a153bcdd1bf",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+     "order_confirmation.txt: The order reference matches the purchase documents",
+     "order_confirmation.txt: The transaction date is confirmed by the documents",
+     "delivery_note.txt: The order reference matches the purchase documents",
+     "delivery_note.txt: The transaction date is confirmed by the documents",
+     "support_reply.txt: The company declined the request"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 2
+  },
+  "escalation_letter": {
+   "approved_at": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "content": "Subject: Escalation of unresolved complaint: 24-piece ceramic dinner set (Order/Ref: KN-60418822)\nTo: The Nodal / Appellate Grievance Officer, KartNest Online Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\nI first raised this complaint on 13 December 2026 and it remains unresolved. I am escalating it for senior review.\n\n1. Transaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\n2. Description of the issue\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted your team on 13 December 2026, but the matter has not been resolved.\n\n3. Previous communication\n- Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\n4. Resolution requested\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nIf this remains unresolved, I may pursue the remedies available to me, including the National Consumer Helpline and the appropriate Consumer Commission.\n\nSupporting documents\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:49.918378",
+   "draft_type": "escalation_letter",
+   "id": "74782f35-bbef-4c75-bf7b-30794ebc2a87",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+     "order_confirmation.txt: The order reference matches the purchase documents",
+     "order_confirmation.txt: The transaction date is confirmed by the documents",
+     "delivery_note.txt: The order reference matches the purchase documents",
+     "delivery_note.txt: The transaction date is confirmed by the documents",
+     "support_reply.txt: The company declined the request"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 4
+  },
+  "follow_up": {
+   "approved_at": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "content": "Subject: Follow-up: unresolved complaint (Order/Ref: KN-60418822)\nTo: KartNest Online Pvt Ltd Customer Support\nDate: 22 December 2026\n\nI wrote to you on 13 December 2026 regarding defective product for 24-piece ceramic dinner set (Order/Ref: KN-60418822), and have not received a satisfactory resolution.\n\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nPlease confirm the status and expected resolution date.\n\nRegards,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:49.932113",
+   "draft_type": "follow_up",
+   "id": "18f4cb41-9abe-4f61-a194-2997d7a97a5b",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+     "order_confirmation.txt: The order reference matches the purchase documents",
+     "order_confirmation.txt: The transaction date is confirmed by the documents",
+     "delivery_note.txt: The order reference matches the purchase documents",
+     "delivery_note.txt: The transaction date is confirmed by the documents",
+     "support_reply.txt: The company declined the request"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 5
+  },
+  "nch_grievance": {
+   "approved_at": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "content": "Grievance against: KartNest Online Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\nSteps already taken\n- First contacted the company on: 13 December 2026\n- Outcome: Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\nDescription of the grievance\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted the company on 13 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 3,299.00 is documented (order_confirmation.txt)\n- The order reference matches the purchase documents (order_confirmation.txt)\n- The transaction date is confirmed by the documents (order_confirmation.txt)\n- The order reference matches the purchase documents (delivery_note.txt)\n- The transaction date is confirmed by the documents (delivery_note.txt)\n- The company declined the request (support_reply.txt)\n\nResolution sought\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n",
+   "created_at": "2026-12-22T08:59:49.903880",
+   "draft_type": "nch_grievance",
+   "id": "c47cf9a2-7c08-4860-92bc-f8dd341f94e0",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+     "order_confirmation.txt: The order reference matches the purchase documents",
+     "order_confirmation.txt: The transaction date is confirmed by the documents",
+     "delivery_note.txt: The order reference matches the purchase documents",
+     "delivery_note.txt: The transaction date is confirmed by the documents",
+     "support_reply.txt: The company declined the request"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 3
+  }
+ },
+ "approved": {
+  "approval": {
+   "draft": {
+    "approved_at": "2026-12-22T08:59:49.770736",
+    "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+    "content": "Grievance against: KartNest Online Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\nSteps already taken\n- First contacted the company on: 13 December 2026\n- Outcome: Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\nDescription of the grievance\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted the company on 13 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 3,299.00 is documented (order_confirmation.txt)\n- The order reference matches the purchase documents (order_confirmation.txt)\n- The transaction date is confirmed by the documents (order_confirmation.txt)\n- The order reference matches the purchase documents (delivery_note.txt)\n- The transaction date is confirmed by the documents (delivery_note.txt)\n- The company declined the request (support_reply.txt)\n\nResolution sought\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n",
+    "created_at": "2026-12-22T08:59:49.645196",
+    "draft_type": "nch_grievance",
+    "id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+      "order_confirmation.txt: The order reference matches the purchase documents",
+      "order_confirmation.txt: The transaction date is confirmed by the documents",
+      "delivery_note.txt: The order reference matches the purchase documents",
+      "delivery_note.txt: The transaction date is confirmed by the documents",
+      "support_reply.txt: The company declined the request"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-ch6",
+       "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   },
+   "workflow_status": "completed"
+  },
+  "complaint": {
+   "category": "defective_product",
+   "company_name": "KartNest Online Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:49.404769",
+   "description": "I ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.",
+   "desired_resolution": "Replacement of the damaged pieces or a full refund of Rs 3,299",
+   "id": "65649166-4f71-499f-81df-71531dd6a818",
+   "order_reference": "KN-60418822",
+   "prior_contact_date": "2026-12-13",
+   "prior_contact_summary": "Reported damage through the app with photos on the day of delivery, then emailed support twice.",
+   "product_or_service": "24-piece ceramic dinner set",
+   "status": "approved",
+   "title": "Dinner set arrived with broken pieces; replacement refused",
+   "transaction_amount": "3299.00",
+   "transaction_date": "2026-12-06",
+   "updated_at": "2026-12-22T08:59:49.795528"
+  },
+  "draft": {
+   "approved_at": "2026-12-22T08:59:49.770736",
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "content": "Grievance against: KartNest Online Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\nSteps already taken\n- First contacted the company on: 13 December 2026\n- Outcome: Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\nDescription of the grievance\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted the company on 13 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 3,299.00 is documented (order_confirmation.txt)\n- The order reference matches the purchase documents (order_confirmation.txt)\n- The transaction date is confirmed by the documents (order_confirmation.txt)\n- The order reference matches the purchase documents (delivery_note.txt)\n- The transaction date is confirmed by the documents (delivery_note.txt)\n- The company declined the request (support_reply.txt)\n\nResolution sought\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n",
+   "created_at": "2026-12-22T08:59:49.645196",
+   "draft_type": "nch_grievance",
+   "id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+     "order_confirmation.txt: The order reference matches the purchase documents",
+     "order_confirmation.txt: The transaction date is confirmed by the documents",
+     "delivery_note.txt: The order reference matches the purchase documents",
+     "delivery_note.txt: The transaction date is confirmed by the documents",
+     "support_reply.txt: The company declined the request"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": "2026-12-22T08:59:49.770736",
+    "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+    "content": "Grievance against: KartNest Online Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\nSteps already taken\n- First contacted the company on: 13 December 2026\n- Outcome: Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\nDescription of the grievance\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted the company on 13 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 3,299.00 is documented (order_confirmation.txt)\n- The order reference matches the purchase documents (order_confirmation.txt)\n- The transaction date is confirmed by the documents (order_confirmation.txt)\n- The order reference matches the purchase documents (delivery_note.txt)\n- The transaction date is confirmed by the documents (delivery_note.txt)\n- The company declined the request (support_reply.txt)\n\nResolution sought\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n",
+    "created_at": "2026-12-22T08:59:49.645196",
+    "draft_type": "nch_grievance",
+    "id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+      "order_confirmation.txt: The order reference matches the purchase documents",
+      "order_confirmation.txt: The transaction date is confirmed by the documents",
+      "delivery_note.txt: The order reference matches the purchase documents",
+      "delivery_note.txt: The transaction date is confirmed by the documents",
+      "support_reply.txt: The company declined the request"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-ch6",
+       "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.512450",
+     "event_type": "workflow_started",
+     "id": 1,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.525658",
+     "event_type": "supervisor_routed",
+     "id": 2,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:49.533211",
+     "event_type": "agent_started",
+     "id": 3,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:49.542771",
+     "event_type": "agent_completed",
+     "id": 4,
+     "message": "Intake Agent finished: category 'defective_product', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'defective_product', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.548312",
+     "event_type": "supervisor_routed",
+     "id": 5,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:49.557295",
+     "event_type": "agent_started",
+     "id": 6,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:49.565713",
+     "event_type": "agent_started",
+     "id": 7,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:49.584653",
+     "event_type": "agent_completed",
+     "id": 8,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:49.590550",
+     "event_type": "agent_completed",
+     "id": 9,
+     "message": "Policy Research Agent finished: 4 policy finding(s) from 4 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "4 policy finding(s) from 4 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:49.598082",
+     "event_type": "agent_started",
+     "id": 10,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:49.604670",
+     "event_type": "agent_completed",
+     "id": 11,
+     "message": "Evidence Intelligence Agent finished: 3 document(s) analysed, strength 'high', 0 missing, 0 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "3 document(s) analysed, strength 'high', 0 missing, 0 flag(s)"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.610026",
+     "event_type": "supervisor_routed",
+     "id": 12,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:49.618906",
+     "event_type": "agent_started",
+     "id": 13,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:49.629036",
+     "event_type": "agent_completed",
+     "id": 14,
+     "message": "Eligibility and Routing Agent finished: recommended channel: nch; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: nch; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.634506",
+     "event_type": "supervisor_routed",
+     "id": 15,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:49.639892",
+     "event_type": "agent_started",
+     "id": 16,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:49.650402",
+     "event_type": "agent_completed",
+     "id": 17,
+     "message": "Complaint Drafting Agent finished: nch_grievance draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "nch_grievance draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.656118",
+     "event_type": "supervisor_routed",
+     "id": 18,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.658925",
+     "event_type": "validation_completed",
+     "id": 19,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 3,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.667893",
+     "event_type": "supervisor_routed",
+     "id": 20,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.679104",
+     "event_type": "workflow_paused",
+     "id": 21,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against KartNest Online Pvt Ltd about a defective product is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "4 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.774597",
+     "event_type": "workflow_resumed",
+     "id": 22,
+     "message": "Draft v1 approved by you. Preparing the filing package",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.782808",
+     "event_type": "supervisor_routed",
+     "id": 23,
+     "message": "Supervisor routed to: filing",
+     "payload": {
+      "next": "filing"
+     }
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:49.787939",
+     "event_type": "agent_started",
+     "id": 24,
+     "message": "Filing and Tracking Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:49.799096",
+     "event_type": "agent_completed",
+     "id": 25,
+     "message": "Filing and Tracking Agent finished: National Consumer Helpline package prepared (SIMULATED); user must file it",
+     "payload": {
+      "summary": "National Consumer Helpline package prepared (SIMULATED); user must file it"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.803866",
+     "event_type": "supervisor_routed",
+     "id": 26,
+     "message": "Supervisor routed to: finalize",
+     "payload": {
+      "next": "finalize"
+     }
+    },
+    {
+     "agent_name": null,
+     "created_at": "2026-12-22T08:59:49.808479",
+     "event_type": "workflow_completed",
+     "id": 27,
+     "message": "Investigation complete: filing package is ready",
+     "payload": {
+      "degraded_agents": [],
+      "draft_id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+      "draft_version": 1,
+      "errors": [],
+      "recommended_channel": "nch",
+      "simulated": true,
+      "submission": {
+       "channel": "nch",
+       "is_simulated": true,
+       "requires_user_submission": true,
+       "submission_id": "2cc5cf29-d9e9-4462-af16-23e7eff6b86c"
+      },
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against KartNest Online Pvt Ltd about a defective product is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "4 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "d0ae8db1-915f-4692-b1de-172e2bb8e7b1",
+   "last_event_id": 27,
+   "workflow_status": "completed"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.508887",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "company_support",
+     "e_jagriti"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-12-06",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: National Consumer Helpline (pre-litigation grievance). You contacted the company 9 days ago and the issue is unresolved. The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 3,299.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [],
+    "next_steps": [
+     "Submit the grievance on the National Consumer Helpline portal.",
+     "Record the docket number and follow up after ~30 days."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company 9 days ago and the issue is unresolved.",
+     "The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission."
+    ],
+    "recommended_channel": "nch",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [
+       3299.0
+      ],
+      "companies": [
+       "KartNest Online Pvt Ltd"
+      ],
+      "dates": [
+       "2026-12-06"
+      ],
+      "doc_type": "order_confirmation",
+      "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+      "filename": "order_confirmation.txt",
+      "key_statements": [],
+      "order_ids": [
+       "KN-60418822"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [
+       "2026-12-06"
+      ],
+      "doc_type": "other",
+      "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+      "filename": "delivery_note.txt",
+      "key_statements": [
+       "Delivered on 06/12/2026"
+      ],
+      "order_ids": [
+       "KN-60418822"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f",
+      "filename": "support_reply.txt",
+      "key_statements": [
+       "We are unable to offer a replacement or refund without an unboxing video."
+      ],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [],
+    "links": [
+     {
+      "claim": "Payment of Rs 3,299.00 is documented",
+      "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+      "excerpt": "Amount Rs 3,299.00 appears in the document",
+      "filename": "order_confirmation.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+      "excerpt": "Order ID KN-60418822",
+      "filename": "order_confirmation.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+      "excerpt": "Date 2026-12-06",
+      "filename": "order_confirmation.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+      "excerpt": "Order ID KN-60418822",
+      "filename": "delivery_note.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+      "excerpt": "Date 2026-12-06",
+      "filename": "delivery_note.txt"
+     },
+     {
+      "claim": "The company declined the request",
+      "evidence_id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f",
+      "excerpt": "We are unable to offer a replacement or refund without an unboxing video.",
+      "filename": "support_reply.txt"
+     }
+    ],
+    "missing_evidence": [],
+    "overall_strength": "high",
+    "summary": "3 of 3 uploaded document(s) yielded readable text. 6 statement(s) link directly to your complaint.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.540304",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "1748d382-6eb7-4617-ace1-9c3b58d5a693",
+     "input_summary": "defective_product complaint against KartNest Online Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'defective_product', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.531321",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.580485",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "ffdd4232-4746-4982-a6a0-40b688b68431",
+     "input_summary": "policies for KartNest Online Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "4 policy finding(s) from 4 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.554756",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.582897",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "9f74362a-4050-423c-8a5b-2801d0a5d7fe",
+     "input_summary": "category defective_product",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.561862",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.602952",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "5901840f-2ff9-4049-809d-cf6655aff9c4",
+     "input_summary": "3 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "3 document(s) analysed, strength 'high', 0 missing, 0 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.596203",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.625258",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "7ccd5da0-bd44-4d6f-9ceb-387b70c531af",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: nch; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.617137",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.648798",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "84b7bcd3-9133-44f5-b1c8-2a85f0cd5295",
+     "input_summary": "draft for channel nch",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "nch_grievance draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.638213",
+     "status": "completed"
+    },
+    {
+     "agent_name": "filing",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.797328",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "d1004920-18a3-4bcd-a66e-02e694deba58",
+     "input_summary": "filing package for nch",
+     "input_tokens": 0,
+     "llm_calls": 0,
+     "llm_model": null,
+     "llm_provider": null,
+     "output_summary": "National Consumer Helpline package prepared (SIMULATED); user must file it",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.786300",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "degraded_agents": [],
+    "draft_id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+    "draft_version": 1,
+    "errors": [],
+    "recommended_channel": "nch",
+    "simulated": true,
+    "submission": {
+     "channel": "nch",
+     "is_simulated": true,
+     "requires_user_submission": true,
+     "submission_id": "2cc5cf29-d9e9-4462-af16-23e7eff6b86c"
+    },
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against KartNest Online Pvt Ltd about a defective product is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+      "strengths": [
+       "3 evidence document(s) were read and checked against your details.",
+       "4 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "d0ae8db1-915f-4692-b1de-172e2bb8e7b1",
+   "intake_result": {
+    "amount": 3299.0,
+    "category": "defective_product",
+    "chronology": [
+     "06 December 2026: Transaction with KartNest Online Pvt Ltd - 24-piece ceramic dinner set for Rs 3,299.00 (order/reference KN-60418822).",
+     "Issue: Dinner set arrived with broken pieces; replacement refused.",
+     "13 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "KartNest Online Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Replacement of the damaged pieces or a full refund of Rs 3,299",
+    "follow_up_questions": [
+     "When did you first notice the defect?",
+     "Did you report it to the company with photos or video?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "KN-60418822",
+    "product_or_service": "24-piece ceramic dinner set",
+    "summary": "Complaint against KartNest Online Pvt Ltd concerning a defective product. I ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, say",
+    "transaction_date": "2026-12-06",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "refund",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:49.560209Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's refund terms as retrieved from the source.",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy"
+     },
+     {
+      "clause_excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "return",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:49.560265Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's return terms as retrieved from the source.",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy"
+     },
+     {
+      "clause_excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "warranty",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:49.560281Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's warranty terms as retrieved from the source.",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms"
+     },
+     {
+      "clause_excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "confidence": 0.58,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "terms",
+      "source": {
+       "confidence": 0.58,
+       "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:49.560281Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's terms terms as retrieved from the source.",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "KartNest Online Pvt Ltd refund policy",
+     "KartNest Online Pvt Ltd return policy",
+     "KartNest Online Pvt Ltd warranty terms"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:49.560209Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:49.560265Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:49.560281Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.58,
+      "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:49.560281Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "product liability",
+      "confidence": 0.27,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-ch6",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.27333613679526697,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If the product caused harm or is unsafe, the product liability chapter may be relevant. It is likely less relevant if the issue is only a refund or delay."
+     },
+     {
+      "concept": "defective goods",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-10",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(10)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a defective product. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality."
+     },
+     {
+      "concept": "marketplace obligations",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-4",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "KartNest Online Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating."
+     },
+     {
+      "concept": "seller duties",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-5",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If KartNest Online Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant."
+     },
+     {
+      "concept": "unfair trade practice",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-47",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(47)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a defective product with KartNest Online Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses."
+     },
+     {
+      "concept": "pre-litigation grievance",
+      "confidence": 0.34,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "nch-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.33503516713681086,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "url": "https://consumerhelpline.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter."
+     },
+     {
+      "concept": "limitation period",
+      "confidence": 0.28,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-69",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2758620689655172,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 69",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+     "id": "79687e8e-cbc2-453a-ab53-53d4ef03e695",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:49.560209",
+     "source_type": "policy",
+     "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+     "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+     "id": "3abdb528-5899-45fd-bace-477403a40ac3",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:49.560265",
+     "source_type": "policy",
+     "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+     "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+     "id": "1bf5115a-01c3-4b64-8d6c-dd64d7667987",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:49.560281",
+     "source_type": "policy",
+     "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+     "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+     "id": "a5ea528f-7fd8-4d22-9c68-b9b086100d21",
+     "relevance_score": 0.58,
+     "retrieved_at": "2026-12-22T08:59:49.560281",
+     "source_type": "policy",
+     "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+     "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "If the product caused harm or is unsafe, the product liability chapter may be relevant. It is likely less relevant if the issue is only a refund or delay.",
+     "id": "1434bf33-9366-4801-b90c-3930d4936730",
+     "relevance_score": 0.27,
+     "retrieved_at": "2026-12-22T08:59:49.578444",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a defective product. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality.",
+     "id": "d048f182-1d29-493d-be7f-d8b9b5492671",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:49.578493",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(10)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "KartNest Online Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating.",
+     "id": "3fa0dd0e-cbdd-472a-90fd-c6bfdb2b5993",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:49.578498",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "If KartNest Online Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant.",
+     "id": "a5c01468-e33c-44da-8b71-e089ae93fb78",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:49.578502",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a defective product with KartNest Online Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses.",
+     "id": "a5e5727e-0cd0-4a21-8040-7330c9efab1a",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:49.578505",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(47)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter.",
+     "id": "35ec389d-4bf6-4953-b5e6-59602ff471a3",
+     "relevance_score": 0.34,
+     "retrieved_at": "2026-12-22T08:59:49.578508",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+     "url": "https://consumerhelpline.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains.",
+     "id": "f38e9b9f-cc36-4f6d-a33f-f4f016d9fea4",
+     "relevance_score": 0.28,
+     "retrieved_at": "2026-12-22T08:59:49.578511",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 69",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:49.806873",
+   "workflow_status": "completed"
+  },
+  "submission": {
+   "channel": "nch",
+   "company_response": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.792118",
+   "id": "2cc5cf29-d9e9-4462-af16-23e7eff6b86c",
+   "is_simulated": true,
+   "notes": null,
+   "preparation": {
+    "channel": "nch",
+    "checklist": [
+     {
+      "done": false,
+      "label": "Approved grievance text ready to paste",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Order / invoice / booking reference at hand",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Evidence files downloaded from the Evidence Vault",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Proof you contacted the company first (if any)",
+      "required": false
+     },
+     {
+      "done": false,
+      "label": "Phone number / email for portal verification",
+      "required": true
+     }
+    ],
+    "escalation_recommendation": "If the helpline route does not resolve it after about 30 days, a formal Consumer Commission case through e-Jagriti may be the next step. Consider legal advice.",
+    "fields": {
+     "company_name": "KartNest Online Pvt Ltd",
+     "desired_resolution": "Replacement of the damaged pieces or a full refund of Rs 3,299",
+     "evidence_files": [
+      "order_confirmation.txt",
+      "delivery_note.txt",
+      "support_reply.txt"
+     ],
+     "grievance_text": "Grievance against: KartNest Online Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\nSteps already taken\n- First contacted the company on: 13 December 2026\n- Outcome: Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\nDescription of the grievance\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted the company on 13 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 3,299.00 is documented (order_confirmation.txt)\n- The order reference matches the purchase documents (order_confirmation.txt)\n- The transaction date is confirmed by the documents (order_confirmation.txt)\n- The order reference matches the purchase documents (delivery_note.txt)\n- The transaction date is confirmed by the documents (delivery_note.txt)\n- The company declined the request (support_reply.txt)\n\nResolution sought\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n",
+     "order_reference": "KN-60418822",
+     "product_or_service": "24-piece ceramic dinner set",
+     "transaction_amount": 3299.0,
+     "transaction_date": "2026-12-06"
+    },
+    "follow_up_plan": [
+     {
+      "action": "Check the status of your docket on the portal and record any company response.",
+      "after_days": 7
+     },
+     {
+      "action": "If unresolved, consider preparing a Consumer Commission filing via e-Jagriti.",
+      "after_days": 30
+     }
+    ],
+    "is_simulated": true,
+    "note": "SIMULATED: this preparation package was generated in mock mode. No grievance has been filed anywhere.",
+    "portal_name": "National Consumer Helpline",
+    "portal_url": "https://consumerhelpline.gov.in/",
+    "requires_user_submission": true,
+    "steps": [
+     "Open the official portal: https://consumerhelpline.gov.in/",
+     "Register or log in yourself (OTP / CAPTCHA must be completed by you).",
+     "Start a new grievance and select the sector and company.",
+     "Copy the approved grievance text from ResolveAI into the description field.",
+     "Enter the transaction details exactly as shown below.",
+     "Attach your evidence files (check the portal's current format and size limits).",
+     "Submit, then note the docket / reference number shown by the portal.",
+     "Record the docket number in ResolveAI so we can track follow-ups."
+    ],
+    "warnings": [
+     "NCH is a pre-litigation grievance mechanism, not a court or commission.",
+     "Do not share OTPs or passwords with anyone, including ResolveAI."
+    ]
+   },
+   "reference_number": null,
+   "status": "prepared",
+   "submission_date": null,
+   "updated_at": "2026-12-22T08:59:49.792121"
+  },
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:49.406837",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "339f6a1d-8914-4cc2-9ae4-3fe43826d48c",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.435578",
+    "description": "Evidence uploaded: order_confirmation.txt",
+    "event_type": "evidence_uploaded",
+    "id": "3628b525-6e62-4d3d-8e8c-df1f6a095705",
+    "meta": {
+     "evidence_id": "450eaf51-f0de-428b-9374-421689a55743"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.463540",
+    "description": "Evidence uploaded: delivery_note.txt",
+    "event_type": "evidence_uploaded",
+    "id": "4bbfadd3-ec80-4425-84be-52d157e90e48",
+    "meta": {
+     "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.481213",
+    "description": "Evidence uploaded: support_reply.txt",
+    "event_type": "evidence_uploaded",
+    "id": "06a84dc1-da95-4d45-a153-73828aa57b36",
+    "meta": {
+     "evidence_id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.508262",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "09cb1d1b-57de-4a61-a1e3-e3f76b55fc5c",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.644069",
+    "description": "Draft v1 generated (nch_grievance)",
+    "event_type": "draft_generated",
+    "id": "dab541fd-8a68-4fb8-8cef-e93d9370f039",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.677802",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "bf8f2c59-acae-4008-bdd8-cb718a734895",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.771330",
+    "description": "You approved draft v1",
+    "event_type": "draft_approved",
+    "id": "4868004e-9441-46c1-9ae2-9aef4737b0d1",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.791041",
+    "description": "Filing package prepared for National Consumer Helpline (pre-litigation grievance)",
+    "event_type": "submission_prepared",
+    "id": "7ae750f4-5f99-4e48-902d-bd94a2be81b0",
+    "meta": {
+     "channel": "nch",
+     "simulated": true
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.809781",
+    "description": "Investigation complete; filing package prepared",
+    "event_type": "investigation_completed",
+    "id": "847a4107-be59-48a3-abda-510912c60769",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": "nch",
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": true,
+   "next_action": "File on: National Consumer Helpline (pre-litigation grievance). Then record the reference number here.",
+   "reference_number": null,
+   "stage": "ready_to_file",
+   "submission_date": null,
+   "submission_status": "prepared"
+  }
+ },
+ "created": {
+  "category": "defective_product",
+  "company_name": "KartNest Online Pvt Ltd",
+  "consumer_address": null,
+  "consumer_phone": null,
+  "created_at": "2026-12-22T08:59:49.404769",
+  "description": "I ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.",
+  "desired_resolution": "Replacement of the damaged pieces or a full refund of Rs 3,299",
+  "id": "65649166-4f71-499f-81df-71531dd6a818",
+  "order_reference": "KN-60418822",
+  "prior_contact_date": "2026-12-13",
+  "prior_contact_summary": "Reported damage through the app with photos on the day of delivery, then emailed support twice.",
+  "product_or_service": "24-piece ceramic dinner set",
+  "status": "draft",
+  "title": "Dinner set arrived with broken pieces; replacement refused",
+  "transaction_amount": "3299.00",
+  "transaction_date": "2026-12-06",
+  "updated_at": "2026-12-22T08:59:49.404772"
+ },
+ "evidence": [
+  {
+   "category": "order_confirmation",
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.433709",
+   "extracted_info": {
+    "amounts": [
+     3299.0
+    ],
+    "companies": [
+     "KartNest Online Pvt Ltd"
+    ],
+    "dates": [
+     "2026-12-06"
+    ],
+    "order_ids": [
+     "KN-60418822"
+    ]
+   },
+   "extracted_preview": "TAX INVOICE\nSold by: KartNest Online Pvt Ltd\nOrder ID: KN-60418822\nDate: 06/12/2026\n24-piece ceramic dinner set\nTotal Rs 3,299.00\n",
+   "extraction_status": "completed",
+   "file_size": 130,
+   "id": "450eaf51-f0de-428b-9374-421689a55743",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "tax\\s+invoice"
+     ],
+     "classification_strength": "low",
+     "document_type": "invoice",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 06/12/2026 24-piece ceramic di",
+       "value": "2026-12-06"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "KN-60418822",
+       "value": "KN-60418822"
+      },
+      "seller": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Sold by: KartNest Online Pvt Ltd",
+       "value": "KartNest Online Pvt Ltd"
+      },
+      "total_amount": {
+       "confidence": 0.7,
+       "label": "total",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Total Rs 3,299.00",
+       "value": 3299.0
+      }
+     },
+     "link_summary": {
+      "match": 4,
+      "mismatch": 0,
+      "not_found": 0
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "confidence": 0.7,
+       "expected": 3299.0,
+       "extracted": 3299.0,
+       "field": "total_amount",
+       "page": 1,
+       "source_text": "Total Rs 3,299.00",
+       "status": "match"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-12-06",
+       "extracted": "2026-12-06",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 06/12/2026 24-piece ceramic di",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "confidence": 0.7,
+       "expected": "KartNest Online Pvt Ltd",
+       "extracted": "KartNest Online Pvt Ltd",
+       "field": "seller",
+       "page": 1,
+       "source_text": "Sold by: KartNest Online Pvt Ltd",
+       "status": "match"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "KN-60418822",
+       "extracted": "KN-60418822",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "KN-60418822",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "KN-60418822"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      130,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "order_confirmation.txt"
+  },
+  {
+   "category": "other",
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.462501",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [
+     "2026-12-06"
+    ],
+    "order_ids": [
+     "KN-60418822"
+    ]
+   },
+   "extracted_preview": "DELIVERY NOTE\nOrder ID: KN-60418822\nDelivered on 06/12/2026\nPackage condition at handover: outer carton dented\n",
+   "extraction_status": "completed",
+   "file_size": 111,
+   "id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.0,
+     "classification_signals": [],
+     "classification_strength": "none",
+     "document_type": "other",
+     "fields": {
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "KN-60418822",
+       "value": "KN-60418822"
+      }
+     },
+     "link_summary": {
+      "match": 1,
+      "mismatch": 0,
+      "not_found": 3
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 3299.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-06",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "KartNest Online Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "KN-60418822",
+       "extracted": "KN-60418822",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "KN-60418822",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "KN-60418822"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      111,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "delivery_note.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.480457",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: care@kartnest.example\nWe are unable to offer a replacement or refund without an unboxing video. Damage in transit is not covered under our policy.\n",
+   "extraction_status": "completed",
+   "file_size": 153,
+   "id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: care@kartnest.example",
+       "value": "care@kartnest.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 3299.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-06",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "KartNest Online Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "KN-60418822",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      153,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "support_reply.txt"
+  }
+ ],
+ "evidence_detail": [
+  {
+   "category": "order_confirmation",
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.433709",
+   "extracted_info": {
+    "amounts": [
+     3299.0
+    ],
+    "companies": [
+     "KartNest Online Pvt Ltd"
+    ],
+    "dates": [
+     "2026-12-06"
+    ],
+    "order_ids": [
+     "KN-60418822"
+    ]
+   },
+   "extracted_preview": "TAX INVOICE\nSold by: KartNest Online Pvt Ltd\nOrder ID: KN-60418822\nDate: 06/12/2026\n24-piece ceramic dinner set\nTotal Rs 3,299.00\n",
+   "extracted_text": "TAX INVOICE\nSold by: KartNest Online Pvt Ltd\nOrder ID: KN-60418822\nDate: 06/12/2026\n24-piece ceramic dinner set\nTotal Rs 3,299.00\n",
+   "extraction_status": "completed",
+   "file_size": 130,
+   "id": "450eaf51-f0de-428b-9374-421689a55743",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "tax\\s+invoice"
+     ],
+     "classification_strength": "low",
+     "document_type": "invoice",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 06/12/2026 24-piece ceramic di",
+       "value": "2026-12-06"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "KN-60418822",
+       "value": "KN-60418822"
+      },
+      "seller": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Sold by: KartNest Online Pvt Ltd",
+       "value": "KartNest Online Pvt Ltd"
+      },
+      "total_amount": {
+       "confidence": 0.7,
+       "label": "total",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Total Rs 3,299.00",
+       "value": 3299.0
+      }
+     },
+     "link_summary": {
+      "match": 4,
+      "mismatch": 0,
+      "not_found": 0
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "confidence": 0.7,
+       "expected": 3299.0,
+       "extracted": 3299.0,
+       "field": "total_amount",
+       "page": 1,
+       "source_text": "Total Rs 3,299.00",
+       "status": "match"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-12-06",
+       "extracted": "2026-12-06",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 06/12/2026 24-piece ceramic di",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "confidence": 0.7,
+       "expected": "KartNest Online Pvt Ltd",
+       "extracted": "KartNest Online Pvt Ltd",
+       "field": "seller",
+       "page": 1,
+       "source_text": "Sold by: KartNest Online Pvt Ltd",
+       "status": "match"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "KN-60418822",
+       "extracted": "KN-60418822",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "KN-60418822",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "KN-60418822"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      130,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "order_confirmation.txt"
+  },
+  {
+   "category": "other",
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.462501",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [
+     "2026-12-06"
+    ],
+    "order_ids": [
+     "KN-60418822"
+    ]
+   },
+   "extracted_preview": "DELIVERY NOTE\nOrder ID: KN-60418822\nDelivered on 06/12/2026\nPackage condition at handover: outer carton dented\n",
+   "extracted_text": "DELIVERY NOTE\nOrder ID: KN-60418822\nDelivered on 06/12/2026\nPackage condition at handover: outer carton dented\n",
+   "extraction_status": "completed",
+   "file_size": 111,
+   "id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.0,
+     "classification_signals": [],
+     "classification_strength": "none",
+     "document_type": "other",
+     "fields": {
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "KN-60418822",
+       "value": "KN-60418822"
+      }
+     },
+     "link_summary": {
+      "match": 1,
+      "mismatch": 0,
+      "not_found": 3
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 3299.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-06",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "KartNest Online Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "KN-60418822",
+       "extracted": "KN-60418822",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "KN-60418822",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "KN-60418822"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      111,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "delivery_note.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.480457",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: care@kartnest.example\nWe are unable to offer a replacement or refund without an unboxing video. Damage in transit is not covered under our policy.\n",
+   "extracted_text": "From: care@kartnest.example\nWe are unable to offer a replacement or refund without an unboxing video. Damage in transit is not covered under our policy.\n",
+   "extraction_status": "completed",
+   "file_size": 153,
+   "id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: care@kartnest.example",
+       "value": "care@kartnest.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 3299.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-06",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "KartNest Online Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "KN-60418822",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      153,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "support_reply.txt"
+  }
+ ],
+ "expected_channel": "nch",
+ "files": [
+  {
+   "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+   "filename": "order_confirmation.txt",
+   "text": "TAX INVOICE\nSold by: KartNest Online Pvt Ltd\nOrder ID: KN-60418822\nDate: 06/12/2026\n24-piece ceramic dinner set\nTotal Rs 3,299.00\n"
+  },
+  {
+   "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+   "filename": "delivery_note.txt",
+   "text": "DELIVERY NOTE\nOrder ID: KN-60418822\nDelivered on 06/12/2026\nPackage condition at handover: outer carton dented\n"
+  },
+  {
+   "evidence_id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f",
+   "filename": "support_reply.txt",
+   "text": "From: care@kartnest.example\nWe are unable to offer a replacement or refund without an unboxing video. Damage in transit is not covered under our policy.\n"
+  }
+ ],
+ "investigated": {
+  "complaint": {
+   "category": "defective_product",
+   "company_name": "KartNest Online Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:49.404769",
+   "description": "I ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.",
+   "desired_resolution": "Replacement of the damaged pieces or a full refund of Rs 3,299",
+   "id": "65649166-4f71-499f-81df-71531dd6a818",
+   "order_reference": "KN-60418822",
+   "prior_contact_date": "2026-12-13",
+   "prior_contact_summary": "Reported damage through the app with photos on the day of delivery, then emailed support twice.",
+   "product_or_service": "24-piece ceramic dinner set",
+   "status": "awaiting_approval",
+   "title": "Dinner set arrived with broken pieces; replacement refused",
+   "transaction_amount": "3299.00",
+   "transaction_date": "2026-12-06",
+   "updated_at": "2026-12-22T08:59:49.677576"
+  },
+  "draft": {
+   "approved_at": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "content": "Grievance against: KartNest Online Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\nSteps already taken\n- First contacted the company on: 13 December 2026\n- Outcome: Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\nDescription of the grievance\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted the company on 13 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 3,299.00 is documented (order_confirmation.txt)\n- The order reference matches the purchase documents (order_confirmation.txt)\n- The transaction date is confirmed by the documents (order_confirmation.txt)\n- The order reference matches the purchase documents (delivery_note.txt)\n- The transaction date is confirmed by the documents (delivery_note.txt)\n- The company declined the request (support_reply.txt)\n\nResolution sought\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n",
+   "created_at": "2026-12-22T08:59:49.645196",
+   "draft_type": "nch_grievance",
+   "id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+     "order_confirmation.txt: The order reference matches the purchase documents",
+     "order_confirmation.txt: The transaction date is confirmed by the documents",
+     "delivery_note.txt: The order reference matches the purchase documents",
+     "delivery_note.txt: The transaction date is confirmed by the documents",
+     "support_reply.txt: The company declined the request"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": null,
+    "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+    "content": "Grievance against: KartNest Online Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: KartNest Online Pvt Ltd\n- Product / service: 24-piece ceramic dinner set\n- Order / booking reference: KN-60418822\n- Transaction date: 06 December 2026\n- Amount paid: Rs 3,299.00\n\nSteps already taken\n- First contacted the company on: 13 December 2026\n- Outcome: Reported damage through the app with photos on the day of delivery, then emailed support twice.\n\nDescription of the grievance\nI am writing to raise a complaint regarding 24-piece ceramic dinner set purchased from KartNest Online Pvt Ltd on 06 December 2026 for Rs 3,299.00 (order/reference: KN-60418822).\n\nI ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.\n\nI first contacted the company on 13 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 3,299.00 is documented (order_confirmation.txt)\n- The order reference matches the purchase documents (order_confirmation.txt)\n- The transaction date is confirmed by the documents (order_confirmation.txt)\n- The order reference matches the purchase documents (delivery_note.txt)\n- The transaction date is confirmed by the documents (delivery_note.txt)\n- The company declined the request (support_reply.txt)\n\nResolution sought\nI request replacement of the damaged pieces or a full refund of Rs 3,299. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_confirmation.txt\n- delivery_note.txt\n- support_reply.txt\n",
+    "created_at": "2026-12-22T08:59:49.645196",
+    "draft_type": "nch_grievance",
+    "id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "order_confirmation.txt: Payment of Rs 3,299.00 is documented",
+      "order_confirmation.txt: The order reference matches the purchase documents",
+      "order_confirmation.txt: The transaction date is confirmed by the documents",
+      "delivery_note.txt: The order reference matches the purchase documents",
+      "delivery_note.txt: The transaction date is confirmed by the documents",
+      "support_reply.txt: The company declined the request"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-ch6",
+       "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.512450",
+     "event_type": "workflow_started",
+     "id": 1,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.525658",
+     "event_type": "supervisor_routed",
+     "id": 2,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:49.533211",
+     "event_type": "agent_started",
+     "id": 3,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:49.542771",
+     "event_type": "agent_completed",
+     "id": 4,
+     "message": "Intake Agent finished: category 'defective_product', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'defective_product', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.548312",
+     "event_type": "supervisor_routed",
+     "id": 5,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:49.557295",
+     "event_type": "agent_started",
+     "id": 6,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:49.565713",
+     "event_type": "agent_started",
+     "id": 7,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:49.584653",
+     "event_type": "agent_completed",
+     "id": 8,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:49.590550",
+     "event_type": "agent_completed",
+     "id": 9,
+     "message": "Policy Research Agent finished: 4 policy finding(s) from 4 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "4 policy finding(s) from 4 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:49.598082",
+     "event_type": "agent_started",
+     "id": 10,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:49.604670",
+     "event_type": "agent_completed",
+     "id": 11,
+     "message": "Evidence Intelligence Agent finished: 3 document(s) analysed, strength 'high', 0 missing, 0 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "3 document(s) analysed, strength 'high', 0 missing, 0 flag(s)"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.610026",
+     "event_type": "supervisor_routed",
+     "id": 12,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:49.618906",
+     "event_type": "agent_started",
+     "id": 13,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:49.629036",
+     "event_type": "agent_completed",
+     "id": 14,
+     "message": "Eligibility and Routing Agent finished: recommended channel: nch; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: nch; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.634506",
+     "event_type": "supervisor_routed",
+     "id": 15,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:49.639892",
+     "event_type": "agent_started",
+     "id": 16,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:49.650402",
+     "event_type": "agent_completed",
+     "id": 17,
+     "message": "Complaint Drafting Agent finished: nch_grievance draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "nch_grievance draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.656118",
+     "event_type": "supervisor_routed",
+     "id": 18,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.658925",
+     "event_type": "validation_completed",
+     "id": 19,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 3,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.667893",
+     "event_type": "supervisor_routed",
+     "id": 20,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:49.679104",
+     "event_type": "workflow_paused",
+     "id": 21,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "87a07a63-aee8-4dc3-aaa5-1ab537cfa002",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against KartNest Online Pvt Ltd about a defective product is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "4 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "d0ae8db1-915f-4692-b1de-172e2bb8e7b1",
+   "last_event_id": 21,
+   "workflow_status": "awaiting_approval"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "65649166-4f71-499f-81df-71531dd6a818",
+   "created_at": "2026-12-22T08:59:49.508887",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "company_support",
+     "e_jagriti"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-12-06",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: National Consumer Helpline (pre-litigation grievance). You contacted the company 9 days ago and the issue is unresolved. The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 3,299.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [],
+    "next_steps": [
+     "Submit the grievance on the National Consumer Helpline portal.",
+     "Record the docket number and follow up after ~30 days."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company 9 days ago and the issue is unresolved.",
+     "The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission."
+    ],
+    "recommended_channel": "nch",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [
+       3299.0
+      ],
+      "companies": [
+       "KartNest Online Pvt Ltd"
+      ],
+      "dates": [
+       "2026-12-06"
+      ],
+      "doc_type": "order_confirmation",
+      "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+      "filename": "order_confirmation.txt",
+      "key_statements": [],
+      "order_ids": [
+       "KN-60418822"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [
+       "2026-12-06"
+      ],
+      "doc_type": "other",
+      "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+      "filename": "delivery_note.txt",
+      "key_statements": [
+       "Delivered on 06/12/2026"
+      ],
+      "order_ids": [
+       "KN-60418822"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f",
+      "filename": "support_reply.txt",
+      "key_statements": [
+       "We are unable to offer a replacement or refund without an unboxing video."
+      ],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [],
+    "links": [
+     {
+      "claim": "Payment of Rs 3,299.00 is documented",
+      "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+      "excerpt": "Amount Rs 3,299.00 appears in the document",
+      "filename": "order_confirmation.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+      "excerpt": "Order ID KN-60418822",
+      "filename": "order_confirmation.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "450eaf51-f0de-428b-9374-421689a55743",
+      "excerpt": "Date 2026-12-06",
+      "filename": "order_confirmation.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+      "excerpt": "Order ID KN-60418822",
+      "filename": "delivery_note.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e",
+      "excerpt": "Date 2026-12-06",
+      "filename": "delivery_note.txt"
+     },
+     {
+      "claim": "The company declined the request",
+      "evidence_id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f",
+      "excerpt": "We are unable to offer a replacement or refund without an unboxing video.",
+      "filename": "support_reply.txt"
+     }
+    ],
+    "missing_evidence": [],
+    "overall_strength": "high",
+    "summary": "3 of 3 uploaded document(s) yielded readable text. 6 statement(s) link directly to your complaint.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.540304",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "1748d382-6eb7-4617-ace1-9c3b58d5a693",
+     "input_summary": "defective_product complaint against KartNest Online Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'defective_product', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.531321",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.580485",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "ffdd4232-4746-4982-a6a0-40b688b68431",
+     "input_summary": "policies for KartNest Online Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "4 policy finding(s) from 4 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.554756",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.582897",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "9f74362a-4050-423c-8a5b-2801d0a5d7fe",
+     "input_summary": "category defective_product",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.561862",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.602952",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "5901840f-2ff9-4049-809d-cf6655aff9c4",
+     "input_summary": "3 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "3 document(s) analysed, strength 'high', 0 missing, 0 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.596203",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.625258",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "7ccd5da0-bd44-4d6f-9ceb-387b70c531af",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: nch; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.617137",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:49.648798",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "84b7bcd3-9133-44f5-b1c8-2a85f0cd5295",
+     "input_summary": "draft for channel nch",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "nch_grievance draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:49.638213",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "stage": "awaiting_approval",
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against KartNest Online Pvt Ltd about a defective product is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+      "strengths": [
+       "3 evidence document(s) were read and checked against your details.",
+       "4 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "d0ae8db1-915f-4692-b1de-172e2bb8e7b1",
+   "intake_result": {
+    "amount": 3299.0,
+    "category": "defective_product",
+    "chronology": [
+     "06 December 2026: Transaction with KartNest Online Pvt Ltd - 24-piece ceramic dinner set for Rs 3,299.00 (order/reference KN-60418822).",
+     "Issue: Dinner set arrived with broken pieces; replacement refused.",
+     "13 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "KartNest Online Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Replacement of the damaged pieces or a full refund of Rs 3,299",
+    "follow_up_questions": [
+     "When did you first notice the defect?",
+     "Did you report it to the company with photos or video?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "KN-60418822",
+    "product_or_service": "24-piece ceramic dinner set",
+    "summary": "Complaint against KartNest Online Pvt Ltd concerning a defective product. I ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, say",
+    "transaction_date": "2026-12-06",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "refund",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:49.560209Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's refund terms as retrieved from the source.",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy"
+     },
+     {
+      "clause_excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "return",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:49.560265Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's return terms as retrieved from the source.",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy"
+     },
+     {
+      "clause_excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "warranty",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:49.560281Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's warranty terms as retrieved from the source.",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms"
+     },
+     {
+      "clause_excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "confidence": 0.58,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "terms",
+      "source": {
+       "confidence": 0.58,
+       "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:49.560281Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's terms terms as retrieved from the source.",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "KartNest Online Pvt Ltd refund policy",
+     "KartNest Online Pvt Ltd return policy",
+     "KartNest Online Pvt Ltd warranty terms"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:49.560209Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:49.560265Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:49.560281Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.58,
+      "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:49.560281Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "product liability",
+      "confidence": 0.27,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-ch6",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.27333613679526697,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If the product caused harm or is unsafe, the product liability chapter may be relevant. It is likely less relevant if the issue is only a refund or delay."
+     },
+     {
+      "concept": "defective goods",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-10",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(10)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a defective product. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality."
+     },
+     {
+      "concept": "marketplace obligations",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-4",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "KartNest Online Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating."
+     },
+     {
+      "concept": "seller duties",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-5",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If KartNest Online Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant."
+     },
+     {
+      "concept": "unfair trade practice",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-47",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(47)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a defective product with KartNest Online Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses."
+     },
+     {
+      "concept": "pre-litigation grievance",
+      "confidence": 0.34,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "nch-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.33503516713681086,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "url": "https://consumerhelpline.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter."
+     },
+     {
+      "concept": "limitation period",
+      "confidence": 0.28,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-69",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2758620689655172,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 69",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+     "id": "79687e8e-cbc2-453a-ab53-53d4ef03e695",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:49.560209",
+     "source_type": "policy",
+     "title": "[SIMULATED] KartNest Online Pvt Ltd - Refund Policy",
+     "url": "https://example.com/simulated/kartnest-online-pvt-ltd/refund",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+     "id": "3abdb528-5899-45fd-bace-477403a40ac3",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:49.560265",
+     "source_type": "policy",
+     "title": "[SIMULATED] KartNest Online Pvt Ltd - Returns Policy",
+     "url": "https://example.com/simulated/kartnest-online-pvt-ltd/return",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+     "id": "1bf5115a-01c3-4b64-8d6c-dd64d7667987",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:49.560281",
+     "source_type": "policy",
+     "title": "[SIMULATED] KartNest Online Pvt Ltd - Warranty Terms",
+     "url": "https://example.com/simulated/kartnest-online-pvt-ltd/warranty",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+     "id": "a5ea528f-7fd8-4d22-9c68-b9b086100d21",
+     "relevance_score": 0.58,
+     "retrieved_at": "2026-12-22T08:59:49.560281",
+     "source_type": "policy",
+     "title": "[SIMULATED] KartNest Online Pvt Ltd - Terms of Service",
+     "url": "https://example.com/simulated/kartnest-online-pvt-ltd/terms",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "If the product caused harm or is unsafe, the product liability chapter may be relevant. It is likely less relevant if the issue is only a refund or delay.",
+     "id": "1434bf33-9366-4801-b90c-3930d4936730",
+     "relevance_score": 0.27,
+     "retrieved_at": "2026-12-22T08:59:49.578444",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a defective product. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality.",
+     "id": "d048f182-1d29-493d-be7f-d8b9b5492671",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:49.578493",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(10)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "KartNest Online Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating.",
+     "id": "3fa0dd0e-cbdd-472a-90fd-c6bfdb2b5993",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:49.578498",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "If KartNest Online Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant.",
+     "id": "a5c01468-e33c-44da-8b71-e089ae93fb78",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:49.578502",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a defective product with KartNest Online Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses.",
+     "id": "a5e5727e-0cd0-4a21-8040-7330c9efab1a",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:49.578505",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(47)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter.",
+     "id": "35ec389d-4bf6-4953-b5e6-59602ff471a3",
+     "relevance_score": 0.34,
+     "retrieved_at": "2026-12-22T08:59:49.578508",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+     "url": "https://consumerhelpline.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains.",
+     "id": "f38e9b9f-cc36-4f6d-a33f-f4f016d9fea4",
+     "relevance_score": 0.28,
+     "retrieved_at": "2026-12-22T08:59:49.578511",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 69",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:49.674838",
+   "workflow_status": "awaiting_approval"
+  },
+  "submission": null,
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:49.406837",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "339f6a1d-8914-4cc2-9ae4-3fe43826d48c",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.435578",
+    "description": "Evidence uploaded: order_confirmation.txt",
+    "event_type": "evidence_uploaded",
+    "id": "3628b525-6e62-4d3d-8e8c-df1f6a095705",
+    "meta": {
+     "evidence_id": "450eaf51-f0de-428b-9374-421689a55743"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.463540",
+    "description": "Evidence uploaded: delivery_note.txt",
+    "event_type": "evidence_uploaded",
+    "id": "4bbfadd3-ec80-4425-84be-52d157e90e48",
+    "meta": {
+     "evidence_id": "78aede0f-61c7-41bb-99b2-b5187feaad1e"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.481213",
+    "description": "Evidence uploaded: support_reply.txt",
+    "event_type": "evidence_uploaded",
+    "id": "06a84dc1-da95-4d45-a153-73828aa57b36",
+    "meta": {
+     "evidence_id": "64dcbd8d-11ac-4f6f-b0ec-8091bdebb49f"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.508262",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "09cb1d1b-57de-4a61-a1e3-e3f76b55fc5c",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.644069",
+    "description": "Draft v1 generated (nch_grievance)",
+    "event_type": "draft_generated",
+    "id": "dab541fd-8a68-4fb8-8cef-e93d9370f039",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.677802",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "bf8f2c59-acae-4008-bdd8-cb718a734895",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": null,
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": false,
+   "next_action": "Review your complaint draft, edit it if needed, then approve it.",
+   "reference_number": null,
+   "stage": "awaiting_approval",
+   "submission_date": null,
+   "submission_status": null
+  }
+ },
+ "key": "damaged_ecommerce_product",
+ "payload": {
+  "category": "defective_product",
+  "company_name": "KartNest Online Pvt Ltd",
+  "description": "I ordered a 24-piece ceramic dinner set. The parcel arrived with the outer box crushed and five plates and two bowls broken. I reported it the same day with photos. The company first asked for an unboxing video, which I did not have, and then refused a replacement and refund, saying damage in transit is not covered.",
+  "desired_resolution": "Replacement of the damaged pieces or a full refund of Rs 3,299",
+  "order_reference": "KN-60418822",
+  "prior_contact_date": "2026-12-13",
+  "prior_contact_summary": "Reported damage through the app with photos on the day of delivery, then emailed support twice.",
+  "product_or_service": "24-piece ceramic dinner set",
+  "title": "Dinner set arrived with broken pieces; replacement refused",
+  "transaction_amount": "3299.00",
+  "transaction_date": "2026-12-06"
+ },
+ "recorded_on": "2026-12-22",
+ "title": "Dinner set arrived with broken pieces; replacement refused",
+ "user": {
+  "created_at": "2026-12-22T08:59:49.336452",
+  "demo_expires_at": null,
+  "email": "recorder@example.com",
+  "email_verified": false,
+  "id": "0dc24347-7077-411d-8435-8215ebb8c113",
+  "is_admin": false,
+  "is_demo": false,
+  "mfa_enabled": false,
+  "name": "Demo Visitor",
+  "notification_prefs": {
+   "email_updates": true,
+   "follow_up_reminders": true
+  },
+  "phone": null
+ }
+}

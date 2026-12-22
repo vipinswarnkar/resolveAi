@@ -1,0 +1,4156 @@
+{
+ "alt_drafts": {
+  "commission_prep": {
+   "approved_at": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "content": "CONSUMER COMMISSION FILING PREPARATION DRAFT\nThis is a preparation aid, NOT a legal filing or legal advice. Review it with a qualified legal professional before filing on e-Jagriti.\n\n1. Parties\n- Complainant: Demo Visitor\n  Email: recorder@example.com\n  Phone: [Not provided]\n  Address: [Not provided]\n- Opposite party: PulseTech Wearables Pvt Ltd\n\n2. Jurisdiction (to be verified)\nBased on the amount paid (Rs 7,999.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.\n\n3. Limitation (to be verified)\n- Indicative limitation date for a consumer commission case: 24 August 2028. Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.\n\n4. Facts\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\n- 24 August 2026: Transaction with PulseTech Wearables Pvt Ltd - Smartwatch with AMOLED display for Rs 7,999.00 (order/reference PT-WS-554201).\n- Issue: Smartwatch battery swelled within warranty; service centre refused.\n- 02 December 2026: Complaint raised with the company; the matter remains unresolved.\n\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted the company on 02 December 2026, but the matter has not been resolved.\n\n5. Attempts at resolution\n- Contacted the company on 02 December 2026: Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\n6. Provisions that may be relevant (to be confirmed with a legal professional)\n- Consumer Protection Act, 2019 - Section 2(10) (defective goods)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 5 (seller duties)\n- Consumer Protection Act, 2019 - Section 2(47) (unfair trade practice)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 4 (marketplace obligations)\n- Consumer Protection Act, 2019 - Section 35 (filing a consumer complaint)\n\n7. Relief sought\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Annexures\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n",
+   "created_at": "2026-12-22T08:59:50.892517",
+   "draft_type": "commission_prep",
+   "id": "76969652-13af-438d-8028-e94d7dd7dd49",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "invoice.txt: Payment of Rs 7,999.00 is documented",
+     "invoice.txt: The order reference matches the purchase documents",
+     "invoice.txt: The transaction date is confirmed by the documents",
+     "invoice.txt: Warranty terms are documented"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 6
+  },
+  "company_complaint": {
+   "approved_at": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "content": "Subject: Complaint regarding defective product: Smartwatch with AMOLED display (Order/Ref: PT-WS-554201)\nTo: The Grievance Officer / Customer Support, PulseTech Wearables Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\n2. Chronology of facts\n- 24 August 2026: Transaction with PulseTech Wearables Pvt Ltd - Smartwatch with AMOLED display for Rs 7,999.00 (order/reference PT-WS-554201).\n- Issue: Smartwatch battery swelled within warranty; service centre refused.\n- 02 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted your team on 02 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- Payment of Rs 7,999.00 is documented (invoice.txt)\n- The order reference matches the purchase documents (invoice.txt)\n- The transaction date is confirmed by the documents (invoice.txt)\n- Warranty terms are documented (invoice.txt)\n\n5. Relevant company policy\n- [SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy: \"Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable...\" (Source: https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund) [simulated source]\n- [SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy: \"Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.\" (Source: https://example.com/simulated/pulsetech-wearables-pvt-ltd/return) [simulated source]\n- [SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms: \"Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.\" (Source: https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(10) (defective goods)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 5 (seller duties)\n- Consumer Protection Act, 2019 - Section 2(47) (unfair trade practice)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 4 (marketplace obligations)\n\n7. Resolution requested\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:50.838901",
+   "draft_type": "company_complaint",
+   "id": "10e2151a-ec64-424d-8f04-cee5188325d5",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "invoice.txt: Payment of Rs 7,999.00 is documented",
+     "invoice.txt: The order reference matches the purchase documents",
+     "invoice.txt: The transaction date is confirmed by the documents",
+     "invoice.txt: Warranty terms are documented"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 2
+  },
+  "escalation_letter": {
+   "approved_at": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "content": "Subject: Escalation of unresolved complaint: Smartwatch with AMOLED display (Order/Ref: PT-WS-554201)\nTo: The Nodal / Appellate Grievance Officer, PulseTech Wearables Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\nI first raised this complaint on 02 December 2026 and it remains unresolved. I am escalating it for senior review.\n\n1. Transaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\n2. Description of the issue\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted your team on 02 December 2026, but the matter has not been resolved.\n\n3. Previous communication\n- Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\n4. Resolution requested\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nIf this remains unresolved, I may pursue the remedies available to me, including the National Consumer Helpline and the appropriate Consumer Commission.\n\nSupporting documents\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:50.866347",
+   "draft_type": "escalation_letter",
+   "id": "9d10f08c-4303-4f56-8bd7-2af85b9a0891",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "invoice.txt: Payment of Rs 7,999.00 is documented",
+     "invoice.txt: The order reference matches the purchase documents",
+     "invoice.txt: The transaction date is confirmed by the documents",
+     "invoice.txt: Warranty terms are documented"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 4
+  },
+  "follow_up": {
+   "approved_at": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "content": "Subject: Follow-up: unresolved complaint (Order/Ref: PT-WS-554201)\nTo: PulseTech Wearables Pvt Ltd Customer Support\nDate: 22 December 2026\n\nI wrote to you on 02 December 2026 regarding defective product for Smartwatch with AMOLED display (Order/Ref: PT-WS-554201), and have not received a satisfactory resolution.\n\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nPlease confirm the status and expected resolution date.\n\nRegards,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:50.879257",
+   "draft_type": "follow_up",
+   "id": "b7d595c6-ec2d-40e2-8653-ec4523ba1ef3",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "invoice.txt: Payment of Rs 7,999.00 is documented",
+     "invoice.txt: The order reference matches the purchase documents",
+     "invoice.txt: The transaction date is confirmed by the documents",
+     "invoice.txt: Warranty terms are documented"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 5
+  },
+  "nch_grievance": {
+   "approved_at": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "content": "Grievance against: PulseTech Wearables Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\nSteps already taken\n- First contacted the company on: 02 December 2026\n- Outcome: Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted the company on 02 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 7,999.00 is documented (invoice.txt)\n- The order reference matches the purchase documents (invoice.txt)\n- The transaction date is confirmed by the documents (invoice.txt)\n- Warranty terms are documented (invoice.txt)\n\nResolution sought\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n",
+   "created_at": "2026-12-22T08:59:50.853039",
+   "draft_type": "nch_grievance",
+   "id": "0fbb2ac4-7ac1-4707-b405-23963348cf0c",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "invoice.txt: Payment of Rs 7,999.00 is documented",
+     "invoice.txt: The order reference matches the purchase documents",
+     "invoice.txt: The transaction date is confirmed by the documents",
+     "invoice.txt: Warranty terms are documented"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 3
+  }
+ },
+ "approved": {
+  "approval": {
+   "draft": {
+    "approved_at": "2026-12-22T08:59:50.714501",
+    "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+    "content": "Grievance against: PulseTech Wearables Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\nSteps already taken\n- First contacted the company on: 02 December 2026\n- Outcome: Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted the company on 02 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 7,999.00 is documented (invoice.txt)\n- The order reference matches the purchase documents (invoice.txt)\n- The transaction date is confirmed by the documents (invoice.txt)\n- Warranty terms are documented (invoice.txt)\n\nResolution sought\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n",
+    "created_at": "2026-12-22T08:59:50.613092",
+    "draft_type": "nch_grievance",
+    "id": "ae51ce39-0a68-447d-8307-9074325709d9",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "invoice.txt: Payment of Rs 7,999.00 is documented",
+      "invoice.txt: The order reference matches the purchase documents",
+      "invoice.txt: The transaction date is confirmed by the documents",
+      "invoice.txt: Warranty terms are documented"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-ch6",
+       "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-35",
+       "provision": "Consumer Protection Act, 2019 - Section 35",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   },
+   "workflow_status": "completed"
+  },
+  "complaint": {
+   "category": "defective_product",
+   "company_name": "PulseTech Wearables Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:50.438795",
+   "description": "Four months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.",
+   "desired_resolution": "Replacement under warranty, or a full refund of Rs 7,999",
+   "id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "order_reference": "PT-WS-554201",
+   "prior_contact_date": "2026-12-02",
+   "prior_contact_summary": "Took it to the authorised service centre and followed up by email; no inspection report was shared.",
+   "product_or_service": "Smartwatch with AMOLED display",
+   "status": "approved",
+   "title": "Smartwatch battery swelled within warranty; service centre refused",
+   "transaction_amount": "7999.00",
+   "transaction_date": "2026-08-24",
+   "updated_at": "2026-12-22T08:59:50.738822"
+  },
+  "draft": {
+   "approved_at": "2026-12-22T08:59:50.714501",
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "content": "Grievance against: PulseTech Wearables Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\nSteps already taken\n- First contacted the company on: 02 December 2026\n- Outcome: Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted the company on 02 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 7,999.00 is documented (invoice.txt)\n- The order reference matches the purchase documents (invoice.txt)\n- The transaction date is confirmed by the documents (invoice.txt)\n- Warranty terms are documented (invoice.txt)\n\nResolution sought\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n",
+   "created_at": "2026-12-22T08:59:50.613092",
+   "draft_type": "nch_grievance",
+   "id": "ae51ce39-0a68-447d-8307-9074325709d9",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "invoice.txt: Payment of Rs 7,999.00 is documented",
+     "invoice.txt: The order reference matches the purchase documents",
+     "invoice.txt: The transaction date is confirmed by the documents",
+     "invoice.txt: Warranty terms are documented"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": "2026-12-22T08:59:50.714501",
+    "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+    "content": "Grievance against: PulseTech Wearables Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\nSteps already taken\n- First contacted the company on: 02 December 2026\n- Outcome: Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted the company on 02 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 7,999.00 is documented (invoice.txt)\n- The order reference matches the purchase documents (invoice.txt)\n- The transaction date is confirmed by the documents (invoice.txt)\n- Warranty terms are documented (invoice.txt)\n\nResolution sought\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n",
+    "created_at": "2026-12-22T08:59:50.613092",
+    "draft_type": "nch_grievance",
+    "id": "ae51ce39-0a68-447d-8307-9074325709d9",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "invoice.txt: Payment of Rs 7,999.00 is documented",
+      "invoice.txt: The order reference matches the purchase documents",
+      "invoice.txt: The transaction date is confirmed by the documents",
+      "invoice.txt: Warranty terms are documented"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-ch6",
+       "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-35",
+       "provision": "Consumer Protection Act, 2019 - Section 35",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.505321",
+     "event_type": "workflow_started",
+     "id": 55,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.511856",
+     "event_type": "supervisor_routed",
+     "id": 56,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.521819",
+     "event_type": "agent_started",
+     "id": 57,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.527677",
+     "event_type": "agent_completed",
+     "id": 58,
+     "message": "Intake Agent finished: category 'defective_product', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'defective_product', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.532419",
+     "event_type": "supervisor_routed",
+     "id": 59,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:50.541471",
+     "event_type": "agent_started",
+     "id": 60,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:50.553917",
+     "event_type": "agent_completed",
+     "id": 61,
+     "message": "Policy Research Agent finished: 4 policy finding(s) from 4 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "4 policy finding(s) from 4 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.559017",
+     "event_type": "agent_started",
+     "id": 62,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:50.547261",
+     "event_type": "agent_started",
+     "id": 63,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.567723",
+     "event_type": "agent_completed",
+     "id": 64,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:50.575471",
+     "event_type": "agent_completed",
+     "id": 65,
+     "message": "Evidence Intelligence Agent finished: 3 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "3 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.582061",
+     "event_type": "supervisor_routed",
+     "id": 66,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:50.589523",
+     "event_type": "agent_started",
+     "id": 67,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:50.595835",
+     "event_type": "agent_completed",
+     "id": 68,
+     "message": "Eligibility and Routing Agent finished: recommended channel: nch; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: nch; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.602262",
+     "event_type": "supervisor_routed",
+     "id": 69,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:50.609304",
+     "event_type": "agent_started",
+     "id": 70,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:50.618498",
+     "event_type": "agent_completed",
+     "id": 71,
+     "message": "Complaint Drafting Agent finished: nch_grievance draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "nch_grievance draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.624666",
+     "event_type": "supervisor_routed",
+     "id": 72,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.627401",
+     "event_type": "validation_completed",
+     "id": 73,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 3,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.633583",
+     "event_type": "supervisor_routed",
+     "id": 74,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.643773",
+     "event_type": "workflow_paused",
+     "id": 75,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "ae51ce39-0a68-447d-8307-9074325709d9",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against PulseTech Wearables Pvt Ltd about a defective product is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "4 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.717205",
+     "event_type": "workflow_resumed",
+     "id": 76,
+     "message": "Draft v1 approved by you. Preparing the filing package",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.727216",
+     "event_type": "supervisor_routed",
+     "id": 77,
+     "message": "Supervisor routed to: filing",
+     "payload": {
+      "next": "filing"
+     }
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:50.733238",
+     "event_type": "agent_started",
+     "id": 78,
+     "message": "Filing and Tracking Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:50.742527",
+     "event_type": "agent_completed",
+     "id": 79,
+     "message": "Filing and Tracking Agent finished: National Consumer Helpline package prepared (SIMULATED); user must file it",
+     "payload": {
+      "summary": "National Consumer Helpline package prepared (SIMULATED); user must file it"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.749080",
+     "event_type": "supervisor_routed",
+     "id": 80,
+     "message": "Supervisor routed to: finalize",
+     "payload": {
+      "next": "finalize"
+     }
+    },
+    {
+     "agent_name": null,
+     "created_at": "2026-12-22T08:59:50.755387",
+     "event_type": "workflow_completed",
+     "id": 81,
+     "message": "Investigation complete: filing package is ready",
+     "payload": {
+      "degraded_agents": [],
+      "draft_id": "ae51ce39-0a68-447d-8307-9074325709d9",
+      "draft_version": 1,
+      "errors": [],
+      "recommended_channel": "nch",
+      "simulated": true,
+      "submission": {
+       "channel": "nch",
+       "is_simulated": true,
+       "requires_user_submission": true,
+       "submission_id": "811b6c54-441c-490a-84d7-9d6026fe73e6"
+      },
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against PulseTech Wearables Pvt Ltd about a defective product is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "4 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "3eb3a939-fc06-4844-a2a3-2fa267f374df",
+   "last_event_id": 81,
+   "workflow_status": "completed"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.503155",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "company_support",
+     "e_jagriti"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-08-24",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: National Consumer Helpline (pre-litigation grievance). You contacted the company 20 days ago and the issue is unresolved. The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 7,999.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [
+     {
+      "field": "evidence",
+      "question": "Add a photo or video showing the defect.",
+      "severity": "recommended"
+     }
+    ],
+    "next_steps": [
+     "Submit the grievance on the National Consumer Helpline portal.",
+     "Record the docket number and follow up after ~30 days."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company 20 days ago and the issue is unresolved.",
+     "The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission."
+    ],
+    "recommended_channel": "nch",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [
+       7999.0
+      ],
+      "companies": [
+       "PulseTech Wearables Pvt Ltd"
+      ],
+      "dates": [
+       "2026-08-24"
+      ],
+      "doc_type": "invoice",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "filename": "invoice.txt",
+      "key_statements": [
+       "Smartwatch, 12 month warranty"
+      ],
+      "order_ids": [
+       "PT-WS-554201"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": {
+       "excerpt": "Date: 24/08/2026 Smartwatch, 12 month warranty Total Rs 7,999.00",
+       "period_months": 12
+      }
+     },
+     {
+      "amounts": [],
+      "companies": [
+       "PulseTech Wearables - Limited"
+      ],
+      "dates": [],
+      "doc_type": "warranty",
+      "evidence_id": "a4d7c894-8064-4a0f-b182-e93ea60a538a",
+      "filename": "warranty_card.txt",
+      "key_statements": [
+       "PulseTech Wearables - Limited warranty",
+       "Covers manufacturing defects for 12 months from the date of purchase."
+      ],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "f936cdcc-e3be-41fa-9437-f572346e6473",
+      "filename": "service_ticket.txt",
+      "key_statements": [
+       "The claim is rejected because the device shows signs of misuse with an unapproved charger."
+      ],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [],
+    "links": [
+     {
+      "claim": "Payment of Rs 7,999.00 is documented",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "excerpt": "Amount Rs 7,999.00 appears in the document",
+      "filename": "invoice.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "excerpt": "Order ID PT-WS-554201",
+      "filename": "invoice.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "excerpt": "Date 2026-08-24",
+      "filename": "invoice.txt"
+     },
+     {
+      "claim": "Warranty terms are documented",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "excerpt": "Date: 24/08/2026 Smartwatch, 12 month warranty Total Rs 7,999.00",
+      "filename": "invoice.txt"
+     }
+    ],
+    "missing_evidence": [
+     "a photo or video showing the defect"
+    ],
+    "overall_strength": "medium",
+    "summary": "3 of 3 uploaded document(s) yielded readable text. 4 statement(s) link directly to your complaint. Missing evidence: a photo or video showing the defect.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.525883",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "df264ae0-796c-40f0-ad38-685f25f4c4e0",
+     "input_summary": "defective_product complaint against PulseTech Wearables Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'defective_product', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.520441",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.551595",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "6e99e02a-3677-4309-bbe4-43113e3220fa",
+     "input_summary": "policies for PulseTech Wearables Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "4 policy finding(s) from 4 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.537969",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.574021",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "5c861abd-329e-447e-8fa9-5fae1b050e9b",
+     "input_summary": "3 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "3 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.545092",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.566138",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "6ad872bc-5f24-479e-b887-1ea874b3a765",
+     "input_summary": "category defective_product",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.557510",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.594077",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "c588546d-1f1c-430c-967e-c8583432b4c9",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: nch; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.587836",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.616982",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "fc991090-ca55-4bbd-957b-ab069937ecc8",
+     "input_summary": "draft for channel nch",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "nch_grievance draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.607554",
+     "status": "completed"
+    },
+    {
+     "agent_name": "filing",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.740655",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "959cd714-abae-4107-ae7e-ad00815f9daf",
+     "input_summary": "filing package for nch",
+     "input_tokens": 0,
+     "llm_calls": 0,
+     "llm_model": null,
+     "llm_provider": null,
+     "output_summary": "National Consumer Helpline package prepared (SIMULATED); user must file it",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.731444",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "degraded_agents": [],
+    "draft_id": "ae51ce39-0a68-447d-8307-9074325709d9",
+    "draft_version": 1,
+    "errors": [],
+    "recommended_channel": "nch",
+    "simulated": true,
+    "submission": {
+     "channel": "nch",
+     "is_simulated": true,
+     "requires_user_submission": true,
+     "submission_id": "811b6c54-441c-490a-84d7-9d6026fe73e6"
+    },
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against PulseTech Wearables Pvt Ltd about a defective product is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+      "strengths": [
+       "3 evidence document(s) were read and checked against your details.",
+       "4 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "3eb3a939-fc06-4844-a2a3-2fa267f374df",
+   "intake_result": {
+    "amount": 7999.0,
+    "category": "defective_product",
+    "chronology": [
+     "24 August 2026: Transaction with PulseTech Wearables Pvt Ltd - Smartwatch with AMOLED display for Rs 7,999.00 (order/reference PT-WS-554201).",
+     "Issue: Smartwatch battery swelled within warranty; service centre refused.",
+     "02 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "PulseTech Wearables Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Replacement under warranty, or a full refund of Rs 7,999",
+    "follow_up_questions": [
+     "When did you first notice the defect?",
+     "Did you report it to the company with photos or video?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "PT-WS-554201",
+    "product_or_service": "Smartwatch with AMOLED display",
+    "summary": "Complaint against PulseTech Wearables Pvt Ltd concerning a defective product. Four months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from th",
+    "transaction_date": "2026-08-24",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "refund",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.542524Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's refund terms as retrieved from the source.",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy"
+     },
+     {
+      "clause_excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "return",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.542559Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's return terms as retrieved from the source.",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy"
+     },
+     {
+      "clause_excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "warranty",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.542573Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's warranty terms as retrieved from the source.",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms"
+     },
+     {
+      "clause_excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "confidence": 0.58,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "terms",
+      "source": {
+       "confidence": 0.58,
+       "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.542573Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's terms terms as retrieved from the source.",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "PulseTech Wearables Pvt Ltd refund policy",
+     "PulseTech Wearables Pvt Ltd return policy",
+     "PulseTech Wearables Pvt Ltd warranty terms"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.542524Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.542559Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.542573Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.58,
+      "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.542573Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "product liability",
+      "confidence": 0.31,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-ch6",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.3139139705316124,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If the product caused harm or is unsafe, the product liability chapter may be relevant. It is likely less relevant if the issue is only a refund or delay."
+     },
+     {
+      "concept": "defective goods",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-10",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(10)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a defective product. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality."
+     },
+     {
+      "concept": "seller duties",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-5",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If PulseTech Wearables Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant."
+     },
+     {
+      "concept": "unfair trade practice",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-47",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(47)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a defective product with PulseTech Wearables Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses."
+     },
+     {
+      "concept": "marketplace obligations",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-4",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "PulseTech Wearables Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating."
+     },
+     {
+      "concept": "filing a consumer complaint",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-35",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 35",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline."
+     },
+     {
+      "concept": "limitation period",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-69",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 69",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+     "id": "fb2288a2-6dac-44fe-9f1e-a58947bbfd1f",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.542524",
+     "source_type": "policy",
+     "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+     "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+     "id": "b254bf56-ae6f-40e7-ab9d-e0710c6a01d9",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.542559",
+     "source_type": "policy",
+     "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+     "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+     "id": "19f00600-3f99-4900-85e2-6fe56bdf411d",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.542573",
+     "source_type": "policy",
+     "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+     "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+     "id": "3e38170d-43ac-4dfb-9c76-e84edb145c85",
+     "relevance_score": 0.58,
+     "retrieved_at": "2026-12-22T08:59:50.542573",
+     "source_type": "policy",
+     "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+     "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "If the product caused harm or is unsafe, the product liability chapter may be relevant. It is likely less relevant if the issue is only a refund or delay.",
+     "id": "5d47549c-e45b-4223-87b5-cd8239f64b17",
+     "relevance_score": 0.31,
+     "retrieved_at": "2026-12-22T08:59:50.564285",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a defective product. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality.",
+     "id": "277cee6b-f40f-4828-a60b-32f3d9cf7d34",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564300",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(10)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "If PulseTech Wearables Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant.",
+     "id": "085c30a0-4504-4c3c-b859-4ae43288d743",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564304",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a defective product with PulseTech Wearables Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses.",
+     "id": "e9a27b32-9d02-491b-a582-9b39dcbd5e08",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564308",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(47)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "PulseTech Wearables Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating.",
+     "id": "db782466-5651-4060-b697-277778a0294b",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564311",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline.",
+     "id": "e79b84e8-5e46-405e-98a2-a10622598afe",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564315",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 35",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains.",
+     "id": "7f7edd45-f592-4301-899a-773d6c4126af",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564318",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 69",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:50.752719",
+   "workflow_status": "completed"
+  },
+  "submission": {
+   "channel": "nch",
+   "company_response": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.735973",
+   "id": "811b6c54-441c-490a-84d7-9d6026fe73e6",
+   "is_simulated": true,
+   "notes": null,
+   "preparation": {
+    "channel": "nch",
+    "checklist": [
+     {
+      "done": false,
+      "label": "Approved grievance text ready to paste",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Order / invoice / booking reference at hand",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Evidence files downloaded from the Evidence Vault",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Proof you contacted the company first (if any)",
+      "required": false
+     },
+     {
+      "done": false,
+      "label": "Phone number / email for portal verification",
+      "required": true
+     }
+    ],
+    "escalation_recommendation": "If the helpline route does not resolve it after about 30 days, a formal Consumer Commission case through e-Jagriti may be the next step. Consider legal advice.",
+    "fields": {
+     "company_name": "PulseTech Wearables Pvt Ltd",
+     "desired_resolution": "Replacement under warranty, or a full refund of Rs 7,999",
+     "evidence_files": [
+      "invoice.txt",
+      "warranty_card.txt",
+      "service_ticket.txt"
+     ],
+     "grievance_text": "Grievance against: PulseTech Wearables Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\nSteps already taken\n- First contacted the company on: 02 December 2026\n- Outcome: Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted the company on 02 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 7,999.00 is documented (invoice.txt)\n- The order reference matches the purchase documents (invoice.txt)\n- The transaction date is confirmed by the documents (invoice.txt)\n- Warranty terms are documented (invoice.txt)\n\nResolution sought\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n",
+     "order_reference": "PT-WS-554201",
+     "product_or_service": "Smartwatch with AMOLED display",
+     "transaction_amount": 7999.0,
+     "transaction_date": "2026-08-24"
+    },
+    "follow_up_plan": [
+     {
+      "action": "Check the status of your docket on the portal and record any company response.",
+      "after_days": 7
+     },
+     {
+      "action": "If unresolved, consider preparing a Consumer Commission filing via e-Jagriti.",
+      "after_days": 30
+     }
+    ],
+    "is_simulated": true,
+    "note": "SIMULATED: this preparation package was generated in mock mode. No grievance has been filed anywhere.",
+    "portal_name": "National Consumer Helpline",
+    "portal_url": "https://consumerhelpline.gov.in/",
+    "requires_user_submission": true,
+    "steps": [
+     "Open the official portal: https://consumerhelpline.gov.in/",
+     "Register or log in yourself (OTP / CAPTCHA must be completed by you).",
+     "Start a new grievance and select the sector and company.",
+     "Copy the approved grievance text from ResolveAI into the description field.",
+     "Enter the transaction details exactly as shown below.",
+     "Attach your evidence files (check the portal's current format and size limits).",
+     "Submit, then note the docket / reference number shown by the portal.",
+     "Record the docket number in ResolveAI so we can track follow-ups."
+    ],
+    "warnings": [
+     "NCH is a pre-litigation grievance mechanism, not a court or commission.",
+     "Do not share OTPs or passwords with anyone, including ResolveAI."
+    ]
+   },
+   "reference_number": null,
+   "status": "prepared",
+   "submission_date": null,
+   "updated_at": "2026-12-22T08:59:50.735975"
+  },
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:50.439377",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "68693680-2906-46b7-a7b6-17b775db8bf2",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.450878",
+    "description": "Evidence uploaded: invoice.txt",
+    "event_type": "evidence_uploaded",
+    "id": "d833ea9e-9fb4-4a52-96df-7b00ab15d63b",
+    "meta": {
+     "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.467311",
+    "description": "Evidence uploaded: warranty_card.txt",
+    "event_type": "evidence_uploaded",
+    "id": "9b6dad2d-a2f2-44eb-b05c-2af60f512d05",
+    "meta": {
+     "evidence_id": "a4d7c894-8064-4a0f-b182-e93ea60a538a"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.483787",
+    "description": "Evidence uploaded: service_ticket.txt",
+    "event_type": "evidence_uploaded",
+    "id": "7b62c405-08b8-46e7-9b69-0fd0d67197f8",
+    "meta": {
+     "evidence_id": "f936cdcc-e3be-41fa-9437-f572346e6473"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.502811",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "b2f92d08-1ad1-4d94-8e06-75b01c7c19c1",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.612720",
+    "description": "Draft v1 generated (nch_grievance)",
+    "event_type": "draft_generated",
+    "id": "8c3c0d11-78a7-4729-82e6-48191fcdb0a0",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.642465",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "1c4dce9d-eec4-4c6c-a311-f1aa92cf09d9",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.714961",
+    "description": "You approved draft v1",
+    "event_type": "draft_approved",
+    "id": "107d02e2-39c0-4e86-89d8-f31f62f0972d",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.735620",
+    "description": "Filing package prepared for National Consumer Helpline (pre-litigation grievance)",
+    "event_type": "submission_prepared",
+    "id": "ec29e5a6-24aa-409a-acae-740c447a4ffd",
+    "meta": {
+     "channel": "nch",
+     "simulated": true
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.757213",
+    "description": "Investigation complete; filing package prepared",
+    "event_type": "investigation_completed",
+    "id": "70c6ffe1-6b95-43b4-9b9e-ef79aec24595",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": "nch",
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": true,
+   "next_action": "File on: National Consumer Helpline (pre-litigation grievance). Then record the reference number here.",
+   "reference_number": null,
+   "stage": "ready_to_file",
+   "submission_date": null,
+   "submission_status": "prepared"
+  }
+ },
+ "created": {
+  "category": "defective_product",
+  "company_name": "PulseTech Wearables Pvt Ltd",
+  "consumer_address": null,
+  "consumer_phone": null,
+  "created_at": "2026-12-22T08:59:50.438795",
+  "description": "Four months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.",
+  "desired_resolution": "Replacement under warranty, or a full refund of Rs 7,999",
+  "id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+  "order_reference": "PT-WS-554201",
+  "prior_contact_date": "2026-12-02",
+  "prior_contact_summary": "Took it to the authorised service centre and followed up by email; no inspection report was shared.",
+  "product_or_service": "Smartwatch with AMOLED display",
+  "status": "draft",
+  "title": "Smartwatch battery swelled within warranty; service centre refused",
+  "transaction_amount": "7999.00",
+  "transaction_date": "2026-08-24",
+  "updated_at": "2026-12-22T08:59:50.438798"
+ },
+ "evidence": [
+  {
+   "category": "invoice",
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.449692",
+   "extracted_info": {
+    "amounts": [
+     7999.0
+    ],
+    "companies": [
+     "PulseTech Wearables Pvt Ltd"
+    ],
+    "dates": [
+     "2026-08-24"
+    ],
+    "order_ids": [
+     "PT-WS-554201"
+    ]
+   },
+   "extracted_preview": "TAX INVOICE\nSold by: PulseTech Wearables Pvt Ltd\nOrder ID: PT-WS-554201\nDate: 24/08/2026\nSmartwatch, 12 month warranty\nTotal Rs 7,999.00\n",
+   "extraction_status": "completed",
+   "file_size": 137,
+   "id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.4,
+     "classification_signals": [
+      "tax\\s+invoice"
+     ],
+     "classification_strength": "low",
+     "document_type": "invoice",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 24/08/2026 Smartwatch, 12 mont",
+       "value": "2026-08-24"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "PT-WS-554201",
+       "value": "PT-WS-554201"
+      },
+      "seller": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Sold by: PulseTech Wearables Pvt Ltd",
+       "value": "PulseTech Wearables Pvt Ltd"
+      },
+      "total_amount": {
+       "confidence": 0.7,
+       "label": "total",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Total Rs 7,999.00",
+       "value": 7999.0
+      },
+      "warranty_period": {
+       "confidence": 0.8,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 24/08/2026 Smartwatch, 12 month warranty Total Rs 7,999.00",
+       "value": "12 months"
+      }
+     },
+     "link_summary": {
+      "match": 4,
+      "mismatch": 0,
+      "not_found": 0
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "confidence": 0.7,
+       "expected": 7999.0,
+       "extracted": 7999.0,
+       "field": "total_amount",
+       "page": 1,
+       "source_text": "Total Rs 7,999.00",
+       "status": "match"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-08-24",
+       "extracted": "2026-08-24",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 24/08/2026 Smartwatch, 12 mont",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "confidence": 0.7,
+       "expected": "PulseTech Wearables Pvt Ltd",
+       "extracted": "PulseTech Wearables Pvt Ltd",
+       "field": "seller",
+       "page": 1,
+       "source_text": "Sold by: PulseTech Wearables Pvt Ltd",
+       "status": "match"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "PT-WS-554201",
+       "extracted": "PT-WS-554201",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "PT-WS-554201",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "PT-WS-554201"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      137,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "invoice.txt"
+  },
+  {
+   "category": "warranty",
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.466645",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [
+     "PulseTech Wearables - Limited"
+    ],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "PulseTech Wearables - Limited warranty\nCovers manufacturing defects for 12 months from the date of purchase.\n",
+   "extraction_status": "completed",
+   "file_size": 109,
+   "id": "a4d7c894-8064-4a0f-b182-e93ea60a538a",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "\\bwarranty\\b"
+     ],
+     "classification_strength": "low",
+     "document_type": "warranty",
+     "fields": {},
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 7999.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-08-24",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "PulseTech Wearables Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "PT-WS-554201",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "seller",
+      "warranty_period",
+      "document_date"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      109,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "warranty_card.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.482808",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: service@pulsetech.example\nService ticket closed. The claim is rejected because the device shows signs of misuse with an unapproved charger.\n",
+   "extraction_status": "completed",
+   "file_size": 146,
+   "id": "f936cdcc-e3be-41fa-9437-f572346e6473",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: service@pulsetech.example",
+       "value": "service@pulsetech.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 7999.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-08-24",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "PulseTech Wearables Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "PT-WS-554201",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      146,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "service_ticket.txt"
+  }
+ ],
+ "evidence_detail": [
+  {
+   "category": "invoice",
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.449692",
+   "extracted_info": {
+    "amounts": [
+     7999.0
+    ],
+    "companies": [
+     "PulseTech Wearables Pvt Ltd"
+    ],
+    "dates": [
+     "2026-08-24"
+    ],
+    "order_ids": [
+     "PT-WS-554201"
+    ]
+   },
+   "extracted_preview": "TAX INVOICE\nSold by: PulseTech Wearables Pvt Ltd\nOrder ID: PT-WS-554201\nDate: 24/08/2026\nSmartwatch, 12 month warranty\nTotal Rs 7,999.00\n",
+   "extracted_text": "TAX INVOICE\nSold by: PulseTech Wearables Pvt Ltd\nOrder ID: PT-WS-554201\nDate: 24/08/2026\nSmartwatch, 12 month warranty\nTotal Rs 7,999.00\n",
+   "extraction_status": "completed",
+   "file_size": 137,
+   "id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.4,
+     "classification_signals": [
+      "tax\\s+invoice"
+     ],
+     "classification_strength": "low",
+     "document_type": "invoice",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 24/08/2026 Smartwatch, 12 mont",
+       "value": "2026-08-24"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "PT-WS-554201",
+       "value": "PT-WS-554201"
+      },
+      "seller": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Sold by: PulseTech Wearables Pvt Ltd",
+       "value": "PulseTech Wearables Pvt Ltd"
+      },
+      "total_amount": {
+       "confidence": 0.7,
+       "label": "total",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Total Rs 7,999.00",
+       "value": 7999.0
+      },
+      "warranty_period": {
+       "confidence": 0.8,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 24/08/2026 Smartwatch, 12 month warranty Total Rs 7,999.00",
+       "value": "12 months"
+      }
+     },
+     "link_summary": {
+      "match": 4,
+      "mismatch": 0,
+      "not_found": 0
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "confidence": 0.7,
+       "expected": 7999.0,
+       "extracted": 7999.0,
+       "field": "total_amount",
+       "page": 1,
+       "source_text": "Total Rs 7,999.00",
+       "status": "match"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-08-24",
+       "extracted": "2026-08-24",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 24/08/2026 Smartwatch, 12 mont",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "confidence": 0.7,
+       "expected": "PulseTech Wearables Pvt Ltd",
+       "extracted": "PulseTech Wearables Pvt Ltd",
+       "field": "seller",
+       "page": 1,
+       "source_text": "Sold by: PulseTech Wearables Pvt Ltd",
+       "status": "match"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "PT-WS-554201",
+       "extracted": "PT-WS-554201",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "PT-WS-554201",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "PT-WS-554201"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      137,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "invoice.txt"
+  },
+  {
+   "category": "warranty",
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.466645",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [
+     "PulseTech Wearables - Limited"
+    ],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "PulseTech Wearables - Limited warranty\nCovers manufacturing defects for 12 months from the date of purchase.\n",
+   "extracted_text": "PulseTech Wearables - Limited warranty\nCovers manufacturing defects for 12 months from the date of purchase.\n",
+   "extraction_status": "completed",
+   "file_size": 109,
+   "id": "a4d7c894-8064-4a0f-b182-e93ea60a538a",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "\\bwarranty\\b"
+     ],
+     "classification_strength": "low",
+     "document_type": "warranty",
+     "fields": {},
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 7999.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-08-24",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "PulseTech Wearables Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "PT-WS-554201",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "seller",
+      "warranty_period",
+      "document_date"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      109,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "warranty_card.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.482808",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: service@pulsetech.example\nService ticket closed. The claim is rejected because the device shows signs of misuse with an unapproved charger.\n",
+   "extracted_text": "From: service@pulsetech.example\nService ticket closed. The claim is rejected because the device shows signs of misuse with an unapproved charger.\n",
+   "extraction_status": "completed",
+   "file_size": 146,
+   "id": "f936cdcc-e3be-41fa-9437-f572346e6473",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: service@pulsetech.example",
+       "value": "service@pulsetech.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 7999.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-08-24",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "PulseTech Wearables Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "PT-WS-554201",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      146,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "service_ticket.txt"
+  }
+ ],
+ "expected_channel": "nch",
+ "files": [
+  {
+   "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+   "filename": "invoice.txt",
+   "text": "TAX INVOICE\nSold by: PulseTech Wearables Pvt Ltd\nOrder ID: PT-WS-554201\nDate: 24/08/2026\nSmartwatch, 12 month warranty\nTotal Rs 7,999.00\n"
+  },
+  {
+   "evidence_id": "a4d7c894-8064-4a0f-b182-e93ea60a538a",
+   "filename": "warranty_card.txt",
+   "text": "PulseTech Wearables - Limited warranty\nCovers manufacturing defects for 12 months from the date of purchase.\n"
+  },
+  {
+   "evidence_id": "f936cdcc-e3be-41fa-9437-f572346e6473",
+   "filename": "service_ticket.txt",
+   "text": "From: service@pulsetech.example\nService ticket closed. The claim is rejected because the device shows signs of misuse with an unapproved charger.\n"
+  }
+ ],
+ "investigated": {
+  "complaint": {
+   "category": "defective_product",
+   "company_name": "PulseTech Wearables Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:50.438795",
+   "description": "Four months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.",
+   "desired_resolution": "Replacement under warranty, or a full refund of Rs 7,999",
+   "id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "order_reference": "PT-WS-554201",
+   "prior_contact_date": "2026-12-02",
+   "prior_contact_summary": "Took it to the authorised service centre and followed up by email; no inspection report was shared.",
+   "product_or_service": "Smartwatch with AMOLED display",
+   "status": "awaiting_approval",
+   "title": "Smartwatch battery swelled within warranty; service centre refused",
+   "transaction_amount": "7999.00",
+   "transaction_date": "2026-08-24",
+   "updated_at": "2026-12-22T08:59:50.642166"
+  },
+  "draft": {
+   "approved_at": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "content": "Grievance against: PulseTech Wearables Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\nSteps already taken\n- First contacted the company on: 02 December 2026\n- Outcome: Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted the company on 02 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 7,999.00 is documented (invoice.txt)\n- The order reference matches the purchase documents (invoice.txt)\n- The transaction date is confirmed by the documents (invoice.txt)\n- Warranty terms are documented (invoice.txt)\n\nResolution sought\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n",
+   "created_at": "2026-12-22T08:59:50.613092",
+   "draft_type": "nch_grievance",
+   "id": "ae51ce39-0a68-447d-8307-9074325709d9",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "invoice.txt: Payment of Rs 7,999.00 is documented",
+     "invoice.txt: The order reference matches the purchase documents",
+     "invoice.txt: The transaction date is confirmed by the documents",
+     "invoice.txt: Warranty terms are documented"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-ch6",
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-35",
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": null,
+    "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+    "content": "Grievance against: PulseTech Wearables Pvt Ltd\nCategory: defective product\n\nTransaction details\n- Company: PulseTech Wearables Pvt Ltd\n- Product / service: Smartwatch with AMOLED display\n- Order / booking reference: PT-WS-554201\n- Transaction date: 24 August 2026\n- Amount paid: Rs 7,999.00\n\nSteps already taken\n- First contacted the company on: 02 December 2026\n- Outcome: Took it to the authorised service centre and followed up by email; no inspection report was shared.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Smartwatch with AMOLED display purchased from PulseTech Wearables Pvt Ltd on 24 August 2026 for Rs 7,999.00 (order/reference: PT-WS-554201).\n\nFour months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.\n\nI first contacted the company on 02 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 7,999.00 is documented (invoice.txt)\n- The order reference matches the purchase documents (invoice.txt)\n- The transaction date is confirmed by the documents (invoice.txt)\n- Warranty terms are documented (invoice.txt)\n\nResolution sought\nI request replacement under warranty, or a full refund of Rs 7,999. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- invoice.txt\n- warranty_card.txt\n- service_ticket.txt\n",
+    "created_at": "2026-12-22T08:59:50.613092",
+    "draft_type": "nch_grievance",
+    "id": "ae51ce39-0a68-447d-8307-9074325709d9",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "invoice.txt: Payment of Rs 7,999.00 is documented",
+      "invoice.txt: The order reference matches the purchase documents",
+      "invoice.txt: The transaction date is confirmed by the documents",
+      "invoice.txt: Warranty terms are documented"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-ch6",
+       "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-35",
+       "provision": "Consumer Protection Act, 2019 - Section 35",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.505321",
+     "event_type": "workflow_started",
+     "id": 55,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.511856",
+     "event_type": "supervisor_routed",
+     "id": 56,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.521819",
+     "event_type": "agent_started",
+     "id": 57,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.527677",
+     "event_type": "agent_completed",
+     "id": 58,
+     "message": "Intake Agent finished: category 'defective_product', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'defective_product', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.532419",
+     "event_type": "supervisor_routed",
+     "id": 59,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:50.541471",
+     "event_type": "agent_started",
+     "id": 60,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:50.553917",
+     "event_type": "agent_completed",
+     "id": 61,
+     "message": "Policy Research Agent finished: 4 policy finding(s) from 4 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "4 policy finding(s) from 4 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.559017",
+     "event_type": "agent_started",
+     "id": 62,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:50.547261",
+     "event_type": "agent_started",
+     "id": 63,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.567723",
+     "event_type": "agent_completed",
+     "id": 64,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:50.575471",
+     "event_type": "agent_completed",
+     "id": 65,
+     "message": "Evidence Intelligence Agent finished: 3 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "3 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.582061",
+     "event_type": "supervisor_routed",
+     "id": 66,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:50.589523",
+     "event_type": "agent_started",
+     "id": 67,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:50.595835",
+     "event_type": "agent_completed",
+     "id": 68,
+     "message": "Eligibility and Routing Agent finished: recommended channel: nch; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: nch; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.602262",
+     "event_type": "supervisor_routed",
+     "id": 69,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:50.609304",
+     "event_type": "agent_started",
+     "id": 70,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:50.618498",
+     "event_type": "agent_completed",
+     "id": 71,
+     "message": "Complaint Drafting Agent finished: nch_grievance draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "nch_grievance draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.624666",
+     "event_type": "supervisor_routed",
+     "id": 72,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.627401",
+     "event_type": "validation_completed",
+     "id": 73,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 3,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.633583",
+     "event_type": "supervisor_routed",
+     "id": 74,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.643773",
+     "event_type": "workflow_paused",
+     "id": 75,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "ae51ce39-0a68-447d-8307-9074325709d9",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against PulseTech Wearables Pvt Ltd about a defective product is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "4 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "3eb3a939-fc06-4844-a2a3-2fa267f374df",
+   "last_event_id": 75,
+   "workflow_status": "awaiting_approval"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "c65f7a98-7cdb-4ae2-bdf0-28987222d137",
+   "created_at": "2026-12-22T08:59:50.503155",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "company_support",
+     "e_jagriti"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-08-24",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: National Consumer Helpline (pre-litigation grievance). You contacted the company 20 days ago and the issue is unresolved. The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 7,999.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [
+     {
+      "field": "evidence",
+      "question": "Add a photo or video showing the defect.",
+      "severity": "recommended"
+     }
+    ],
+    "next_steps": [
+     "Submit the grievance on the National Consumer Helpline portal.",
+     "Record the docket number and follow up after ~30 days."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company 20 days ago and the issue is unresolved.",
+     "The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission."
+    ],
+    "recommended_channel": "nch",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [
+       7999.0
+      ],
+      "companies": [
+       "PulseTech Wearables Pvt Ltd"
+      ],
+      "dates": [
+       "2026-08-24"
+      ],
+      "doc_type": "invoice",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "filename": "invoice.txt",
+      "key_statements": [
+       "Smartwatch, 12 month warranty"
+      ],
+      "order_ids": [
+       "PT-WS-554201"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": {
+       "excerpt": "Date: 24/08/2026 Smartwatch, 12 month warranty Total Rs 7,999.00",
+       "period_months": 12
+      }
+     },
+     {
+      "amounts": [],
+      "companies": [
+       "PulseTech Wearables - Limited"
+      ],
+      "dates": [],
+      "doc_type": "warranty",
+      "evidence_id": "a4d7c894-8064-4a0f-b182-e93ea60a538a",
+      "filename": "warranty_card.txt",
+      "key_statements": [
+       "PulseTech Wearables - Limited warranty",
+       "Covers manufacturing defects for 12 months from the date of purchase."
+      ],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "f936cdcc-e3be-41fa-9437-f572346e6473",
+      "filename": "service_ticket.txt",
+      "key_statements": [
+       "The claim is rejected because the device shows signs of misuse with an unapproved charger."
+      ],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [],
+    "links": [
+     {
+      "claim": "Payment of Rs 7,999.00 is documented",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "excerpt": "Amount Rs 7,999.00 appears in the document",
+      "filename": "invoice.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "excerpt": "Order ID PT-WS-554201",
+      "filename": "invoice.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "excerpt": "Date 2026-08-24",
+      "filename": "invoice.txt"
+     },
+     {
+      "claim": "Warranty terms are documented",
+      "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496",
+      "excerpt": "Date: 24/08/2026 Smartwatch, 12 month warranty Total Rs 7,999.00",
+      "filename": "invoice.txt"
+     }
+    ],
+    "missing_evidence": [
+     "a photo or video showing the defect"
+    ],
+    "overall_strength": "medium",
+    "summary": "3 of 3 uploaded document(s) yielded readable text. 4 statement(s) link directly to your complaint. Missing evidence: a photo or video showing the defect.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.525883",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "df264ae0-796c-40f0-ad38-685f25f4c4e0",
+     "input_summary": "defective_product complaint against PulseTech Wearables Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'defective_product', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.520441",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.551595",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "6e99e02a-3677-4309-bbe4-43113e3220fa",
+     "input_summary": "policies for PulseTech Wearables Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "4 policy finding(s) from 4 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.537969",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.574021",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "5c861abd-329e-447e-8fa9-5fae1b050e9b",
+     "input_summary": "3 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "3 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.545092",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.566138",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "6ad872bc-5f24-479e-b887-1ea874b3a765",
+     "input_summary": "category defective_product",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.557510",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.594077",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "c588546d-1f1c-430c-967e-c8583432b4c9",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: nch; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.587836",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.616982",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "fc991090-ca55-4bbd-957b-ab069937ecc8",
+     "input_summary": "draft for channel nch",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "nch_grievance draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.607554",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "stage": "awaiting_approval",
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against PulseTech Wearables Pvt Ltd about a defective product is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+      "strengths": [
+       "3 evidence document(s) were read and checked against your details.",
+       "4 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "3eb3a939-fc06-4844-a2a3-2fa267f374df",
+   "intake_result": {
+    "amount": 7999.0,
+    "category": "defective_product",
+    "chronology": [
+     "24 August 2026: Transaction with PulseTech Wearables Pvt Ltd - Smartwatch with AMOLED display for Rs 7,999.00 (order/reference PT-WS-554201).",
+     "Issue: Smartwatch battery swelled within warranty; service centre refused.",
+     "02 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "PulseTech Wearables Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Replacement under warranty, or a full refund of Rs 7,999",
+    "follow_up_questions": [
+     "When did you first notice the defect?",
+     "Did you report it to the company with photos or video?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "PT-WS-554201",
+    "product_or_service": "Smartwatch with AMOLED display",
+    "summary": "Complaint against PulseTech Wearables Pvt Ltd concerning a defective product. Four months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from th",
+    "transaction_date": "2026-08-24",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "refund",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.542524Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's refund terms as retrieved from the source.",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy"
+     },
+     {
+      "clause_excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "return",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.542559Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's return terms as retrieved from the source.",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy"
+     },
+     {
+      "clause_excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "warranty",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.542573Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's warranty terms as retrieved from the source.",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms"
+     },
+     {
+      "clause_excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "confidence": 0.58,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "terms",
+      "source": {
+       "confidence": 0.58,
+       "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.542573Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's terms terms as retrieved from the source.",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "PulseTech Wearables Pvt Ltd refund policy",
+     "PulseTech Wearables Pvt Ltd return policy",
+     "PulseTech Wearables Pvt Ltd warranty terms"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.542524Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.542559Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.542573Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.58,
+      "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.542573Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "product liability",
+      "confidence": 0.31,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-ch6",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.3139139705316124,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If the product caused harm or is unsafe, the product liability chapter may be relevant. It is likely less relevant if the issue is only a refund or delay."
+     },
+     {
+      "concept": "defective goods",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-10",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(10)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a defective product. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality."
+     },
+     {
+      "concept": "seller duties",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-5",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If PulseTech Wearables Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant."
+     },
+     {
+      "concept": "unfair trade practice",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-47",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(47)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a defective product with PulseTech Wearables Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses."
+     },
+     {
+      "concept": "marketplace obligations",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-4",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "PulseTech Wearables Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating."
+     },
+     {
+      "concept": "filing a consumer complaint",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-35",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 35",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline."
+     },
+     {
+      "concept": "limitation period",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-69",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 69",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 69",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+     "id": "fb2288a2-6dac-44fe-9f1e-a58947bbfd1f",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.542524",
+     "source_type": "policy",
+     "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Refund Policy",
+     "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/refund",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+     "id": "b254bf56-ae6f-40e7-ab9d-e0710c6a01d9",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.542559",
+     "source_type": "policy",
+     "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Returns Policy",
+     "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/return",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products carry a 12-month manufacturer warranty against manufacturing defects from the date of purchase. Physical damage, liquid damage and unauthorised repairs are not covered. A valid invoice is required for warranty service.",
+     "id": "19f00600-3f99-4900-85e2-6fe56bdf411d",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.542573",
+     "source_type": "policy",
+     "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Warranty Terms",
+     "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/warranty",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+     "id": "3e38170d-43ac-4dfb-9c76-e84edb145c85",
+     "relevance_score": 0.58,
+     "retrieved_at": "2026-12-22T08:59:50.542573",
+     "source_type": "policy",
+     "title": "[SIMULATED] PulseTech Wearables Pvt Ltd - Terms of Service",
+     "url": "https://example.com/simulated/pulsetech-wearables-pvt-ltd/terms",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "If the product caused harm or is unsafe, the product liability chapter may be relevant. It is likely less relevant if the issue is only a refund or delay.",
+     "id": "5d47549c-e45b-4223-87b5-cd8239f64b17",
+     "relevance_score": 0.31,
+     "retrieved_at": "2026-12-22T08:59:50.564285",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Chapter VI (Product Liability)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a defective product. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality.",
+     "id": "277cee6b-f40f-4828-a60b-32f3d9cf7d34",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564300",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(10)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "If PulseTech Wearables Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant.",
+     "id": "085c30a0-4504-4c3c-b859-4ae43288d743",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564304",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a defective product with PulseTech Wearables Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses.",
+     "id": "e9a27b32-9d02-491b-a582-9b39dcbd5e08",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564308",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(47)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "PulseTech Wearables Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating.",
+     "id": "db782466-5651-4060-b697-277778a0294b",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564311",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline.",
+     "id": "e79b84e8-5e46-405e-98a2-a10622598afe",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564315",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 35",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "A limitation period applies to filing before a Commission. Based on the transaction date you gave, you should check how much time remains.",
+     "id": "7f7edd45-f592-4301-899a-773d6c4126af",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.564318",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 69",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:50.639787",
+   "workflow_status": "awaiting_approval"
+  },
+  "submission": null,
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:50.439377",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "68693680-2906-46b7-a7b6-17b775db8bf2",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.450878",
+    "description": "Evidence uploaded: invoice.txt",
+    "event_type": "evidence_uploaded",
+    "id": "d833ea9e-9fb4-4a52-96df-7b00ab15d63b",
+    "meta": {
+     "evidence_id": "8b6b1cbe-3b8f-43d2-946a-4a7e1fe5c496"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.467311",
+    "description": "Evidence uploaded: warranty_card.txt",
+    "event_type": "evidence_uploaded",
+    "id": "9b6dad2d-a2f2-44eb-b05c-2af60f512d05",
+    "meta": {
+     "evidence_id": "a4d7c894-8064-4a0f-b182-e93ea60a538a"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.483787",
+    "description": "Evidence uploaded: service_ticket.txt",
+    "event_type": "evidence_uploaded",
+    "id": "7b62c405-08b8-46e7-9b69-0fd0d67197f8",
+    "meta": {
+     "evidence_id": "f936cdcc-e3be-41fa-9437-f572346e6473"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.502811",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "b2f92d08-1ad1-4d94-8e06-75b01c7c19c1",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.612720",
+    "description": "Draft v1 generated (nch_grievance)",
+    "event_type": "draft_generated",
+    "id": "8c3c0d11-78a7-4729-82e6-48191fcdb0a0",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.642465",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "1c4dce9d-eec4-4c6c-a311-f1aa92cf09d9",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": null,
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": false,
+   "next_action": "Review your complaint draft, edit it if needed, then approve it.",
+   "reference_number": null,
+   "stage": "awaiting_approval",
+   "submission_date": null,
+   "submission_status": null
+  }
+ },
+ "key": "defective_electronic_product",
+ "payload": {
+  "category": "defective_product",
+  "company_name": "PulseTech Wearables Pvt Ltd",
+  "description": "Four months after purchase the battery of my smartwatch swelled and pushed the screen off its frame. The device is inside the twelve-month warranty. The service centre refused the claim, saying the swelling was caused by an unapproved charger. I only ever used the charger from the box.",
+  "desired_resolution": "Replacement under warranty, or a full refund of Rs 7,999",
+  "order_reference": "PT-WS-554201",
+  "prior_contact_date": "2026-12-02",
+  "prior_contact_summary": "Took it to the authorised service centre and followed up by email; no inspection report was shared.",
+  "product_or_service": "Smartwatch with AMOLED display",
+  "title": "Smartwatch battery swelled within warranty; service centre refused",
+  "transaction_amount": "7999.00",
+  "transaction_date": "2026-08-24"
+ },
+ "recorded_on": "2026-12-22",
+ "title": "Smartwatch battery swelled within warranty; service centre refused",
+ "user": {
+  "created_at": "2026-12-22T08:59:49.336452",
+  "demo_expires_at": null,
+  "email": "recorder@example.com",
+  "email_verified": false,
+  "id": "0dc24347-7077-411d-8435-8215ebb8c113",
+  "is_admin": false,
+  "is_demo": false,
+  "mfa_enabled": false,
+  "name": "Demo Visitor",
+  "notification_prefs": {
+   "email_updates": true,
+   "follow_up_reminders": true
+  },
+  "phone": null
+ }
+}

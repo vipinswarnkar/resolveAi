@@ -1,0 +1,3565 @@
+{
+ "alt_drafts": {
+  "commission_prep": {
+   "approved_at": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "content": "CONSUMER COMMISSION FILING PREPARATION DRAFT\nThis is a preparation aid, NOT a legal filing or legal advice. Review it with a qualified legal professional before filing on e-Jagriti.\n\n1. Parties\n- Complainant: Demo Visitor\n  Email: recorder@example.com\n  Phone: [Not provided]\n  Address: [Not provided]\n- Opposite party: SkillBridge Learning Pvt Ltd\n\n2. Jurisdiction (to be verified)\nBased on the amount paid (Rs 12,000.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.\n\n3. Limitation (to be verified)\n- Indicative limitation date for a consumer commission case: 04 December 2028. Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.\n\n4. Facts\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\n- 04 December 2026: Transaction with SkillBridge Learning Pvt Ltd - Three-month online data analysis course for Rs 12,000.00 (order/reference SB-INV-70415).\n- Issue: Paid for an online course that was never activated.\n- 12 December 2026: Complaint raised with the company; the matter remains unresolved.\n\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted the company on 12 December 2026, but the matter has not been resolved.\n\n5. Attempts at resolution\n- Contacted the company on 12 December 2026: Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\n6. Provisions that may be relevant (to be confirmed with a legal professional)\n- Consumer Protection Act, 2019 - Section 2(11) (deficiency in service)\n- Consumer Protection Act, 2019 - Section 2(47) (unfair trade practice)\n- Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance) (pre-litigation grievance)\n- Consumer Protection Act, 2019 - Section 34 (district commission jurisdiction)\n- Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules (pecuniary jurisdiction)\n\n7. Relief sought\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Annexures\n- payment_record.txt\n- welcome_email.txt\n",
+   "created_at": "2026-12-22T08:59:51.324237",
+   "draft_type": "commission_prep",
+   "id": "42a9bd6c-189a-4a84-b0d5-b37d770830bd",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "payment_record.txt: Payment of Rs 12,000.00 is documented",
+     "payment_record.txt: The order reference matches the purchase documents",
+     "payment_record.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-11",
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "jur-2021",
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 6
+  },
+  "company_complaint": {
+   "approved_at": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "content": "Subject: Complaint regarding service not delivered: Three-month online data analysis course (Order/Ref: SB-INV-70415)\nTo: The Grievance Officer / Customer Support, SkillBridge Learning Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\n2. Chronology of facts\n- 04 December 2026: Transaction with SkillBridge Learning Pvt Ltd - Three-month online data analysis course for Rs 12,000.00 (order/reference SB-INV-70415).\n- Issue: Paid for an online course that was never activated.\n- 12 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted your team on 12 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- Payment of Rs 12,000.00 is documented (payment_record.txt)\n- The order reference matches the purchase documents (payment_record.txt)\n- The transaction date is confirmed by the documents (payment_record.txt)\n\n5. Relevant company policy\n- [SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service: \"By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.\" (Source: https://example.com/simulated/skillbridge-learning-pvt-ltd/terms) [simulated source]\n- [SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy: \"Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first...\" (Source: https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(11) (deficiency in service)\n- Consumer Protection Act, 2019 - Section 2(47) (unfair trade practice)\n\n7. Resolution requested\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- payment_record.txt\n- welcome_email.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:51.270618",
+   "draft_type": "company_complaint",
+   "id": "793041ad-af64-4bfe-b268-110cef9f4b27",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "payment_record.txt: Payment of Rs 12,000.00 is documented",
+     "payment_record.txt: The order reference matches the purchase documents",
+     "payment_record.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-11",
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "jur-2021",
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 2
+  },
+  "escalation_letter": {
+   "approved_at": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "content": "Subject: Escalation of unresolved complaint: Three-month online data analysis course (Order/Ref: SB-INV-70415)\nTo: The Nodal / Appellate Grievance Officer, SkillBridge Learning Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\nI first raised this complaint on 12 December 2026 and it remains unresolved. I am escalating it for senior review.\n\n1. Transaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\n2. Description of the issue\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted your team on 12 December 2026, but the matter has not been resolved.\n\n3. Previous communication\n- Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\n4. Resolution requested\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nIf this remains unresolved, I may pursue the remedies available to me, including the National Consumer Helpline and the appropriate Consumer Commission.\n\nSupporting documents\n- payment_record.txt\n- welcome_email.txt\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:51.296231",
+   "draft_type": "escalation_letter",
+   "id": "1f85c479-a1a8-4cef-87bf-eab328e5d9ee",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "payment_record.txt: Payment of Rs 12,000.00 is documented",
+     "payment_record.txt: The order reference matches the purchase documents",
+     "payment_record.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-11",
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "jur-2021",
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 4
+  },
+  "follow_up": {
+   "approved_at": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "content": "Subject: Follow-up: unresolved complaint (Order/Ref: SB-INV-70415)\nTo: SkillBridge Learning Pvt Ltd Customer Support\nDate: 22 December 2026\n\nI wrote to you on 12 December 2026 regarding service not delivered for Three-month online data analysis course (Order/Ref: SB-INV-70415), and have not received a satisfactory resolution.\n\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nPlease confirm the status and expected resolution date.\n\nRegards,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:51.309497",
+   "draft_type": "follow_up",
+   "id": "12f80845-2e58-4656-abe9-82aca0f86591",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "payment_record.txt: Payment of Rs 12,000.00 is documented",
+     "payment_record.txt: The order reference matches the purchase documents",
+     "payment_record.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-11",
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "jur-2021",
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 5
+  },
+  "nch_grievance": {
+   "approved_at": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "content": "Grievance against: SkillBridge Learning Pvt Ltd\nCategory: service not delivered\n\nTransaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\nSteps already taken\n- First contacted the company on: 12 December 2026\n- Outcome: Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted the company on 12 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 12,000.00 is documented (payment_record.txt)\n- The order reference matches the purchase documents (payment_record.txt)\n- The transaction date is confirmed by the documents (payment_record.txt)\n\nResolution sought\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- payment_record.txt\n- welcome_email.txt\n",
+   "created_at": "2026-12-22T08:59:51.284511",
+   "draft_type": "nch_grievance",
+   "id": "ea4bccc5-7838-45c5-96f7-fea82223fe13",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "payment_record.txt: Payment of Rs 12,000.00 is documented",
+     "payment_record.txt: The order reference matches the purchase documents",
+     "payment_record.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-11",
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "jur-2021",
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 3
+  }
+ },
+ "approved": {
+  "approval": {
+   "draft": {
+    "approved_at": "2026-12-22T08:59:51.157546",
+    "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+    "content": "Grievance against: SkillBridge Learning Pvt Ltd\nCategory: service not delivered\n\nTransaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\nSteps already taken\n- First contacted the company on: 12 December 2026\n- Outcome: Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted the company on 12 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 12,000.00 is documented (payment_record.txt)\n- The order reference matches the purchase documents (payment_record.txt)\n- The transaction date is confirmed by the documents (payment_record.txt)\n\nResolution sought\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- payment_record.txt\n- welcome_email.txt\n",
+    "created_at": "2026-12-22T08:59:51.058778",
+    "draft_type": "nch_grievance",
+    "id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "payment_record.txt: Payment of Rs 12,000.00 is documented",
+      "payment_record.txt: The order reference matches the purchase documents",
+      "payment_record.txt: The transaction date is confirmed by the documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-2-11",
+       "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      },
+      {
+       "kb_id": "cpa-34",
+       "provision": "Consumer Protection Act, 2019 - Section 34",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "jur-2021",
+       "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ejagriti-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   },
+   "workflow_status": "completed"
+  },
+  "complaint": {
+   "category": "service_not_delivered",
+   "company_name": "SkillBridge Learning Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:50.903982",
+   "description": "I paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.",
+   "desired_resolution": "Immediate activation or a full refund of Rs 12,000",
+   "id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "order_reference": "SB-INV-70415",
+   "prior_contact_date": "2026-12-12",
+   "prior_contact_summary": "Wrote to support four times; every reply was a templated message saying the account is being provisioned.",
+   "product_or_service": "Three-month online data analysis course",
+   "status": "approved",
+   "title": "Paid for an online course that was never activated",
+   "transaction_amount": "12000.00",
+   "transaction_date": "2026-12-04",
+   "updated_at": "2026-12-22T08:59:51.180360"
+  },
+  "draft": {
+   "approved_at": "2026-12-22T08:59:51.157546",
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "content": "Grievance against: SkillBridge Learning Pvt Ltd\nCategory: service not delivered\n\nTransaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\nSteps already taken\n- First contacted the company on: 12 December 2026\n- Outcome: Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted the company on 12 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 12,000.00 is documented (payment_record.txt)\n- The order reference matches the purchase documents (payment_record.txt)\n- The transaction date is confirmed by the documents (payment_record.txt)\n\nResolution sought\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- payment_record.txt\n- welcome_email.txt\n",
+   "created_at": "2026-12-22T08:59:51.058778",
+   "draft_type": "nch_grievance",
+   "id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "payment_record.txt: Payment of Rs 12,000.00 is documented",
+     "payment_record.txt: The order reference matches the purchase documents",
+     "payment_record.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-11",
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "jur-2021",
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": "2026-12-22T08:59:51.157546",
+    "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+    "content": "Grievance against: SkillBridge Learning Pvt Ltd\nCategory: service not delivered\n\nTransaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\nSteps already taken\n- First contacted the company on: 12 December 2026\n- Outcome: Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted the company on 12 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 12,000.00 is documented (payment_record.txt)\n- The order reference matches the purchase documents (payment_record.txt)\n- The transaction date is confirmed by the documents (payment_record.txt)\n\nResolution sought\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- payment_record.txt\n- welcome_email.txt\n",
+    "created_at": "2026-12-22T08:59:51.058778",
+    "draft_type": "nch_grievance",
+    "id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "payment_record.txt: Payment of Rs 12,000.00 is documented",
+      "payment_record.txt: The order reference matches the purchase documents",
+      "payment_record.txt: The transaction date is confirmed by the documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-2-11",
+       "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      },
+      {
+       "kb_id": "cpa-34",
+       "provision": "Consumer Protection Act, 2019 - Section 34",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "jur-2021",
+       "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ejagriti-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.954349",
+     "event_type": "workflow_started",
+     "id": 82,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.961887",
+     "event_type": "supervisor_routed",
+     "id": 83,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.967466",
+     "event_type": "agent_started",
+     "id": 84,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.973674",
+     "event_type": "agent_completed",
+     "id": 85,
+     "message": "Intake Agent finished: category 'service_not_delivered', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'service_not_delivered', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.979054",
+     "event_type": "supervisor_routed",
+     "id": 86,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.991917",
+     "event_type": "agent_started",
+     "id": 87,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:51.001084",
+     "event_type": "agent_completed",
+     "id": 88,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:51.010404",
+     "event_type": "agent_started",
+     "id": 89,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:51.008259",
+     "event_type": "agent_started",
+     "id": 90,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:51.019451",
+     "event_type": "agent_completed",
+     "id": 91,
+     "message": "Evidence Intelligence Agent finished: 2 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "2 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)"
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:51.025786",
+     "event_type": "agent_completed",
+     "id": 92,
+     "message": "Policy Research Agent finished: 2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "2 policy finding(s) from 2 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.031533",
+     "event_type": "supervisor_routed",
+     "id": 93,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:51.038144",
+     "event_type": "agent_started",
+     "id": 94,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:51.043526",
+     "event_type": "agent_completed",
+     "id": 95,
+     "message": "Eligibility and Routing Agent finished: recommended channel: nch; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: nch; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.049709",
+     "event_type": "supervisor_routed",
+     "id": 96,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:51.055486",
+     "event_type": "agent_started",
+     "id": 97,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:51.063549",
+     "event_type": "agent_completed",
+     "id": 98,
+     "message": "Complaint Drafting Agent finished: nch_grievance draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "nch_grievance draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.068807",
+     "event_type": "supervisor_routed",
+     "id": 99,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.071717",
+     "event_type": "validation_completed",
+     "id": 100,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 3,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.077522",
+     "event_type": "supervisor_routed",
+     "id": 101,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.088379",
+     "event_type": "workflow_paused",
+     "id": 102,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against SkillBridge Learning Pvt Ltd about a service that was not delivered is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "2 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.160920",
+     "event_type": "workflow_resumed",
+     "id": 103,
+     "message": "Draft v1 approved by you. Preparing the filing package",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.168298",
+     "event_type": "supervisor_routed",
+     "id": 104,
+     "message": "Supervisor routed to: filing",
+     "payload": {
+      "next": "filing"
+     }
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:51.175367",
+     "event_type": "agent_started",
+     "id": 105,
+     "message": "Filing and Tracking Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:51.183185",
+     "event_type": "agent_completed",
+     "id": 106,
+     "message": "Filing and Tracking Agent finished: National Consumer Helpline package prepared (SIMULATED); user must file it",
+     "payload": {
+      "summary": "National Consumer Helpline package prepared (SIMULATED); user must file it"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.190170",
+     "event_type": "supervisor_routed",
+     "id": 107,
+     "message": "Supervisor routed to: finalize",
+     "payload": {
+      "next": "finalize"
+     }
+    },
+    {
+     "agent_name": null,
+     "created_at": "2026-12-22T08:59:51.195620",
+     "event_type": "workflow_completed",
+     "id": 108,
+     "message": "Investigation complete: filing package is ready",
+     "payload": {
+      "degraded_agents": [],
+      "draft_id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+      "draft_version": 1,
+      "errors": [],
+      "recommended_channel": "nch",
+      "simulated": true,
+      "submission": {
+       "channel": "nch",
+       "is_simulated": true,
+       "requires_user_submission": true,
+       "submission_id": "9b767adf-3b6d-46cb-89a7-d80bb7de7e36"
+      },
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against SkillBridge Learning Pvt Ltd about a service that was not delivered is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "2 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "cf429148-5194-473c-955b-9886a9f363af",
+   "last_event_id": 108,
+   "workflow_status": "completed"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "created_at": "2026-12-22T08:59:50.951695",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "company_support",
+     "e_jagriti"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-12-04",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: National Consumer Helpline (pre-litigation grievance). You contacted the company 10 days ago and the issue is unresolved. The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 12,000.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [
+     {
+      "field": "evidence",
+      "question": "Add the booking or order confirmation.",
+      "severity": "recommended"
+     }
+    ],
+    "next_steps": [
+     "Submit the grievance on the National Consumer Helpline portal.",
+     "Record the docket number and follow up after ~30 days."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company 10 days ago and the issue is unresolved.",
+     "The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission."
+    ],
+    "recommended_channel": "nch",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [
+       12000.0
+      ],
+      "companies": [],
+      "dates": [
+       "2026-12-04"
+      ],
+      "doc_type": "payment_record",
+      "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+      "filename": "payment_record.txt",
+      "key_statements": [],
+      "order_ids": [
+       "SB-INV-70415"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "0977e497-d0fd-4a1a-9ee2-c901df8e9b7a",
+      "filename": "welcome_email.txt",
+      "key_statements": [],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [],
+    "links": [
+     {
+      "claim": "Payment of Rs 12,000.00 is documented",
+      "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+      "excerpt": "Amount Rs 12,000.00 appears in the document",
+      "filename": "payment_record.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+      "excerpt": "Order ID SB-INV-70415",
+      "filename": "payment_record.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+      "excerpt": "Date 2026-12-04",
+      "filename": "payment_record.txt"
+     }
+    ],
+    "missing_evidence": [
+     "the booking or order confirmation"
+    ],
+    "overall_strength": "medium",
+    "summary": "2 of 2 uploaded document(s) yielded readable text. 3 statement(s) link directly to your complaint. Missing evidence: the booking or order confirmation.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.972031",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "89eca3f0-01b2-4ac3-a125-5ceb56fd5211",
+     "input_summary": "service_not_delivered complaint against SkillBridge Learning Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'service_not_delivered', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.965693",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.999523",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "8a06515a-18cc-4f5d-87fd-6b317eecdd70",
+     "input_summary": "category service_not_delivered",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.988437",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.024552",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "237da8b2-bcc1-4621-a14b-1702a6dd9155",
+     "input_summary": "policies for SkillBridge Learning Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.006279",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.017695",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "af3dbdc5-c144-419f-8395-80163dd44aed",
+     "input_summary": "2 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "2 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.008628",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.041946",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "7f8aa8a6-0124-4343-8c8f-3e5f1dc2ef9b",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: nch; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.036433",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.061977",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "58f7e513-b6d9-426d-9e33-140b2e2a6c64",
+     "input_summary": "draft for channel nch",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "nch_grievance draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.053610",
+     "status": "completed"
+    },
+    {
+     "agent_name": "filing",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.181782",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "df5159ec-f399-48fb-b11b-b2ebee04b60f",
+     "input_summary": "filing package for nch",
+     "input_tokens": 0,
+     "llm_calls": 0,
+     "llm_model": null,
+     "llm_provider": null,
+     "output_summary": "National Consumer Helpline package prepared (SIMULATED); user must file it",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.172918",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "degraded_agents": [],
+    "draft_id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+    "draft_version": 1,
+    "errors": [],
+    "recommended_channel": "nch",
+    "simulated": true,
+    "submission": {
+     "channel": "nch",
+     "is_simulated": true,
+     "requires_user_submission": true,
+     "submission_id": "9b767adf-3b6d-46cb-89a7-d80bb7de7e36"
+    },
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against SkillBridge Learning Pvt Ltd about a service that was not delivered is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+      "strengths": [
+       "2 evidence document(s) were read and checked against your details.",
+       "2 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "cf429148-5194-473c-955b-9886a9f363af",
+   "intake_result": {
+    "amount": 12000.0,
+    "category": "service_not_delivered",
+    "chronology": [
+     "04 December 2026: Transaction with SkillBridge Learning Pvt Ltd - Three-month online data analysis course for Rs 12,000.00 (order/reference SB-INV-70415).",
+     "Issue: Paid for an online course that was never activated.",
+     "12 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "SkillBridge Learning Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Immediate activation or a full refund of Rs 12,000",
+    "follow_up_questions": [
+     "Is there anything else the company told you about this issue?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "SB-INV-70415",
+    "product_or_service": "Three-month online data analysis course",
+    "summary": "Complaint against SkillBridge Learning Pvt Ltd concerning a service that was not delivered. I paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.",
+    "transaction_date": "2026-12-04",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "terms",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:51.014386Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's terms terms as retrieved from the source.",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service"
+     },
+     {
+      "clause_excerpt": "Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first billing period.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "cancellation",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first billing period.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:51.014421Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's cancellation terms as retrieved from the source.",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "SkillBridge Learning Pvt Ltd terms of service",
+     "SkillBridge Learning Pvt Ltd cancellation policy"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:51.014386Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first billing period.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:51.014421Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "deficiency in service",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-11",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(11)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a service that was not delivered involving SkillBridge Learning Pvt Ltd. The definition of 'deficiency' in service may be relevant if the service fell short of what was promised or paid for."
+     },
+     {
+      "concept": "unfair trade practice",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-47",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(47)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a service that was not delivered with SkillBridge Learning Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses."
+     },
+     {
+      "concept": "pre-litigation grievance",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "nch-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "url": "https://consumerhelpline.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter."
+     },
+     {
+      "concept": "district commission jurisdiction",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-34",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 34",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This explains where a complaint may eventually be filed if the matter is not resolved through the company or the helpline."
+     },
+     {
+      "concept": "pecuniary jurisdiction",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021",
+      "kb_id": "jur-2021",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The amount you paid determines which Commission would hear a formal case, if you escalate."
+     },
+     {
+      "concept": "online case filing",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "ejagriti-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "e-Jagriti is the portal for formal consumer commission cases and is the later escalation step if pre-litigation routes fail."
+     },
+     {
+      "concept": "filing a consumer complaint",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-35",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 35",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "You describe a service that was not delivered involving SkillBridge Learning Pvt Ltd. The definition of 'deficiency' in service may be relevant if the service fell short of what was promised or paid for.",
+     "id": "3b85e823-ce1b-4260-a937-bee1102c5025",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997348",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(11)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a service that was not delivered with SkillBridge Learning Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses.",
+     "id": "a373f7cb-7838-47a5-afc4-cb14579896f0",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997365",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(47)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter.",
+     "id": "f7b683fa-f774-4583-a87d-cb319215e119",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997370",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+     "url": "https://consumerhelpline.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This explains where a complaint may eventually be filed if the matter is not resolved through the company or the helpline.",
+     "id": "ce89f459-4987-4da4-ba16-693901f0e196",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997374",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 34",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The amount you paid determines which Commission would hear a formal case, if you escalate.",
+     "id": "4b84e19e-cffb-48e0-8d04-f976b61d68e7",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997377",
+     "source_type": "legal",
+     "title": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "e-Jagriti is the portal for formal consumer commission cases and is the later escalation step if pre-litigation routes fail.",
+     "id": "43f1a260-1d92-40cf-b081-9ed75502bc9f",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997381",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline.",
+     "id": "c9d06a2b-2a54-47a9-8ea8-5d7d45eb9f95",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997385",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 35",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+     "id": "a2ca1872-b769-4560-8d6a-83135a514b53",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:51.014386",
+     "source_type": "policy",
+     "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+     "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first billing period.",
+     "id": "a0ef4cbb-25d6-4ba2-81f8-d88e94ff4d34",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:51.014421",
+     "source_type": "policy",
+     "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+     "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation",
+     "verification_status": "simulated"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:51.193982",
+   "workflow_status": "completed"
+  },
+  "submission": {
+   "channel": "nch",
+   "company_response": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "created_at": "2026-12-22T08:59:51.177857",
+   "id": "9b767adf-3b6d-46cb-89a7-d80bb7de7e36",
+   "is_simulated": true,
+   "notes": null,
+   "preparation": {
+    "channel": "nch",
+    "checklist": [
+     {
+      "done": false,
+      "label": "Approved grievance text ready to paste",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Order / invoice / booking reference at hand",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Evidence files downloaded from the Evidence Vault",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Proof you contacted the company first (if any)",
+      "required": false
+     },
+     {
+      "done": false,
+      "label": "Phone number / email for portal verification",
+      "required": true
+     }
+    ],
+    "escalation_recommendation": "If the helpline route does not resolve it after about 30 days, a formal Consumer Commission case through e-Jagriti may be the next step. Consider legal advice.",
+    "fields": {
+     "company_name": "SkillBridge Learning Pvt Ltd",
+     "desired_resolution": "Immediate activation or a full refund of Rs 12,000",
+     "evidence_files": [
+      "payment_record.txt",
+      "welcome_email.txt"
+     ],
+     "grievance_text": "Grievance against: SkillBridge Learning Pvt Ltd\nCategory: service not delivered\n\nTransaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\nSteps already taken\n- First contacted the company on: 12 December 2026\n- Outcome: Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted the company on 12 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 12,000.00 is documented (payment_record.txt)\n- The order reference matches the purchase documents (payment_record.txt)\n- The transaction date is confirmed by the documents (payment_record.txt)\n\nResolution sought\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- payment_record.txt\n- welcome_email.txt\n",
+     "order_reference": "SB-INV-70415",
+     "product_or_service": "Three-month online data analysis course",
+     "transaction_amount": 12000.0,
+     "transaction_date": "2026-12-04"
+    },
+    "follow_up_plan": [
+     {
+      "action": "Check the status of your docket on the portal and record any company response.",
+      "after_days": 7
+     },
+     {
+      "action": "If unresolved, consider preparing a Consumer Commission filing via e-Jagriti.",
+      "after_days": 30
+     }
+    ],
+    "is_simulated": true,
+    "note": "SIMULATED: this preparation package was generated in mock mode. No grievance has been filed anywhere.",
+    "portal_name": "National Consumer Helpline",
+    "portal_url": "https://consumerhelpline.gov.in/",
+    "requires_user_submission": true,
+    "steps": [
+     "Open the official portal: https://consumerhelpline.gov.in/",
+     "Register or log in yourself (OTP / CAPTCHA must be completed by you).",
+     "Start a new grievance and select the sector and company.",
+     "Copy the approved grievance text from ResolveAI into the description field.",
+     "Enter the transaction details exactly as shown below.",
+     "Attach your evidence files (check the portal's current format and size limits).",
+     "Submit, then note the docket / reference number shown by the portal.",
+     "Record the docket number in ResolveAI so we can track follow-ups."
+    ],
+    "warnings": [
+     "NCH is a pre-litigation grievance mechanism, not a court or commission.",
+     "Do not share OTPs or passwords with anyone, including ResolveAI."
+    ]
+   },
+   "reference_number": null,
+   "status": "prepared",
+   "submission_date": null,
+   "updated_at": "2026-12-22T08:59:51.177858"
+  },
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:50.904561",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "92d8c3f2-5a1d-4853-a56e-eb6786ddc78c",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.914927",
+    "description": "Evidence uploaded: payment_record.txt",
+    "event_type": "evidence_uploaded",
+    "id": "5d85cdac-d918-4dcb-ada0-3792fcccd1e3",
+    "meta": {
+     "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.932760",
+    "description": "Evidence uploaded: welcome_email.txt",
+    "event_type": "evidence_uploaded",
+    "id": "45f69533-dc42-4b02-8f2b-cf966dfa2e08",
+    "meta": {
+     "evidence_id": "0977e497-d0fd-4a1a-9ee2-c901df8e9b7a"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.951426",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "d1a3a101-da95-47a5-9ebf-5e542d1bd539",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.058368",
+    "description": "Draft v1 generated (nch_grievance)",
+    "event_type": "draft_generated",
+    "id": "9fddb7b9-21a4-437b-a5e5-8a05773b80f6",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.086830",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "b76fea03-c18e-4748-a389-9c5c18a973c3",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.158078",
+    "description": "You approved draft v1",
+    "event_type": "draft_approved",
+    "id": "5feb198e-6579-40a3-9b11-1a5eb92f1975",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.177609",
+    "description": "Filing package prepared for National Consumer Helpline (pre-litigation grievance)",
+    "event_type": "submission_prepared",
+    "id": "ff98a451-636b-4ffc-88e7-c1f467273ebe",
+    "meta": {
+     "channel": "nch",
+     "simulated": true
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.196860",
+    "description": "Investigation complete; filing package prepared",
+    "event_type": "investigation_completed",
+    "id": "b658c475-77dd-4aea-be61-280e06187111",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": "nch",
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": true,
+   "next_action": "File on: National Consumer Helpline (pre-litigation grievance). Then record the reference number here.",
+   "reference_number": null,
+   "stage": "ready_to_file",
+   "submission_date": null,
+   "submission_status": "prepared"
+  }
+ },
+ "created": {
+  "category": "service_not_delivered",
+  "company_name": "SkillBridge Learning Pvt Ltd",
+  "consumer_address": null,
+  "consumer_phone": null,
+  "created_at": "2026-12-22T08:59:50.903982",
+  "description": "I paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.",
+  "desired_resolution": "Immediate activation or a full refund of Rs 12,000",
+  "id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+  "order_reference": "SB-INV-70415",
+  "prior_contact_date": "2026-12-12",
+  "prior_contact_summary": "Wrote to support four times; every reply was a templated message saying the account is being provisioned.",
+  "product_or_service": "Three-month online data analysis course",
+  "status": "draft",
+  "title": "Paid for an online course that was never activated",
+  "transaction_amount": "12000.00",
+  "transaction_date": "2026-12-04",
+  "updated_at": "2026-12-22T08:59:50.903985"
+ },
+ "evidence": [
+  {
+   "category": "payment_record",
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "created_at": "2026-12-22T08:59:50.913877",
+   "extracted_info": {
+    "amounts": [
+     12000.0
+    ],
+    "companies": [],
+    "dates": [
+     "2026-12-04"
+    ],
+    "order_ids": [
+     "SB-INV-70415"
+    ]
+   },
+   "extracted_preview": "UPI payment\nPaid to: SkillBridge Learning\nReference: SB-INV-70415\nDate: 04/12/2026\nAmount Rs 12,000.00\n",
+   "extraction_status": "completed",
+   "file_size": 103,
+   "id": "164cab79-b36c-49dc-8804-01529a288d15",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "\\bupi\\b"
+     ],
+     "classification_strength": "low",
+     "document_type": "payment_record",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 04/12/2026 Amount Rs 12,000.00",
+       "value": "2026-12-04"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "SB-INV-70415",
+       "value": "SB-INV-70415"
+      }
+     },
+     "link_summary": {
+      "match": 2,
+      "mismatch": 0,
+      "not_found": 2
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 12000.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-12-04",
+       "extracted": "2026-12-04",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 04/12/2026 Amount Rs 12,000.00",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "SkillBridge Learning Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "SB-INV-70415",
+       "extracted": "SB-INV-70415",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "SB-INV-70415",
+       "status": "match"
+      }
+     ],
+     "missing": [
+      "total_amount"
+     ],
+     "other_amounts": [
+      {
+       "confidence": 0.5,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Rs 12,000.00",
+       "value": 12000.0
+      }
+     ],
+     "reference_ids": [
+      "SB-INV-70415"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      103,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "payment_record.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "created_at": "2026-12-22T08:59:50.932103",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: hello@skillbridge.example\nThank you for enrolling. Your course access will be activated within 24 hours.\n",
+   "extraction_status": "completed",
+   "file_size": 111,
+   "id": "0977e497-d0fd-4a1a-9ee2-c901df8e9b7a",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: hello@skillbridge.example",
+       "value": "hello@skillbridge.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 12000.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-04",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "SkillBridge Learning Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "SB-INV-70415",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      111,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "welcome_email.txt"
+  }
+ ],
+ "evidence_detail": [
+  {
+   "category": "payment_record",
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "created_at": "2026-12-22T08:59:50.913877",
+   "extracted_info": {
+    "amounts": [
+     12000.0
+    ],
+    "companies": [],
+    "dates": [
+     "2026-12-04"
+    ],
+    "order_ids": [
+     "SB-INV-70415"
+    ]
+   },
+   "extracted_preview": "UPI payment\nPaid to: SkillBridge Learning\nReference: SB-INV-70415\nDate: 04/12/2026\nAmount Rs 12,000.00\n",
+   "extracted_text": "UPI payment\nPaid to: SkillBridge Learning\nReference: SB-INV-70415\nDate: 04/12/2026\nAmount Rs 12,000.00\n",
+   "extraction_status": "completed",
+   "file_size": 103,
+   "id": "164cab79-b36c-49dc-8804-01529a288d15",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "\\bupi\\b"
+     ],
+     "classification_strength": "low",
+     "document_type": "payment_record",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 04/12/2026 Amount Rs 12,000.00",
+       "value": "2026-12-04"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "SB-INV-70415",
+       "value": "SB-INV-70415"
+      }
+     },
+     "link_summary": {
+      "match": 2,
+      "mismatch": 0,
+      "not_found": 2
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 12000.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-12-04",
+       "extracted": "2026-12-04",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 04/12/2026 Amount Rs 12,000.00",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "SkillBridge Learning Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "SB-INV-70415",
+       "extracted": "SB-INV-70415",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "SB-INV-70415",
+       "status": "match"
+      }
+     ],
+     "missing": [
+      "total_amount"
+     ],
+     "other_amounts": [
+      {
+       "confidence": 0.5,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Rs 12,000.00",
+       "value": 12000.0
+      }
+     ],
+     "reference_ids": [
+      "SB-INV-70415"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      103,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "payment_record.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "created_at": "2026-12-22T08:59:50.932103",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: hello@skillbridge.example\nThank you for enrolling. Your course access will be activated within 24 hours.\n",
+   "extracted_text": "From: hello@skillbridge.example\nThank you for enrolling. Your course access will be activated within 24 hours.\n",
+   "extraction_status": "completed",
+   "file_size": 111,
+   "id": "0977e497-d0fd-4a1a-9ee2-c901df8e9b7a",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: hello@skillbridge.example",
+       "value": "hello@skillbridge.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 12000.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-12-04",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "SkillBridge Learning Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "SB-INV-70415",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      111,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "welcome_email.txt"
+  }
+ ],
+ "expected_channel": "nch",
+ "files": [
+  {
+   "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+   "filename": "payment_record.txt",
+   "text": "UPI payment\nPaid to: SkillBridge Learning\nReference: SB-INV-70415\nDate: 04/12/2026\nAmount Rs 12,000.00\n"
+  },
+  {
+   "evidence_id": "0977e497-d0fd-4a1a-9ee2-c901df8e9b7a",
+   "filename": "welcome_email.txt",
+   "text": "From: hello@skillbridge.example\nThank you for enrolling. Your course access will be activated within 24 hours.\n"
+  }
+ ],
+ "investigated": {
+  "complaint": {
+   "category": "service_not_delivered",
+   "company_name": "SkillBridge Learning Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:50.903982",
+   "description": "I paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.",
+   "desired_resolution": "Immediate activation or a full refund of Rs 12,000",
+   "id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "order_reference": "SB-INV-70415",
+   "prior_contact_date": "2026-12-12",
+   "prior_contact_summary": "Wrote to support four times; every reply was a templated message saying the account is being provisioned.",
+   "product_or_service": "Three-month online data analysis course",
+   "status": "awaiting_approval",
+   "title": "Paid for an online course that was never activated",
+   "transaction_amount": "12000.00",
+   "transaction_date": "2026-12-04",
+   "updated_at": "2026-12-22T08:59:51.086539"
+  },
+  "draft": {
+   "approved_at": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "content": "Grievance against: SkillBridge Learning Pvt Ltd\nCategory: service not delivered\n\nTransaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\nSteps already taken\n- First contacted the company on: 12 December 2026\n- Outcome: Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted the company on 12 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 12,000.00 is documented (payment_record.txt)\n- The order reference matches the purchase documents (payment_record.txt)\n- The transaction date is confirmed by the documents (payment_record.txt)\n\nResolution sought\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- payment_record.txt\n- welcome_email.txt\n",
+   "created_at": "2026-12-22T08:59:51.058778",
+   "draft_type": "nch_grievance",
+   "id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "payment_record.txt: Payment of Rs 12,000.00 is documented",
+     "payment_record.txt: The order reference matches the purchase documents",
+     "payment_record.txt: The transaction date is confirmed by the documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-11",
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     },
+     {
+      "kb_id": "cpa-34",
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "jur-2021",
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ejagriti-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "status": "needs_verification",
+      "url": "https://e-jagriti.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": null,
+    "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+    "content": "Grievance against: SkillBridge Learning Pvt Ltd\nCategory: service not delivered\n\nTransaction details\n- Company: SkillBridge Learning Pvt Ltd\n- Product / service: Three-month online data analysis course\n- Order / booking reference: SB-INV-70415\n- Transaction date: 04 December 2026\n- Amount paid: Rs 12,000.00\n\nSteps already taken\n- First contacted the company on: 12 December 2026\n- Outcome: Wrote to support four times; every reply was a templated message saying the account is being provisioned.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Three-month online data analysis course purchased from SkillBridge Learning Pvt Ltd on 04 December 2026 for Rs 12,000.00 (order/reference: SB-INV-70415).\n\nI paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.\n\nI first contacted the company on 12 December 2026, but the matter has not been resolved.\n\nEvidence available\n- Payment of Rs 12,000.00 is documented (payment_record.txt)\n- The order reference matches the purchase documents (payment_record.txt)\n- The transaction date is confirmed by the documents (payment_record.txt)\n\nResolution sought\nI request immediate activation or a full refund of Rs 12,000. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- payment_record.txt\n- welcome_email.txt\n",
+    "created_at": "2026-12-22T08:59:51.058778",
+    "draft_type": "nch_grievance",
+    "id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "payment_record.txt: Payment of Rs 12,000.00 is documented",
+      "payment_record.txt: The order reference matches the purchase documents",
+      "payment_record.txt: The transaction date is confirmed by the documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-2-11",
+       "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      },
+      {
+       "kb_id": "cpa-34",
+       "provision": "Consumer Protection Act, 2019 - Section 34",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "jur-2021",
+       "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ejagriti-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "status": "needs_verification",
+       "url": "https://e-jagriti.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.954349",
+     "event_type": "workflow_started",
+     "id": 82,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.961887",
+     "event_type": "supervisor_routed",
+     "id": 83,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.967466",
+     "event_type": "agent_started",
+     "id": 84,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.973674",
+     "event_type": "agent_completed",
+     "id": 85,
+     "message": "Intake Agent finished: category 'service_not_delivered', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'service_not_delivered', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.979054",
+     "event_type": "supervisor_routed",
+     "id": 86,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.991917",
+     "event_type": "agent_started",
+     "id": 87,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:51.001084",
+     "event_type": "agent_completed",
+     "id": 88,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:51.010404",
+     "event_type": "agent_started",
+     "id": 89,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:51.008259",
+     "event_type": "agent_started",
+     "id": 90,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:51.019451",
+     "event_type": "agent_completed",
+     "id": 91,
+     "message": "Evidence Intelligence Agent finished: 2 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "2 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)"
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:51.025786",
+     "event_type": "agent_completed",
+     "id": 92,
+     "message": "Policy Research Agent finished: 2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "2 policy finding(s) from 2 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.031533",
+     "event_type": "supervisor_routed",
+     "id": 93,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:51.038144",
+     "event_type": "agent_started",
+     "id": 94,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:51.043526",
+     "event_type": "agent_completed",
+     "id": 95,
+     "message": "Eligibility and Routing Agent finished: recommended channel: nch; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: nch; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.049709",
+     "event_type": "supervisor_routed",
+     "id": 96,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:51.055486",
+     "event_type": "agent_started",
+     "id": 97,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:51.063549",
+     "event_type": "agent_completed",
+     "id": 98,
+     "message": "Complaint Drafting Agent finished: nch_grievance draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "nch_grievance draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.068807",
+     "event_type": "supervisor_routed",
+     "id": 99,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.071717",
+     "event_type": "validation_completed",
+     "id": 100,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 3,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.077522",
+     "event_type": "supervisor_routed",
+     "id": 101,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:51.088379",
+     "event_type": "workflow_paused",
+     "id": 102,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "9352216d-e27a-40f3-9531-3c9afbd8d9cf",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against SkillBridge Learning Pvt Ltd about a service that was not delivered is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "2 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "cf429148-5194-473c-955b-9886a9f363af",
+   "last_event_id": 102,
+   "workflow_status": "awaiting_approval"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "507f2445-26e8-49eb-95db-e1f50e6a5249",
+   "created_at": "2026-12-22T08:59:50.951695",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "company_support",
+     "e_jagriti"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-12-04",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: National Consumer Helpline (pre-litigation grievance). You contacted the company 10 days ago and the issue is unresolved. The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 12,000.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [
+     {
+      "field": "evidence",
+      "question": "Add the booking or order confirmation.",
+      "severity": "recommended"
+     }
+    ],
+    "next_steps": [
+     "Submit the grievance on the National Consumer Helpline portal.",
+     "Record the docket number and follow up after ~30 days."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company 10 days ago and the issue is unresolved.",
+     "The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission."
+    ],
+    "recommended_channel": "nch",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [
+       12000.0
+      ],
+      "companies": [],
+      "dates": [
+       "2026-12-04"
+      ],
+      "doc_type": "payment_record",
+      "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+      "filename": "payment_record.txt",
+      "key_statements": [],
+      "order_ids": [
+       "SB-INV-70415"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "0977e497-d0fd-4a1a-9ee2-c901df8e9b7a",
+      "filename": "welcome_email.txt",
+      "key_statements": [],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [],
+    "links": [
+     {
+      "claim": "Payment of Rs 12,000.00 is documented",
+      "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+      "excerpt": "Amount Rs 12,000.00 appears in the document",
+      "filename": "payment_record.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+      "excerpt": "Order ID SB-INV-70415",
+      "filename": "payment_record.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15",
+      "excerpt": "Date 2026-12-04",
+      "filename": "payment_record.txt"
+     }
+    ],
+    "missing_evidence": [
+     "the booking or order confirmation"
+    ],
+    "overall_strength": "medium",
+    "summary": "2 of 2 uploaded document(s) yielded readable text. 3 statement(s) link directly to your complaint. Missing evidence: the booking or order confirmation.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.972031",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "89eca3f0-01b2-4ac3-a125-5ceb56fd5211",
+     "input_summary": "service_not_delivered complaint against SkillBridge Learning Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'service_not_delivered', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.965693",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.999523",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "8a06515a-18cc-4f5d-87fd-6b317eecdd70",
+     "input_summary": "category service_not_delivered",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.988437",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.024552",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "237da8b2-bcc1-4621-a14b-1702a6dd9155",
+     "input_summary": "policies for SkillBridge Learning Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.006279",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.017695",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "af3dbdc5-c144-419f-8395-80163dd44aed",
+     "input_summary": "2 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "2 document(s) analysed, strength 'medium', 1 missing, 0 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.008628",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.041946",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "7f8aa8a6-0124-4343-8c8f-3e5f1dc2ef9b",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: nch; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.036433",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:51.061977",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "58f7e513-b6d9-426d-9e33-140b2e2a6c64",
+     "input_summary": "draft for channel nch",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "nch_grievance draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:51.053610",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "stage": "awaiting_approval",
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against SkillBridge Learning Pvt Ltd about a service that was not delivered is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+      "strengths": [
+       "2 evidence document(s) were read and checked against your details.",
+       "2 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "cf429148-5194-473c-955b-9886a9f363af",
+   "intake_result": {
+    "amount": 12000.0,
+    "category": "service_not_delivered",
+    "chronology": [
+     "04 December 2026: Transaction with SkillBridge Learning Pvt Ltd - Three-month online data analysis course for Rs 12,000.00 (order/reference SB-INV-70415).",
+     "Issue: Paid for an online course that was never activated.",
+     "12 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "SkillBridge Learning Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Immediate activation or a full refund of Rs 12,000",
+    "follow_up_questions": [
+     "Is there anything else the company told you about this issue?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "SB-INV-70415",
+    "product_or_service": "Three-month online data analysis course",
+    "summary": "Complaint against SkillBridge Learning Pvt Ltd concerning a service that was not delivered. I paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.",
+    "transaction_date": "2026-12-04",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "terms",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:51.014386Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's terms terms as retrieved from the source.",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service"
+     },
+     {
+      "clause_excerpt": "Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first billing period.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "cancellation",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first billing period.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:51.014421Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+       "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's cancellation terms as retrieved from the source.",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "SkillBridge Learning Pvt Ltd terms of service",
+     "SkillBridge Learning Pvt Ltd cancellation policy"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:51.014386Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first billing period.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:51.014421Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+      "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "deficiency in service",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-11",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(11)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(11)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a service that was not delivered involving SkillBridge Learning Pvt Ltd. The definition of 'deficiency' in service may be relevant if the service fell short of what was promised or paid for."
+     },
+     {
+      "concept": "unfair trade practice",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-47",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(47)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a service that was not delivered with SkillBridge Learning Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses."
+     },
+     {
+      "concept": "pre-litigation grievance",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "nch-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "url": "https://consumerhelpline.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter."
+     },
+     {
+      "concept": "district commission jurisdiction",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-34",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 34",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 34",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This explains where a complaint may eventually be filed if the matter is not resolved through the company or the helpline."
+     },
+     {
+      "concept": "pecuniary jurisdiction",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021",
+      "kb_id": "jur-2021",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The amount you paid determines which Commission would hear a formal case, if you escalate."
+     },
+     {
+      "concept": "online case filing",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "ejagriti-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "e-Jagriti is the portal for formal consumer commission cases and is the later escalation step if pre-litigation routes fail."
+     },
+     {
+      "concept": "filing a consumer complaint",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-35",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 35",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "You describe a service that was not delivered involving SkillBridge Learning Pvt Ltd. The definition of 'deficiency' in service may be relevant if the service fell short of what was promised or paid for.",
+     "id": "3b85e823-ce1b-4260-a937-bee1102c5025",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997348",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(11)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a service that was not delivered with SkillBridge Learning Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses.",
+     "id": "a373f7cb-7838-47a5-afc4-cb14579896f0",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997365",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(47)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter.",
+     "id": "f7b683fa-f774-4583-a87d-cb319215e119",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997370",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+     "url": "https://consumerhelpline.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This explains where a complaint may eventually be filed if the matter is not resolved through the company or the helpline.",
+     "id": "ce89f459-4987-4da4-ba16-693901f0e196",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997374",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 34",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The amount you paid determines which Commission would hear a formal case, if you escalate.",
+     "id": "4b84e19e-cffb-48e0-8d04-f976b61d68e7",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997377",
+     "source_type": "legal",
+     "title": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 - Pecuniary jurisdiction rules",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "e-Jagriti is the portal for formal consumer commission cases and is the later escalation step if pre-litigation routes fail.",
+     "id": "43f1a260-1d92-40cf-b081-9ed75502bc9f",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997381",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - e-Jagriti (guidance)",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline.",
+     "id": "c9d06a2b-2a54-47a9-8ea8-5d7d45eb9f95",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.997385",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 35",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "By using the service you agree to these terms. Disputes should first be raised with customer support. The company's grievance officer will acknowledge complaints within 48 hours and aim to resolve them within one month.",
+     "id": "a2ca1872-b769-4560-8d6a-83135a514b53",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:51.014386",
+     "source_type": "policy",
+     "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Terms of Service",
+     "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/terms",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Orders can be cancelled free of charge before dispatch. After dispatch, a cancellation fee of up to 5% of the order value may apply. Bookings cancelled less than 48 hours before the service date may be charged the first night / first billing period.",
+     "id": "a0ef4cbb-25d6-4ba2-81f8-d88e94ff4d34",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:51.014421",
+     "source_type": "policy",
+     "title": "[SIMULATED] SkillBridge Learning Pvt Ltd - Cancellation Policy",
+     "url": "https://example.com/simulated/skillbridge-learning-pvt-ltd/cancellation",
+     "verification_status": "simulated"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:51.083954",
+   "workflow_status": "awaiting_approval"
+  },
+  "submission": null,
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:50.904561",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "92d8c3f2-5a1d-4853-a56e-eb6786ddc78c",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.914927",
+    "description": "Evidence uploaded: payment_record.txt",
+    "event_type": "evidence_uploaded",
+    "id": "5d85cdac-d918-4dcb-ada0-3792fcccd1e3",
+    "meta": {
+     "evidence_id": "164cab79-b36c-49dc-8804-01529a288d15"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.932760",
+    "description": "Evidence uploaded: welcome_email.txt",
+    "event_type": "evidence_uploaded",
+    "id": "45f69533-dc42-4b02-8f2b-cf966dfa2e08",
+    "meta": {
+     "evidence_id": "0977e497-d0fd-4a1a-9ee2-c901df8e9b7a"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.951426",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "d1a3a101-da95-47a5-9ebf-5e542d1bd539",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.058368",
+    "description": "Draft v1 generated (nch_grievance)",
+    "event_type": "draft_generated",
+    "id": "9fddb7b9-21a4-437b-a5e5-8a05773b80f6",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:51.086830",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "b76fea03-c18e-4748-a389-9c5c18a973c3",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": null,
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": false,
+   "next_action": "Review your complaint draft, edit it if needed, then approve it.",
+   "reference_number": null,
+   "stage": "awaiting_approval",
+   "submission_date": null,
+   "submission_status": null
+  }
+ },
+ "key": "service_not_delivered",
+ "payload": {
+  "category": "service_not_delivered",
+  "company_name": "SkillBridge Learning Pvt Ltd",
+  "description": "I paid for a three-month data-analysis course that the website said would be available within 24 hours. Eighteen days later I still have no login. Support keeps saying the account is 'being provisioned' and has not given a date or offered a refund.",
+  "desired_resolution": "Immediate activation or a full refund of Rs 12,000",
+  "order_reference": "SB-INV-70415",
+  "prior_contact_date": "2026-12-12",
+  "prior_contact_summary": "Wrote to support four times; every reply was a templated message saying the account is being provisioned.",
+  "product_or_service": "Three-month online data analysis course",
+  "title": "Paid for an online course that was never activated",
+  "transaction_amount": "12000.00",
+  "transaction_date": "2026-12-04"
+ },
+ "recorded_on": "2026-12-22",
+ "title": "Paid for an online course that was never activated",
+ "user": {
+  "created_at": "2026-12-22T08:59:49.336452",
+  "demo_expires_at": null,
+  "email": "recorder@example.com",
+  "email_verified": false,
+  "id": "0dc24347-7077-411d-8435-8215ebb8c113",
+  "is_admin": false,
+  "is_demo": false,
+  "mfa_enabled": false,
+  "name": "Demo Visitor",
+  "notification_prefs": {
+   "email_updates": true,
+   "follow_up_reminders": true
+  },
+  "phone": null
+ }
+}

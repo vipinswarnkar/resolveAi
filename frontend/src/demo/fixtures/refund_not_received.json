@@ -1,0 +1,3912 @@
+{
+ "alt_drafts": {
+  "commission_prep": {
+   "approved_at": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "content": "CONSUMER COMMISSION FILING PREPARATION DRAFT\nThis is a preparation aid, NOT a legal filing or legal advice. Review it with a qualified legal professional before filing on e-Jagriti.\n\n1. Parties\n- Complainant: Demo Visitor\n  Email: recorder@example.com\n  Phone: [Not provided]\n  Address: [Not provided]\n- Opposite party: QuickBazaar Retail Pvt Ltd\n\n2. Jurisdiction (to be verified)\nBased on the amount paid (Rs 2,450.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.\n\n3. Limitation (to be verified)\n- Indicative limitation date for a consumer commission case: 18 November 2028. Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.\n\n4. Facts\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\n- 18 November 2026: Transaction with QuickBazaar Retail Pvt Ltd - Running shoes for Rs 2,450.00 (order/reference QB-2209174).\n- Issue: Refund promised in seven days still not credited after three weeks.\n- 08 December 2026: Complaint raised with the company; the matter remains unresolved.\n\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted the company on 08 December 2026, but the matter has not been resolved.\n\n5. Attempts at resolution\n- Contacted the company on 08 December 2026: Chased through the help chat three times; each time I was told the refund was initiated.\n\n6. Provisions that may be relevant (to be confirmed with a legal professional)\n- Consumer Protection Act, 2019 - Section 2(47) (unfair trade practice)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 5 (seller duties)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 4 (marketplace obligations)\n- Consumer Protection Act, 2019 - Section 2(10) (defective goods)\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Relief sought\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Annexures\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n",
+   "created_at": "2026-12-22T08:59:50.428137",
+   "draft_type": "commission_prep",
+   "id": "e8658da3-00da-49fd-93ae-e01dc6c66cc2",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_invoice.txt: The order reference matches the purchase documents",
+     "order_invoice.txt: The transaction date is confirmed by the documents",
+     "bank_statement.txt: The order reference matches the purchase documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 6
+  },
+  "company_complaint": {
+   "approved_at": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "content": "Subject: Complaint regarding refund denied: Running shoes (Order/Ref: QB-2209174)\nTo: The Grievance Officer / Customer Support, QuickBazaar Retail Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\n1. Transaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\n2. Chronology of facts\n- 18 November 2026: Transaction with QuickBazaar Retail Pvt Ltd - Running shoes for Rs 2,450.00 (order/reference QB-2209174).\n- Issue: Refund promised in seven days still not credited after three weeks.\n- 08 December 2026: Complaint raised with the company; the matter remains unresolved.\n\n3. Description of the issue\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted your team on 08 December 2026, but the matter has not been resolved.\n\n4. Evidence summary\n- The order reference matches the purchase documents (order_invoice.txt)\n- The transaction date is confirmed by the documents (order_invoice.txt)\n- The order reference matches the purchase documents (bank_statement.txt)\n\n5. Relevant company policy\n- [SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy: \"Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable...\" (Source: https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund) [simulated source]\n- [SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy: \"Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.\" (Source: https://example.com/simulated/quickbazaar-retail-pvt-ltd/return) [simulated source]\n\n6. Relevant consumer-protection provisions\n- Consumer Protection Act, 2019 - Section 2(47) (unfair trade practice)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 5 (seller duties)\n- Consumer Protection (E-Commerce) Rules, 2020 - Rule 4 (marketplace obligations)\n- Consumer Protection Act, 2019 - Section 2(10) (defective goods)\n- Consumer Protection Act, 2019 - Section 2(9) (consumer rights)\n\n7. Resolution requested\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\n8. Supporting documents\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n\nPlease acknowledge this complaint in writing and share your grievance reference number.\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:50.374717",
+   "draft_type": "company_complaint",
+   "id": "5e00f343-b5ec-4558-9ce6-00df784ce94c",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_invoice.txt: The order reference matches the purchase documents",
+     "order_invoice.txt: The transaction date is confirmed by the documents",
+     "bank_statement.txt: The order reference matches the purchase documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 2
+  },
+  "escalation_letter": {
+   "approved_at": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "content": "Subject: Escalation of unresolved complaint: Running shoes (Order/Ref: QB-2209174)\nTo: The Nodal / Appellate Grievance Officer, QuickBazaar Retail Pvt Ltd\nDate: 22 December 2026\n\nFrom:\nDemo Visitor\nEmail: recorder@example.com\nPhone: [Not provided]\nAddress: [Not provided]\n\nI first raised this complaint on 08 December 2026 and it remains unresolved. I am escalating it for senior review.\n\n1. Transaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\n2. Description of the issue\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted your team on 08 December 2026, but the matter has not been resolved.\n\n3. Previous communication\n- Chased through the help chat three times; each time I was told the refund was initiated.\n\n4. Resolution requested\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nIf this remains unresolved, I may pursue the remedies available to me, including the National Consumer Helpline and the appropriate Consumer Commission.\n\nSupporting documents\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n\nYours faithfully,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:50.402063",
+   "draft_type": "escalation_letter",
+   "id": "32f59b25-8449-4454-b319-dcc797320a3b",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_invoice.txt: The order reference matches the purchase documents",
+     "order_invoice.txt: The transaction date is confirmed by the documents",
+     "bank_statement.txt: The order reference matches the purchase documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Some fields are '[Not provided]'. Fill them in before sending.",
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 4
+  },
+  "follow_up": {
+   "approved_at": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "content": "Subject: Follow-up: unresolved complaint (Order/Ref: QB-2209174)\nTo: QuickBazaar Retail Pvt Ltd Customer Support\nDate: 22 December 2026\n\nI wrote to you on 08 December 2026 regarding refund denied for Running shoes (Order/Ref: QB-2209174), and have not received a satisfactory resolution.\n\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nPlease confirm the status and expected resolution date.\n\nRegards,\nDemo Visitor\n",
+   "created_at": "2026-12-22T08:59:50.414642",
+   "draft_type": "follow_up",
+   "id": "942a9cb6-8f5a-4d77-a817-d95ffbf8e04d",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_invoice.txt: The order reference matches the purchase documents",
+     "order_invoice.txt: The transaction date is confirmed by the documents",
+     "bank_statement.txt: The order reference matches the purchase documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 5
+  },
+  "nch_grievance": {
+   "approved_at": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "content": "Grievance against: QuickBazaar Retail Pvt Ltd\nCategory: refund denied\n\nTransaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\nSteps already taken\n- First contacted the company on: 08 December 2026\n- Outcome: Chased through the help chat three times; each time I was told the refund was initiated.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted the company on 08 December 2026, but the matter has not been resolved.\n\nEvidence available\n- The order reference matches the purchase documents (order_invoice.txt)\n- The transaction date is confirmed by the documents (order_invoice.txt)\n- The order reference matches the purchase documents (bank_statement.txt)\n\nResolution sought\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n",
+   "created_at": "2026-12-22T08:59:50.388050",
+   "draft_type": "nch_grievance",
+   "id": "f85fcc1c-3949-4377-b9b8-473308a44fd7",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_invoice.txt: The order reference matches the purchase documents",
+     "order_invoice.txt: The transaction date is confirmed by the documents",
+     "bank_statement.txt: The order reference matches the purchase documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 3
+  }
+ },
+ "approved": {
+  "approval": {
+   "draft": {
+    "approved_at": "2026-12-22T08:59:50.252769",
+    "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+    "content": "Grievance against: QuickBazaar Retail Pvt Ltd\nCategory: refund denied\n\nTransaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\nSteps already taken\n- First contacted the company on: 08 December 2026\n- Outcome: Chased through the help chat three times; each time I was told the refund was initiated.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted the company on 08 December 2026, but the matter has not been resolved.\n\nEvidence available\n- The order reference matches the purchase documents (order_invoice.txt)\n- The transaction date is confirmed by the documents (order_invoice.txt)\n- The order reference matches the purchase documents (bank_statement.txt)\n\nResolution sought\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n",
+    "created_at": "2026-12-22T08:59:50.153501",
+    "draft_type": "nch_grievance",
+    "id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "order_invoice.txt: The order reference matches the purchase documents",
+      "order_invoice.txt: The transaction date is confirmed by the documents",
+      "bank_statement.txt: The order reference matches the purchase documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-9",
+       "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   },
+   "workflow_status": "completed"
+  },
+  "complaint": {
+   "category": "refund_denied",
+   "company_name": "QuickBazaar Retail Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:49.958597",
+   "description": "I returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.",
+   "desired_resolution": "Credit of the remaining Rs 2,450 to my original payment method",
+   "id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "order_reference": "QB-2209174",
+   "prior_contact_date": "2026-12-08",
+   "prior_contact_summary": "Chased through the help chat three times; each time I was told the refund was initiated.",
+   "product_or_service": "Running shoes",
+   "status": "approved",
+   "title": "Refund promised in seven days still not credited after three weeks",
+   "transaction_amount": "2450.00",
+   "transaction_date": "2026-11-18",
+   "updated_at": "2026-12-22T08:59:50.278413"
+  },
+  "draft": {
+   "approved_at": "2026-12-22T08:59:50.252769",
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "content": "Grievance against: QuickBazaar Retail Pvt Ltd\nCategory: refund denied\n\nTransaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\nSteps already taken\n- First contacted the company on: 08 December 2026\n- Outcome: Chased through the help chat three times; each time I was told the refund was initiated.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted the company on 08 December 2026, but the matter has not been resolved.\n\nEvidence available\n- The order reference matches the purchase documents (order_invoice.txt)\n- The transaction date is confirmed by the documents (order_invoice.txt)\n- The order reference matches the purchase documents (bank_statement.txt)\n\nResolution sought\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n",
+   "created_at": "2026-12-22T08:59:50.153501",
+   "draft_type": "nch_grievance",
+   "id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_invoice.txt: The order reference matches the purchase documents",
+     "order_invoice.txt: The transaction date is confirmed by the documents",
+     "bank_statement.txt: The order reference matches the purchase documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": "2026-12-22T08:59:50.252769",
+    "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+    "content": "Grievance against: QuickBazaar Retail Pvt Ltd\nCategory: refund denied\n\nTransaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\nSteps already taken\n- First contacted the company on: 08 December 2026\n- Outcome: Chased through the help chat three times; each time I was told the refund was initiated.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted the company on 08 December 2026, but the matter has not been resolved.\n\nEvidence available\n- The order reference matches the purchase documents (order_invoice.txt)\n- The transaction date is confirmed by the documents (order_invoice.txt)\n- The order reference matches the purchase documents (bank_statement.txt)\n\nResolution sought\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n",
+    "created_at": "2026-12-22T08:59:50.153501",
+    "draft_type": "nch_grievance",
+    "id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "order_invoice.txt: The order reference matches the purchase documents",
+      "order_invoice.txt: The transaction date is confirmed by the documents",
+      "bank_statement.txt: The order reference matches the purchase documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-9",
+       "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.035266",
+     "event_type": "workflow_started",
+     "id": 28,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.044252",
+     "event_type": "supervisor_routed",
+     "id": 29,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.049934",
+     "event_type": "agent_started",
+     "id": 30,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.056318",
+     "event_type": "agent_completed",
+     "id": 31,
+     "message": "Intake Agent finished: category 'refund_denied', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'refund_denied', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.062287",
+     "event_type": "supervisor_routed",
+     "id": 32,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:50.071303",
+     "event_type": "agent_started",
+     "id": 33,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.081113",
+     "event_type": "agent_started",
+     "id": 34,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:50.087947",
+     "event_type": "agent_completed",
+     "id": 35,
+     "message": "Policy Research Agent finished: 2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "2 policy finding(s) from 2 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.098045",
+     "event_type": "agent_completed",
+     "id": 36,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:50.076572",
+     "event_type": "agent_started",
+     "id": 37,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:50.118060",
+     "event_type": "agent_completed",
+     "id": 38,
+     "message": "Evidence Intelligence Agent finished: 3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.124728",
+     "event_type": "supervisor_routed",
+     "id": 39,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:50.132206",
+     "event_type": "agent_started",
+     "id": 40,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:50.138276",
+     "event_type": "agent_completed",
+     "id": 41,
+     "message": "Eligibility and Routing Agent finished: recommended channel: nch; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: nch; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.144102",
+     "event_type": "supervisor_routed",
+     "id": 42,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:50.149836",
+     "event_type": "agent_started",
+     "id": 43,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:50.157738",
+     "event_type": "agent_completed",
+     "id": 44,
+     "message": "Complaint Drafting Agent finished: nch_grievance draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "nch_grievance draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.163867",
+     "event_type": "supervisor_routed",
+     "id": 45,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.166777",
+     "event_type": "validation_completed",
+     "id": 46,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 4,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.173052",
+     "event_type": "supervisor_routed",
+     "id": 47,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.182433",
+     "event_type": "workflow_paused",
+     "id": 48,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against QuickBazaar Retail Pvt Ltd about a refused refund is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "evidence",
+         "message": "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+         "severity": "warning"
+        },
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.256242",
+     "event_type": "workflow_resumed",
+     "id": 49,
+     "message": "Draft v1 approved by you. Preparing the filing package",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.266171",
+     "event_type": "supervisor_routed",
+     "id": 50,
+     "message": "Supervisor routed to: filing",
+     "payload": {
+      "next": "filing"
+     }
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:50.272580",
+     "event_type": "agent_started",
+     "id": 51,
+     "message": "Filing and Tracking Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "filing",
+     "created_at": "2026-12-22T08:59:50.281810",
+     "event_type": "agent_completed",
+     "id": 52,
+     "message": "Filing and Tracking Agent finished: National Consumer Helpline package prepared (SIMULATED); user must file it",
+     "payload": {
+      "summary": "National Consumer Helpline package prepared (SIMULATED); user must file it"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.287695",
+     "event_type": "supervisor_routed",
+     "id": 53,
+     "message": "Supervisor routed to: finalize",
+     "payload": {
+      "next": "finalize"
+     }
+    },
+    {
+     "agent_name": null,
+     "created_at": "2026-12-22T08:59:50.292928",
+     "event_type": "workflow_completed",
+     "id": 54,
+     "message": "Investigation complete: filing package is ready",
+     "payload": {
+      "degraded_agents": [],
+      "draft_id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+      "draft_version": 1,
+      "errors": [],
+      "recommended_channel": "nch",
+      "simulated": true,
+      "submission": {
+       "channel": "nch",
+       "is_simulated": true,
+       "requires_user_submission": true,
+       "submission_id": "72fd1728-b0c9-47fb-9543-c0be20793500"
+      },
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against QuickBazaar Retail Pvt Ltd about a refused refund is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "evidence",
+         "message": "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+         "severity": "warning"
+        },
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "94685e81-42f4-44b4-b091-8ef3f964aae5",
+   "last_event_id": 54,
+   "workflow_status": "completed"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:50.032569",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "company_support",
+     "e_jagriti"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-11-18",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: National Consumer Helpline (pre-litigation grievance). You contacted the company 14 days ago and the issue is unresolved. The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 2,450.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [],
+    "next_steps": [
+     "Submit the grievance on the National Consumer Helpline portal.",
+     "Record the docket number and follow up after ~30 days."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company 14 days ago and the issue is unresolved.",
+     "The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission."
+    ],
+    "recommended_channel": "nch",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [
+       2540.0
+      ],
+      "companies": [
+       "QuickBazaar Retail Pvt Ltd"
+      ],
+      "dates": [
+       "2026-11-18"
+      ],
+      "doc_type": "invoice",
+      "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+      "filename": "order_invoice.txt",
+      "key_statements": [],
+      "order_ids": [
+       "QB-2209174"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "44a77c6b-0a60-41af-8a4d-426ed65c80d1",
+      "filename": "refund_promise.txt",
+      "key_statements": [
+       "Your return has been received.",
+       "The refund will be credited within 7 days."
+      ],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [
+       1150.0
+      ],
+      "companies": [],
+      "dates": [],
+      "doc_type": "payment_record",
+      "evidence_id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca",
+      "filename": "bank_statement.txt",
+      "key_statements": [],
+      "order_ids": [
+       "QB-2209174"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [
+     {
+      "description": "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+      "evidence_ids": [
+       "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+       "8bd8f369-fbdd-4287-879d-e1bafc6be6ca"
+      ],
+      "severity": "warning"
+     }
+    ],
+    "links": [
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+      "excerpt": "Order ID QB-2209174",
+      "filename": "order_invoice.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+      "excerpt": "Date 2026-11-18",
+      "filename": "order_invoice.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca",
+      "excerpt": "Order ID QB-2209174",
+      "filename": "bank_statement.txt"
+     }
+    ],
+    "missing_evidence": [],
+    "overall_strength": "medium",
+    "summary": "3 of 3 uploaded document(s) yielded readable text. 3 statement(s) link directly to your complaint. 1 inconsistency(ies) need your attention.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.054640",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "48c08bca-d968-4415-86f2-31dd3f961121",
+     "input_summary": "refund_denied complaint against QuickBazaar Retail Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'refund_denied', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.048319",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.086102",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "43db314e-5f9a-4eb6-987b-daa6bf90657c",
+     "input_summary": "policies for QuickBazaar Retail Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.068364",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.116618",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "7199e019-cdae-44fb-ba37-3a59777e7f7b",
+     "input_summary": "3 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.075155",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.096669",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "e6fb648d-3967-4fc4-a679-6e0a233fe802",
+     "input_summary": "category refund_denied",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.079336",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.136466",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "5a9ddc93-5694-4ca6-a6e7-4ba34f071e27",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: nch; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.130406",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.156083",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "33ccd5de-c449-4411-a709-5535c8b74d66",
+     "input_summary": "draft for channel nch",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "nch_grievance draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.148175",
+     "status": "completed"
+    },
+    {
+     "agent_name": "filing",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.280200",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "d59cf81a-784f-48f8-ae5b-fb8b289a93d4",
+     "input_summary": "filing package for nch",
+     "input_tokens": 0,
+     "llm_calls": 0,
+     "llm_model": null,
+     "llm_provider": null,
+     "output_summary": "National Consumer Helpline package prepared (SIMULATED); user must file it",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.270459",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "degraded_agents": [],
+    "draft_id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+    "draft_version": 1,
+    "errors": [],
+    "recommended_channel": "nch",
+    "simulated": true,
+    "submission": {
+     "channel": "nch",
+     "is_simulated": true,
+     "requires_user_submission": true,
+     "submission_id": "72fd1728-b0c9-47fb-9543-c0be20793500"
+    },
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against QuickBazaar Retail Pvt Ltd about a refused refund is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+      "strengths": [
+       "3 evidence document(s) were read and checked against your details.",
+       "2 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "evidence",
+       "message": "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+       "severity": "warning"
+      },
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "94685e81-42f4-44b4-b091-8ef3f964aae5",
+   "intake_result": {
+    "amount": 2450.0,
+    "category": "refund_denied",
+    "chronology": [
+     "18 November 2026: Transaction with QuickBazaar Retail Pvt Ltd - Running shoes for Rs 2,450.00 (order/reference QB-2209174).",
+     "Issue: Refund promised in seven days still not credited after three weeks.",
+     "08 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "QuickBazaar Retail Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Credit of the remaining Rs 2,450 to my original payment method",
+    "follow_up_questions": [
+     "What reason did the company give for refusing the refund?",
+     "Was the refund request made within the stated return window?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "QB-2209174",
+    "product_or_service": "Running shoes",
+    "summary": "Complaint against QuickBazaar Retail Pvt Ltd concerning a refused refund. I returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.",
+    "transaction_date": "2026-11-18",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "refund",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.073353Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's refund terms as retrieved from the source.",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy"
+     },
+     {
+      "clause_excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "return",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.073389Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's return terms as retrieved from the source.",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "QuickBazaar Retail Pvt Ltd refund policy",
+     "QuickBazaar Retail Pvt Ltd return policy"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.073353Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.073389Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "unfair trade practice",
+      "confidence": 0.24,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-47",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.24466130656394658,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(47)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a refused refund with QuickBazaar Retail Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses."
+     },
+     {
+      "concept": "seller duties",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-5",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If QuickBazaar Retail Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant."
+     },
+     {
+      "concept": "marketplace obligations",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-4",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "QuickBazaar Retail Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating."
+     },
+     {
+      "concept": "defective goods",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-10",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(10)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a refused refund. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality."
+     },
+     {
+      "concept": "consumer rights",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-9",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(9)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "Your complaint is about a refused refund. The consumer rights described here (such as the right to be informed and the right to seek redressal) are the general framework under which a consumer can raise this kind of grievance."
+     },
+     {
+      "concept": "pre-litigation grievance",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "nch-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "url": "https://consumerhelpline.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter."
+     },
+     {
+      "concept": "filing a consumer complaint",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-35",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 35",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+     "id": "492adf1f-9c17-4f5d-a0e3-601da221ced9",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.073353",
+     "source_type": "policy",
+     "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+     "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+     "id": "5727cb5e-63d6-4017-b9e7-86792a6777e4",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.073389",
+     "source_type": "policy",
+     "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+     "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "You describe a refused refund with QuickBazaar Retail Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses.",
+     "id": "fc8ac4e2-1771-40ed-a6fa-8d5a19bf5601",
+     "relevance_score": 0.24,
+     "retrieved_at": "2026-12-22T08:59:50.094886",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(47)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "If QuickBazaar Retail Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant.",
+     "id": "c45af191-b37b-4816-8fa5-449bf9552cb1",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094903",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "QuickBazaar Retail Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating.",
+     "id": "29cdcc7e-3444-4f33-9ef4-57a84509391c",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094907",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a refused refund. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality.",
+     "id": "50544ae6-144b-4a1a-ac86-753ea49bb183",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094910",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(10)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "Your complaint is about a refused refund. The consumer rights described here (such as the right to be informed and the right to seek redressal) are the general framework under which a consumer can raise this kind of grievance.",
+     "id": "ed643268-d503-4d19-8731-62371d10f8e3",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094913",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(9)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter.",
+     "id": "7aa2a00f-7fa5-45ac-8409-4737945e3664",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094916",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+     "url": "https://consumerhelpline.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline.",
+     "id": "8538a527-9fdc-4ab6-8f86-28e23a110fe0",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094919",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 35",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:50.291245",
+   "workflow_status": "completed"
+  },
+  "submission": {
+   "channel": "nch",
+   "company_response": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:50.275573",
+   "id": "72fd1728-b0c9-47fb-9543-c0be20793500",
+   "is_simulated": true,
+   "notes": null,
+   "preparation": {
+    "channel": "nch",
+    "checklist": [
+     {
+      "done": false,
+      "label": "Approved grievance text ready to paste",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Order / invoice / booking reference at hand",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Evidence files downloaded from the Evidence Vault",
+      "required": true
+     },
+     {
+      "done": false,
+      "label": "Proof you contacted the company first (if any)",
+      "required": false
+     },
+     {
+      "done": false,
+      "label": "Phone number / email for portal verification",
+      "required": true
+     }
+    ],
+    "escalation_recommendation": "If the helpline route does not resolve it after about 30 days, a formal Consumer Commission case through e-Jagriti may be the next step. Consider legal advice.",
+    "fields": {
+     "company_name": "QuickBazaar Retail Pvt Ltd",
+     "desired_resolution": "Credit of the remaining Rs 2,450 to my original payment method",
+     "evidence_files": [
+      "order_invoice.txt",
+      "refund_promise.txt",
+      "bank_statement.txt"
+     ],
+     "grievance_text": "Grievance against: QuickBazaar Retail Pvt Ltd\nCategory: refund denied\n\nTransaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\nSteps already taken\n- First contacted the company on: 08 December 2026\n- Outcome: Chased through the help chat three times; each time I was told the refund was initiated.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted the company on 08 December 2026, but the matter has not been resolved.\n\nEvidence available\n- The order reference matches the purchase documents (order_invoice.txt)\n- The transaction date is confirmed by the documents (order_invoice.txt)\n- The order reference matches the purchase documents (bank_statement.txt)\n\nResolution sought\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n",
+     "order_reference": "QB-2209174",
+     "product_or_service": "Running shoes",
+     "transaction_amount": 2450.0,
+     "transaction_date": "2026-11-18"
+    },
+    "follow_up_plan": [
+     {
+      "action": "Check the status of your docket on the portal and record any company response.",
+      "after_days": 7
+     },
+     {
+      "action": "If unresolved, consider preparing a Consumer Commission filing via e-Jagriti.",
+      "after_days": 30
+     }
+    ],
+    "is_simulated": true,
+    "note": "SIMULATED: this preparation package was generated in mock mode. No grievance has been filed anywhere.",
+    "portal_name": "National Consumer Helpline",
+    "portal_url": "https://consumerhelpline.gov.in/",
+    "requires_user_submission": true,
+    "steps": [
+     "Open the official portal: https://consumerhelpline.gov.in/",
+     "Register or log in yourself (OTP / CAPTCHA must be completed by you).",
+     "Start a new grievance and select the sector and company.",
+     "Copy the approved grievance text from ResolveAI into the description field.",
+     "Enter the transaction details exactly as shown below.",
+     "Attach your evidence files (check the portal's current format and size limits).",
+     "Submit, then note the docket / reference number shown by the portal.",
+     "Record the docket number in ResolveAI so we can track follow-ups."
+    ],
+    "warnings": [
+     "NCH is a pre-litigation grievance mechanism, not a court or commission.",
+     "Do not share OTPs or passwords with anyone, including ResolveAI."
+    ]
+   },
+   "reference_number": null,
+   "status": "prepared",
+   "submission_date": null,
+   "updated_at": "2026-12-22T08:59:50.275575"
+  },
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:49.959328",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "a76a9ab1-f17c-4150-9574-9566f7bb1629",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.970521",
+    "description": "Evidence uploaded: order_invoice.txt",
+    "event_type": "evidence_uploaded",
+    "id": "aa9099a8-c487-427e-9690-bdc6a7f12a44",
+    "meta": {
+     "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.990685",
+    "description": "Evidence uploaded: refund_promise.txt",
+    "event_type": "evidence_uploaded",
+    "id": "64446681-e56a-43de-a47e-ab445bc36f22",
+    "meta": {
+     "evidence_id": "44a77c6b-0a60-41af-8a4d-426ed65c80d1"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.010892",
+    "description": "Evidence uploaded: bank_statement.txt",
+    "event_type": "evidence_uploaded",
+    "id": "37e0b6b1-1b8b-43d7-8b06-55f0f95b4a2a",
+    "meta": {
+     "evidence_id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.032254",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "fbda49c5-65f0-43c1-a8a5-45120e576cee",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.153184",
+    "description": "Draft v1 generated (nch_grievance)",
+    "event_type": "draft_generated",
+    "id": "81163fa9-9115-4a9d-acad-eeb9cac8d959",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.181265",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "a1c66871-0938-479a-a6e0-e369a0083323",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.253377",
+    "description": "You approved draft v1",
+    "event_type": "draft_approved",
+    "id": "6b13d81e-58cb-4c27-90c2-00aefa9a94ac",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.275220",
+    "description": "Filing package prepared for National Consumer Helpline (pre-litigation grievance)",
+    "event_type": "submission_prepared",
+    "id": "06d73d66-11ea-4ccd-8e4f-be3d44baf8d4",
+    "meta": {
+     "channel": "nch",
+     "simulated": true
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.294494",
+    "description": "Investigation complete; filing package prepared",
+    "event_type": "investigation_completed",
+    "id": "6f348c37-8b4f-42df-aaad-3590aa5b0e36",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": "nch",
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": true,
+   "next_action": "File on: National Consumer Helpline (pre-litigation grievance). Then record the reference number here.",
+   "reference_number": null,
+   "stage": "ready_to_file",
+   "submission_date": null,
+   "submission_status": "prepared"
+  }
+ },
+ "created": {
+  "category": "refund_denied",
+  "company_name": "QuickBazaar Retail Pvt Ltd",
+  "consumer_address": null,
+  "consumer_phone": null,
+  "created_at": "2026-12-22T08:59:49.958597",
+  "description": "I returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.",
+  "desired_resolution": "Credit of the remaining Rs 2,450 to my original payment method",
+  "id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+  "order_reference": "QB-2209174",
+  "prior_contact_date": "2026-12-08",
+  "prior_contact_summary": "Chased through the help chat three times; each time I was told the refund was initiated.",
+  "product_or_service": "Running shoes",
+  "status": "draft",
+  "title": "Refund promised in seven days still not credited after three weeks",
+  "transaction_amount": "2450.00",
+  "transaction_date": "2026-11-18",
+  "updated_at": "2026-12-22T08:59:49.958600"
+ },
+ "evidence": [
+  {
+   "category": "invoice",
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:49.969356",
+   "extracted_info": {
+    "amounts": [
+     2540.0
+    ],
+    "companies": [
+     "QuickBazaar Retail Pvt Ltd"
+    ],
+    "dates": [
+     "2026-11-18"
+    ],
+    "order_ids": [
+     "QB-2209174"
+    ]
+   },
+   "extracted_preview": "TAX INVOICE\nSold by: QuickBazaar Retail Pvt Ltd\nOrder ID: QB-2209174\nDate: 18/11/2026\nRunning shoes\nTotal Rs 2,540.00\n",
+   "extraction_status": "completed",
+   "file_size": 118,
+   "id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "tax\\s+invoice"
+     ],
+     "classification_strength": "low",
+     "document_type": "invoice",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 18/11/2026 Running shoes Total",
+       "value": "2026-11-18"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "QB-2209174",
+       "value": "QB-2209174"
+      },
+      "seller": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Sold by: QuickBazaar Retail Pvt Ltd",
+       "value": "QuickBazaar Retail Pvt Ltd"
+      },
+      "total_amount": {
+       "confidence": 0.7,
+       "label": "total",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Total Rs 2,540.00",
+       "value": 2540.0
+      }
+     },
+     "link_summary": {
+      "match": 3,
+      "mismatch": 1,
+      "not_found": 0
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "confidence": 0.7,
+       "expected": 2450.0,
+       "extracted": 2540.0,
+       "field": "total_amount",
+       "page": 1,
+       "source_text": "Total Rs 2,540.00",
+       "status": "mismatch"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-11-18",
+       "extracted": "2026-11-18",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 18/11/2026 Running shoes Total",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "confidence": 0.7,
+       "expected": "QuickBazaar Retail Pvt Ltd",
+       "extracted": "QuickBazaar Retail Pvt Ltd",
+       "field": "seller",
+       "page": 1,
+       "source_text": "Sold by: QuickBazaar Retail Pvt Ltd",
+       "status": "match"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "QB-2209174",
+       "extracted": "QB-2209174",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "QB-2209174",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "QB-2209174"
+     ],
+     "simulated": false,
+     "warnings": [
+      "The amount on this document (2540.0) differs from the one in your complaint (2450.0). Check which is right before you rely on either."
+     ]
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      118,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "order_invoice.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:49.989763",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: help@quickbazaar.example\nYour return has been received. The refund will be credited within 7 days.\n",
+   "extraction_status": "completed",
+   "file_size": 105,
+   "id": "44a77c6b-0a60-41af-8a4d-426ed65c80d1",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: help@quickbazaar.example",
+       "value": "help@quickbazaar.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 2450.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-11-18",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "QuickBazaar Retail Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "QB-2209174",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      105,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "refund_promise.txt"
+  },
+  {
+   "category": "payment_record",
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:50.010052",
+   "extracted_info": {
+    "amounts": [
+     1150.0
+    ],
+    "companies": [],
+    "dates": [],
+    "order_ids": [
+     "QB-2209174"
+    ]
+   },
+   "extracted_preview": "BANK STATEMENT EXTRACT\nCredit from QUICKBAZAAR RETAIL\nRef QB-2209174\nAmount Rs 1,150.00\n",
+   "extraction_status": "completed",
+   "file_size": 88,
+   "id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.0,
+     "classification_signals": [],
+     "classification_strength": "none",
+     "document_type": "other",
+     "fields": {
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "QB-2209174",
+       "value": "QB-2209174"
+      }
+     },
+     "link_summary": {
+      "match": 1,
+      "mismatch": 0,
+      "not_found": 3
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 2450.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-11-18",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "QuickBazaar Retail Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "QB-2209174",
+       "extracted": "QB-2209174",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "QB-2209174",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [
+      {
+       "confidence": 0.5,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Rs 1,150.00",
+       "value": 1150.0
+      }
+     ],
+     "reference_ids": [
+      "QB-2209174"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      88,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "bank_statement.txt"
+  }
+ ],
+ "evidence_detail": [
+  {
+   "category": "invoice",
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:49.969356",
+   "extracted_info": {
+    "amounts": [
+     2540.0
+    ],
+    "companies": [
+     "QuickBazaar Retail Pvt Ltd"
+    ],
+    "dates": [
+     "2026-11-18"
+    ],
+    "order_ids": [
+     "QB-2209174"
+    ]
+   },
+   "extracted_preview": "TAX INVOICE\nSold by: QuickBazaar Retail Pvt Ltd\nOrder ID: QB-2209174\nDate: 18/11/2026\nRunning shoes\nTotal Rs 2,540.00\n",
+   "extracted_text": "TAX INVOICE\nSold by: QuickBazaar Retail Pvt Ltd\nOrder ID: QB-2209174\nDate: 18/11/2026\nRunning shoes\nTotal Rs 2,540.00\n",
+   "extraction_status": "completed",
+   "file_size": 118,
+   "id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "tax\\s+invoice"
+     ],
+     "classification_strength": "low",
+     "document_type": "invoice",
+     "fields": {
+      "document_date": {
+       "confidence": 0.6,
+       "label": "date",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Date: 18/11/2026 Running shoes Total",
+       "value": "2026-11-18"
+      },
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "QB-2209174",
+       "value": "QB-2209174"
+      },
+      "seller": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Sold by: QuickBazaar Retail Pvt Ltd",
+       "value": "QuickBazaar Retail Pvt Ltd"
+      },
+      "total_amount": {
+       "confidence": 0.7,
+       "label": "total",
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Total Rs 2,540.00",
+       "value": 2540.0
+      }
+     },
+     "link_summary": {
+      "match": 3,
+      "mismatch": 1,
+      "not_found": 0
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "confidence": 0.7,
+       "expected": 2450.0,
+       "extracted": 2540.0,
+       "field": "total_amount",
+       "page": 1,
+       "source_text": "Total Rs 2,540.00",
+       "status": "mismatch"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "confidence": 0.6,
+       "expected": "2026-11-18",
+       "extracted": "2026-11-18",
+       "field": "document_date",
+       "page": 1,
+       "source_text": "Date: 18/11/2026 Running shoes Total",
+       "status": "match"
+      },
+      {
+       "complaint_field": "company_name",
+       "confidence": 0.7,
+       "expected": "QuickBazaar Retail Pvt Ltd",
+       "extracted": "QuickBazaar Retail Pvt Ltd",
+       "field": "seller",
+       "page": 1,
+       "source_text": "Sold by: QuickBazaar Retail Pvt Ltd",
+       "status": "match"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "QB-2209174",
+       "extracted": "QB-2209174",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "QB-2209174",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [],
+     "reference_ids": [
+      "QB-2209174"
+     ],
+     "simulated": false,
+     "warnings": [
+      "The amount on this document (2540.0) differs from the one in your complaint (2450.0). Check which is right before you rely on either."
+     ]
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      118,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "order_invoice.txt"
+  },
+  {
+   "category": "email",
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:49.989763",
+   "extracted_info": {
+    "amounts": [],
+    "companies": [],
+    "dates": [],
+    "order_ids": []
+   },
+   "extracted_preview": "From: help@quickbazaar.example\nYour return has been received. The refund will be credited within 7 days.\n",
+   "extracted_text": "From: help@quickbazaar.example\nYour return has been received. The refund will be credited within 7 days.\n",
+   "extraction_status": "completed",
+   "file_size": 105,
+   "id": "44a77c6b-0a60-41af-8a4d-426ed65c80d1",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.5,
+     "classification_signals": [
+      "^\\s*from\\s*:"
+     ],
+     "classification_strength": "low",
+     "document_type": "email",
+     "fields": {
+      "from": {
+       "confidence": 0.95,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "From: help@quickbazaar.example",
+       "value": "help@quickbazaar.example"
+      }
+     },
+     "link_summary": {
+      "match": 0,
+      "mismatch": 0,
+      "not_found": 4
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 2450.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-11-18",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "QuickBazaar Retail Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "expected": "QB-2209174",
+       "field": "order_id",
+       "status": "not_found"
+      }
+     ],
+     "missing": [
+      "date",
+      "subject"
+     ],
+     "other_amounts": [],
+     "reference_ids": [],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      105,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "refund_promise.txt"
+  },
+  {
+   "category": "payment_record",
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:50.010052",
+   "extracted_info": {
+    "amounts": [
+     1150.0
+    ],
+    "companies": [],
+    "dates": [],
+    "order_ids": [
+     "QB-2209174"
+    ]
+   },
+   "extracted_preview": "BANK STATEMENT EXTRACT\nCredit from QUICKBAZAAR RETAIL\nRef QB-2209174\nAmount Rs 1,150.00\n",
+   "extracted_text": "BANK STATEMENT EXTRACT\nCredit from QUICKBAZAAR RETAIL\nRef QB-2209174\nAmount Rs 1,150.00\n",
+   "extraction_status": "completed",
+   "file_size": 88,
+   "id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca",
+   "meta": {
+    "intel": {
+     "classification_confidence": 0.0,
+     "classification_signals": [],
+     "classification_strength": "none",
+     "document_type": "other",
+     "fields": {
+      "order_id": {
+       "confidence": 0.7,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "QB-2209174",
+       "value": "QB-2209174"
+      }
+     },
+     "link_summary": {
+      "match": 1,
+      "mismatch": 0,
+      "not_found": 3
+     },
+     "links": [
+      {
+       "complaint_field": "transaction_amount",
+       "expected": 2450.0,
+       "field": "total_amount",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "transaction_date",
+       "expected": "2026-11-18",
+       "field": "document_date",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "company_name",
+       "expected": "QuickBazaar Retail Pvt Ltd",
+       "field": "seller",
+       "status": "not_found"
+      },
+      {
+       "complaint_field": "order_reference",
+       "confidence": 0.7,
+       "expected": "QB-2209174",
+       "extracted": "QB-2209174",
+       "field": "order_id",
+       "page": 1,
+       "source_text": "QB-2209174",
+       "status": "match"
+      }
+     ],
+     "missing": [],
+     "other_amounts": [
+      {
+       "confidence": 0.5,
+       "needs_review": false,
+       "page": 1,
+       "source_text": "Rs 1,150.00",
+       "value": 1150.0
+      }
+     ],
+     "reference_ids": [
+      "QB-2209174"
+     ],
+     "simulated": false,
+     "warnings": []
+    },
+    "method": "text",
+    "page_spans": [
+     [
+      0,
+      88,
+      1
+     ]
+    ],
+    "security": {
+     "pdf_active_content": [],
+     "scan": {
+      "engine": "none",
+      "status": "not_scanned"
+     }
+    },
+    "simulated": false,
+    "warnings": []
+   },
+   "mime_type": "text/plain",
+   "original_filename": "bank_statement.txt"
+  }
+ ],
+ "expected_channel": "nch",
+ "files": [
+  {
+   "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+   "filename": "order_invoice.txt",
+   "text": "TAX INVOICE\nSold by: QuickBazaar Retail Pvt Ltd\nOrder ID: QB-2209174\nDate: 18/11/2026\nRunning shoes\nTotal Rs 2,540.00\n"
+  },
+  {
+   "evidence_id": "44a77c6b-0a60-41af-8a4d-426ed65c80d1",
+   "filename": "refund_promise.txt",
+   "text": "From: help@quickbazaar.example\nYour return has been received. The refund will be credited within 7 days.\n"
+  },
+  {
+   "evidence_id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca",
+   "filename": "bank_statement.txt",
+   "text": "BANK STATEMENT EXTRACT\nCredit from QUICKBAZAAR RETAIL\nRef QB-2209174\nAmount Rs 1,150.00\n"
+  }
+ ],
+ "investigated": {
+  "complaint": {
+   "category": "refund_denied",
+   "company_name": "QuickBazaar Retail Pvt Ltd",
+   "consumer_address": null,
+   "consumer_phone": null,
+   "created_at": "2026-12-22T08:59:49.958597",
+   "description": "I returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.",
+   "desired_resolution": "Credit of the remaining Rs 2,450 to my original payment method",
+   "id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "order_reference": "QB-2209174",
+   "prior_contact_date": "2026-12-08",
+   "prior_contact_summary": "Chased through the help chat three times; each time I was told the refund was initiated.",
+   "product_or_service": "Running shoes",
+   "status": "awaiting_approval",
+   "title": "Refund promised in seven days still not credited after three weeks",
+   "transaction_amount": "2450.00",
+   "transaction_date": "2026-11-18",
+   "updated_at": "2026-12-22T08:59:50.181050"
+  },
+  "draft": {
+   "approved_at": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "content": "Grievance against: QuickBazaar Retail Pvt Ltd\nCategory: refund denied\n\nTransaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\nSteps already taken\n- First contacted the company on: 08 December 2026\n- Outcome: Chased through the help chat three times; each time I was told the refund was initiated.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted the company on 08 December 2026, but the matter has not been resolved.\n\nEvidence available\n- The order reference matches the purchase documents (order_invoice.txt)\n- The transaction date is confirmed by the documents (order_invoice.txt)\n- The order reference matches the purchase documents (bank_statement.txt)\n\nResolution sought\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n",
+   "created_at": "2026-12-22T08:59:50.153501",
+   "draft_type": "nch_grievance",
+   "id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+   "origin": "ai",
+   "references": {
+    "evidence": [
+     "order_invoice.txt: The order reference matches the purchase documents",
+     "order_invoice.txt: The transaction date is confirmed by the documents",
+     "bank_statement.txt: The order reference matches the purchase documents"
+    ],
+    "legal": [
+     {
+      "kb_id": "cpa-2-47",
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "ecom-5",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "ecom-4",
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "status": "needs_verification",
+      "url": "https://consumeraffairs.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-10",
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "cpa-2-9",
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "status": "needs_verification",
+      "url": "https://www.indiacode.nic.in/"
+     },
+     {
+      "kb_id": "nch-guidance",
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "status": "needs_verification",
+      "url": "https://consumerhelpline.gov.in/"
+     }
+    ],
+    "policy": [
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+     },
+     {
+      "status": "simulated",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+     }
+    ]
+   },
+   "validation_status": "warn",
+   "validation_warnings": [
+    "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+    "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+   ],
+   "version": 1
+  },
+  "drafts": [
+   {
+    "approved_at": null,
+    "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+    "content": "Grievance against: QuickBazaar Retail Pvt Ltd\nCategory: refund denied\n\nTransaction details\n- Company: QuickBazaar Retail Pvt Ltd\n- Product / service: Running shoes\n- Order / booking reference: QB-2209174\n- Transaction date: 18 November 2026\n- Amount paid: Rs 2,450.00\n\nSteps already taken\n- First contacted the company on: 08 December 2026\n- Outcome: Chased through the help chat three times; each time I was told the refund was initiated.\n\nDescription of the grievance\nI am writing to raise a complaint regarding Running shoes purchased from QuickBazaar Retail Pvt Ltd on 18 November 2026 for Rs 2,450.00 (order/reference: QB-2209174).\n\nI returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.\n\nI first contacted the company on 08 December 2026, but the matter has not been resolved.\n\nEvidence available\n- The order reference matches the purchase documents (order_invoice.txt)\n- The transaction date is confirmed by the documents (order_invoice.txt)\n- The order reference matches the purchase documents (bank_statement.txt)\n\nResolution sought\nI request credit of the remaining Rs 2,450 to my original payment method. I would appreciate a written response and resolution within 15 days of this complaint.\n\nDocuments to upload\n- order_invoice.txt\n- refund_promise.txt\n- bank_statement.txt\n",
+    "created_at": "2026-12-22T08:59:50.153501",
+    "draft_type": "nch_grievance",
+    "id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+    "origin": "ai",
+    "references": {
+     "evidence": [
+      "order_invoice.txt: The order reference matches the purchase documents",
+      "order_invoice.txt: The transaction date is confirmed by the documents",
+      "bank_statement.txt: The order reference matches the purchase documents"
+     ],
+     "legal": [
+      {
+       "kb_id": "cpa-2-47",
+       "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "ecom-5",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "ecom-4",
+       "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "status": "needs_verification",
+       "url": "https://consumeraffairs.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-10",
+       "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "cpa-2-9",
+       "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+       "status": "needs_verification",
+       "url": "https://www.indiacode.nic.in/"
+      },
+      {
+       "kb_id": "nch-guidance",
+       "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "status": "needs_verification",
+       "url": "https://consumerhelpline.gov.in/"
+      }
+     ],
+     "policy": [
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund"
+      },
+      {
+       "status": "simulated",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return"
+      }
+     ]
+    },
+    "validation_status": "warn",
+    "validation_warnings": [
+     "Legal references are unverified pointers, not legal advice. Check them against the official text.",
+     "Policy research and extraction used SIMULATED mock data. Replace with real sources before sending."
+    ],
+    "version": 1
+   }
+  ],
+  "events": {
+   "current_agent": null,
+   "events": [
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.035266",
+     "event_type": "workflow_started",
+     "id": 28,
+     "message": "Investigation started",
+     "payload": null
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.044252",
+     "event_type": "supervisor_routed",
+     "id": 29,
+     "message": "Supervisor routed to: intake",
+     "payload": {
+      "next": "intake"
+     }
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.049934",
+     "event_type": "agent_started",
+     "id": 30,
+     "message": "Intake Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "intake",
+     "created_at": "2026-12-22T08:59:50.056318",
+     "event_type": "agent_completed",
+     "id": 31,
+     "message": "Intake Agent finished: category 'refund_denied', 0 missing item(s), 0 blocking",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "category 'refund_denied', 0 missing item(s), 0 blocking"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.062287",
+     "event_type": "supervisor_routed",
+     "id": 32,
+     "message": "Supervisor routed to: evidence, policy, rights (in parallel)",
+     "payload": {
+      "next": [
+       "evidence",
+       "policy",
+       "rights"
+      ]
+     }
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:50.071303",
+     "event_type": "agent_started",
+     "id": 33,
+     "message": "Policy Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.081113",
+     "event_type": "agent_started",
+     "id": 34,
+     "message": "Consumer Rights Research Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "policy",
+     "created_at": "2026-12-22T08:59:50.087947",
+     "event_type": "agent_completed",
+     "id": 35,
+     "message": "Policy Research Agent finished: 2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "2 policy finding(s) from 2 source(s) [SIMULATED]"
+     }
+    },
+    {
+     "agent_name": "rights",
+     "created_at": "2026-12-22T08:59:50.098045",
+     "event_type": "agent_completed",
+     "id": 36,
+     "message": "Consumer Rights Research Agent finished: 7 potentially relevant provision(s), all pending verification",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "7 potentially relevant provision(s), all pending verification"
+     }
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:50.076572",
+     "event_type": "agent_started",
+     "id": 37,
+     "message": "Evidence Intelligence Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "evidence",
+     "created_at": "2026-12-22T08:59:50.118060",
+     "event_type": "agent_completed",
+     "id": 38,
+     "message": "Evidence Intelligence Agent finished: 3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.124728",
+     "event_type": "supervisor_routed",
+     "id": 39,
+     "message": "Supervisor routed to: eligibility",
+     "payload": {
+      "next": "eligibility"
+     }
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:50.132206",
+     "event_type": "agent_started",
+     "id": 40,
+     "message": "Eligibility and Routing Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "eligibility",
+     "created_at": "2026-12-22T08:59:50.138276",
+     "event_type": "agent_completed",
+     "id": 41,
+     "message": "Eligibility and Routing Agent finished: recommended channel: nch; limitation within_period",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "recommended channel: nch; limitation within_period"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.144102",
+     "event_type": "supervisor_routed",
+     "id": 42,
+     "message": "Supervisor routed to: drafting",
+     "payload": {
+      "next": "drafting"
+     }
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:50.149836",
+     "event_type": "agent_started",
+     "id": 43,
+     "message": "Complaint Drafting Agent started",
+     "payload": null
+    },
+    {
+     "agent_name": "drafting",
+     "created_at": "2026-12-22T08:59:50.157738",
+     "event_type": "agent_completed",
+     "id": 44,
+     "message": "Complaint Drafting Agent finished: nch_grievance draft, validation 'warn'",
+     "payload": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_model": "mock",
+      "output_tokens": 0,
+      "summary": "nch_grievance draft, validation 'warn'"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.163867",
+     "event_type": "supervisor_routed",
+     "id": 45,
+     "message": "Supervisor routed to: validate",
+     "payload": {
+      "next": "validate"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.166777",
+     "event_type": "validation_completed",
+     "id": 46,
+     "message": "Ready for your review.",
+     "payload": {
+      "briefing": "llm",
+      "issues": 4,
+      "passed": true
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.173052",
+     "event_type": "supervisor_routed",
+     "id": 47,
+     "message": "Supervisor routed to: await_approval",
+     "payload": {
+      "next": "await_approval"
+     }
+    },
+    {
+     "agent_name": "supervisor",
+     "created_at": "2026-12-22T08:59:50.182433",
+     "event_type": "workflow_paused",
+     "id": 48,
+     "message": "Draft ready. Waiting for your approval",
+     "payload": {
+      "draft_id": "f4a19f80-d7bd-4590-a477-5d17e9c866b7",
+      "type": "approval",
+      "validation": {
+       "briefing": {
+        "double_check": [
+         "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+         "The draft has validation warnings. Review them before approving.",
+         "Legal pointers are not verified. Check them against the official text before relying on them.",
+         "This run used SIMULATED data, so nothing here is real research."
+        ],
+        "headline": "Your complaint against QuickBazaar Retail Pvt Ltd about a refused refund is ready for review.",
+        "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+        "strengths": [
+         "3 evidence document(s) were read and checked against your details.",
+         "2 company policy finding(s) were found."
+        ]
+       },
+       "briefing_source": "llm",
+       "briefing_usage": {
+        "cost_usd": null,
+        "input_tokens": 0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "llm_latency_ms": 0,
+        "llm_model": "mock",
+        "llm_provider": "mock-llm",
+        "output_tokens": 0
+       },
+       "issues": [
+        {
+         "agent": "evidence",
+         "message": "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+         "severity": "warning"
+        },
+        {
+         "agent": "policy",
+         "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+         "severity": "info"
+        },
+        {
+         "agent": "rights",
+         "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+         "severity": "info"
+        },
+        {
+         "agent": "drafting",
+         "message": "The draft has validation warnings. Review them before approving.",
+         "severity": "warning"
+        }
+       ],
+       "passed": true,
+       "summary": "Ready for your review."
+      }
+     }
+    }
+   ],
+   "investigation_id": "94685e81-42f4-44b4-b091-8ef3f964aae5",
+   "last_event_id": 48,
+   "workflow_status": "awaiting_approval"
+  },
+  "investigation": {
+   "cancel_requested_at": null,
+   "complaint_id": "eafc4079-133d-4320-acbb-f36d9c9a3374",
+   "created_at": "2026-12-22T08:59:50.032569",
+   "current_agent": null,
+   "eligibility_result": {
+    "alternative_channels": [
+     "company_support",
+     "e_jagriti"
+    ],
+    "deadlines": [
+     {
+      "date": "2028-11-18",
+      "label": "Indicative limitation date for a consumer commission case",
+      "note": "Two years from the cause of action, approximated using your transaction date. Verify the exact rule and the cause-of-action date; consider legal advice.",
+      "verification_status": "needs_verification"
+     }
+    ],
+    "decided_by": "deterministic_rules",
+    "explanation": "Recommended next step: National Consumer Helpline (pre-litigation grievance). You contacted the company 14 days ago and the issue is unresolved. The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission. This recommendation comes from fixed escalation rules; this text only explains it. Time limits mentioned are guidelines or statutory figures that you should verify.",
+    "forum_note": "Based on the amount paid (Rs 2,450.00), the likely forum is the District Consumer Disputes Redressal Commission. Pecuniary limits depend on the consideration paid and must be verified against the current Jurisdiction Rules.",
+    "limitation_status": "within_period",
+    "missing_information": [],
+    "next_steps": [
+     "Submit the grievance on the National Consumer Helpline portal.",
+     "Record the docket number and follow up after ~30 days."
+    ],
+    "prerequisites": [
+     {
+      "label": "Complaint raised with the company first",
+      "met": true,
+      "note": "Recorded."
+     },
+     {
+      "label": "Proof of purchase available",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Transaction date known",
+      "met": true,
+      "note": ""
+     },
+     {
+      "label": "Amount paid known",
+      "met": true,
+      "note": ""
+     }
+    ],
+    "rationale_points": [
+     "You contacted the company 14 days ago and the issue is unresolved.",
+     "The National Consumer Helpline is a pre-litigation grievance mechanism that engages the company on your behalf; it is not a court or commission."
+    ],
+    "recommended_channel": "nch",
+    "verification_status": "needs_verification"
+   },
+   "error_message": null,
+   "evidence_result": {
+    "documents": [
+     {
+      "amounts": [
+       2540.0
+      ],
+      "companies": [
+       "QuickBazaar Retail Pvt Ltd"
+      ],
+      "dates": [
+       "2026-11-18"
+      ],
+      "doc_type": "invoice",
+      "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+      "filename": "order_invoice.txt",
+      "key_statements": [],
+      "order_ids": [
+       "QB-2209174"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [],
+      "companies": [],
+      "dates": [],
+      "doc_type": "email",
+      "evidence_id": "44a77c6b-0a60-41af-8a4d-426ed65c80d1",
+      "filename": "refund_promise.txt",
+      "key_statements": [
+       "Your return has been received.",
+       "The refund will be credited within 7 days."
+      ],
+      "order_ids": [],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     },
+     {
+      "amounts": [
+       1150.0
+      ],
+      "companies": [],
+      "dates": [],
+      "doc_type": "payment_record",
+      "evidence_id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca",
+      "filename": "bank_statement.txt",
+      "key_statements": [],
+      "order_ids": [
+       "QB-2209174"
+      ],
+      "simulated_extraction": false,
+      "text_available": true,
+      "warranty": null
+     }
+    ],
+    "inconsistencies": [
+     {
+      "description": "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+      "evidence_ids": [
+       "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+       "8bd8f369-fbdd-4287-879d-e1bafc6be6ca"
+      ],
+      "severity": "warning"
+     }
+    ],
+    "links": [
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+      "excerpt": "Order ID QB-2209174",
+      "filename": "order_invoice.txt"
+     },
+     {
+      "claim": "The transaction date is confirmed by the documents",
+      "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f",
+      "excerpt": "Date 2026-11-18",
+      "filename": "order_invoice.txt"
+     },
+     {
+      "claim": "The order reference matches the purchase documents",
+      "evidence_id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca",
+      "excerpt": "Order ID QB-2209174",
+      "filename": "bank_statement.txt"
+     }
+    ],
+    "missing_evidence": [],
+    "overall_strength": "medium",
+    "summary": "3 of 3 uploaded document(s) yielded readable text. 3 statement(s) link directly to your complaint. 1 inconsistency(ies) need your attention.",
+    "verification_status": "ai_generated"
+   },
+   "executions": [
+    {
+     "agent_name": "intake",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.054640",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "48c08bca-d968-4415-86f2-31dd3f961121",
+     "input_summary": "refund_denied complaint against QuickBazaar Retail Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "category 'refund_denied', 0 missing item(s), 0 blocking",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.048319",
+     "status": "completed"
+    },
+    {
+     "agent_name": "policy",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.086102",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "43db314e-5f9a-4eb6-987b-daa6bf90657c",
+     "input_summary": "policies for QuickBazaar Retail Pvt Ltd",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "2 policy finding(s) from 2 source(s) [SIMULATED]",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.068364",
+     "status": "completed"
+    },
+    {
+     "agent_name": "evidence",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.116618",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "7199e019-cdae-44fb-ba37-3a59777e7f7b",
+     "input_summary": "3 document(s)",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "3 document(s) analysed, strength 'medium', 0 missing, 1 flag(s)",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.075155",
+     "status": "completed"
+    },
+    {
+     "agent_name": "rights",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.096669",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "e6fb648d-3967-4fc4-a679-6e0a233fe802",
+     "input_summary": "category refund_denied",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "7 potentially relevant provision(s), all pending verification",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.079336",
+     "status": "completed"
+    },
+    {
+     "agent_name": "eligibility",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.136466",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "5a9ddc93-5694-4ca6-a6e7-4ba34f071e27",
+     "input_summary": "routing rules over complaint, evidence and prior filings",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "recommended channel: nch; limitation within_period",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.130406",
+     "status": "completed"
+    },
+    {
+     "agent_name": "drafting",
+     "attempt": 1,
+     "completed_at": "2026-12-22T08:59:50.156083",
+     "cost_usd": null,
+     "error_message": null,
+     "id": "33ccd5de-c449-4411-a709-5535c8b74d66",
+     "input_summary": "draft for channel nch",
+     "input_tokens": 0,
+     "llm_calls": 1,
+     "llm_model": "mock",
+     "llm_provider": "mock-llm",
+     "output_summary": "nch_grievance draft, validation 'warn'",
+     "output_tokens": 0,
+     "started_at": "2026-12-22T08:59:50.148175",
+     "status": "completed"
+    }
+   ],
+   "final_result": {
+    "stage": "awaiting_approval",
+    "validation": {
+     "briefing": {
+      "double_check": [
+       "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+       "The draft has validation warnings. Review them before approving.",
+       "Legal pointers are not verified. Check them against the official text before relying on them.",
+       "This run used SIMULATED data, so nothing here is real research."
+      ],
+      "headline": "Your complaint against QuickBazaar Retail Pvt Ltd about a refused refund is ready for review.",
+      "next_step": "Read the draft, then approve it to prepare guidance for the National Consumer Helpline. Nothing is filed for you.",
+      "strengths": [
+       "3 evidence document(s) were read and checked against your details.",
+       "2 company policy finding(s) were found."
+      ]
+     },
+     "briefing_source": "llm",
+     "briefing_usage": {
+      "cost_usd": null,
+      "input_tokens": 0,
+      "llm_calls": 1,
+      "llm_failed_calls": 0,
+      "llm_latency_ms": 0,
+      "llm_model": "mock",
+      "llm_provider": "mock-llm",
+      "output_tokens": 0
+     },
+     "issues": [
+      {
+       "agent": "evidence",
+       "message": "Your complaint states Rs 2,450.00, but your purchase documents show: Rs 1,150.00, Rs 2,540.00. Please check which is correct.",
+       "severity": "warning"
+      },
+      {
+       "agent": "policy",
+       "message": "Policy research is SIMULATED (mock mode); sources are not real.",
+       "severity": "info"
+      },
+      {
+       "agent": "rights",
+       "message": "Legal provisions are unverified pointers and must be checked against the official text.",
+       "severity": "info"
+      },
+      {
+       "agent": "drafting",
+       "message": "The draft has validation warnings. Review them before approving.",
+       "severity": "warning"
+      }
+     ],
+     "passed": true,
+     "summary": "Ready for your review."
+    }
+   },
+   "id": "94685e81-42f4-44b4-b091-8ef3f964aae5",
+   "intake_result": {
+    "amount": 2450.0,
+    "category": "refund_denied",
+    "chronology": [
+     "18 November 2026: Transaction with QuickBazaar Retail Pvt Ltd - Running shoes for Rs 2,450.00 (order/reference QB-2209174).",
+     "Issue: Refund promised in seven days still not credited after three weeks.",
+     "08 December 2026: Complaint raised with the company; the matter remains unresolved."
+    ],
+    "company": "QuickBazaar Retail Pvt Ltd",
+    "confidence": 0.7,
+    "desired_resolution": "Credit of the remaining Rs 2,450 to my original payment method",
+    "follow_up_questions": [
+     "What reason did the company give for refusing the refund?",
+     "Was the refund request made within the stated return window?"
+    ],
+    "is_ecommerce": true,
+    "missing_information": [],
+    "order_reference": "QB-2209174",
+    "product_or_service": "Running shoes",
+    "summary": "Complaint against QuickBazaar Retail Pvt Ltd concerning a refused refund. I returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.",
+    "transaction_date": "2026-11-18",
+    "verification_status": "simulated"
+   },
+   "is_simulated": true,
+   "missing_information": [],
+   "policy_result": {
+    "conflicts_or_outdated": [],
+    "findings": [
+     {
+      "clause_excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "refund",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.073353Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's refund terms as retrieved from the source.",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy"
+     },
+     {
+      "clause_excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "confidence": 0.62,
+      "notes": [
+       "No publication date available; confirm this version applied on your transaction date."
+      ],
+      "policy_type": "return",
+      "source": {
+       "confidence": 0.62,
+       "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+       "published": null,
+       "retrieved_at": "2026-12-22T08:59:50.073389Z",
+       "source_class": "simulated",
+       "source_type": "policy",
+       "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+       "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return",
+       "verification_status": "simulated"
+      },
+      "summary": "Describes the company's return terms as retrieved from the source.",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy"
+     }
+    ],
+    "is_simulated": true,
+    "queries": [
+     "QuickBazaar Retail Pvt Ltd refund policy",
+     "QuickBazaar Retail Pvt Ltd return policy"
+    ],
+    "sources": [
+     {
+      "confidence": 0.62,
+      "excerpt": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.073353Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund",
+      "verification_status": "simulated"
+     },
+     {
+      "confidence": 0.62,
+      "excerpt": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+      "published": null,
+      "retrieved_at": "2026-12-22T08:59:50.073389Z",
+      "source_class": "simulated",
+      "source_type": "policy",
+      "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+      "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return",
+      "verification_status": "simulated"
+     }
+    ],
+    "verification_status": "simulated",
+    "warnings": []
+   },
+   "resume_count": 0,
+   "rights_result": {
+    "disclaimer": "This is general information to help you prepare a grievance, not legal advice. Provisions listed are potentially relevant and must be verified against the official text. Consult a qualified legal professional for advice on your specific case.",
+    "findings": [
+     {
+      "concept": "unfair trade practice",
+      "confidence": 0.24,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-47",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(47)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.24466130656394658,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(47)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a refused refund with QuickBazaar Retail Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses."
+     },
+     {
+      "concept": "seller duties",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-5",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "If QuickBazaar Retail Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant."
+     },
+     {
+      "concept": "marketplace obligations",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection (E-Commerce) Rules, 2020",
+      "kb_id": "ecom-4",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+       "url": "https://consumeraffairs.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "QuickBazaar Retail Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating."
+     },
+     {
+      "concept": "defective goods",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-10",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(10)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(10)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "You describe a refused refund. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality."
+     },
+     {
+      "concept": "consumer rights",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-2-9",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 2(9)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 2(9)",
+       "url": "https://www.indiacode.nic.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "Your complaint is about a refused refund. The consumer rights described here (such as the right to be informed and the right to seek redressal) are the general framework under which a consumer can raise this kind of grievance."
+     },
+     {
+      "concept": "pre-litigation grievance",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Department of Consumer Affairs, Government of India",
+      "kb_id": "nch-guidance",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "portal",
+       "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+       "url": "https://consumerhelpline.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter."
+     },
+     {
+      "concept": "filing a consumer complaint",
+      "confidence": 0.2,
+      "excerpt": null,
+      "instrument": "Consumer Protection Act, 2019",
+      "kb_id": "cpa-35",
+      "last_verified": null,
+      "limitations": "This is a pointer, not legal advice. Whether it applies depends on the facts and on the Commission's interpretation. Verify against the official text before relying on it.",
+      "notes": [],
+      "page": null,
+      "provision": "Consumer Protection Act, 2019 - Section 35",
+      "section_ref": null,
+      "source": {
+       "confidence": 0.2,
+       "excerpt": null,
+       "published": null,
+       "retrieved_at": null,
+       "source_class": null,
+       "source_type": "legal",
+       "title": "Consumer Protection Act, 2019 - Section 35",
+       "url": "https://e-jagriti.gov.in/",
+       "verification_status": "needs_verification"
+      },
+      "verification_status": "needs_verification",
+      "why_it_may_apply": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline."
+     }
+    ],
+    "uncertainties": [
+     "All provisions are listed as potentially relevant and are unverified against the official text.",
+     "Whether a provision applies depends on facts that only a Commission can decide.",
+     "Provisions marked 'needs verification' have not been checked against the official text by a person."
+    ],
+    "verification_status": "needs_verification"
+   },
+   "sources": [
+    {
+     "extracted_content": "Refunds are initiated after the returned item passes a quality check and are credited to the original payment method within 7-10 business days. Refund requests must be raised within 30 days of delivery. Shipping fees are non-refundable unless the item was defe",
+     "id": "492adf1f-9c17-4f5d-a0e3-601da221ced9",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.073353",
+     "source_type": "policy",
+     "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Refund Policy",
+     "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/refund",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "Products can be returned within 10 days of delivery if they are defective, damaged or not as described. Items must be unused and in original packaging with all accessories. A pickup will be arranged after a return request is approved.",
+     "id": "5727cb5e-63d6-4017-b9e7-86792a6777e4",
+     "relevance_score": 0.62,
+     "retrieved_at": "2026-12-22T08:59:50.073389",
+     "source_type": "policy",
+     "title": "[SIMULATED] QuickBazaar Retail Pvt Ltd - Returns Policy",
+     "url": "https://example.com/simulated/quickbazaar-retail-pvt-ltd/return",
+     "verification_status": "simulated"
+    },
+    {
+     "extracted_content": "You describe a refused refund with QuickBazaar Retail Pvt Ltd. Refusing to refund or take back goods or services in certain circumstances is the kind of conduct the concept of an 'unfair trade practice' addresses.",
+     "id": "fc8ac4e2-1771-40ed-a6fa-8d5a19bf5601",
+     "relevance_score": 0.24,
+     "retrieved_at": "2026-12-22T08:59:50.094886",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(47)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "If QuickBazaar Retail Pvt Ltd sold the goods through an online marketplace, the duties of sellers on such platforms (including regarding refunds and returns) may be relevant.",
+     "id": "c45af191-b37b-4816-8fa5-449bf9552cb1",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094903",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 5",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "QuickBazaar Retail Pvt Ltd appears to operate online. E-commerce rules require marketplace platforms to maintain a grievance mechanism, which you can use before escalating.",
+     "id": "29cdcc7e-3444-4f33-9ef4-57a84509391c",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094907",
+     "source_type": "legal",
+     "title": "Consumer Protection (E-Commerce) Rules, 2020 - Rule 4",
+     "url": "https://consumeraffairs.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "You describe a refused refund. The Act's definition of a 'defect' may be relevant to whether the goods fell short of the expected standard of quality.",
+     "id": "50544ae6-144b-4a1a-ac86-753ea49bb183",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094910",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(10)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "Your complaint is about a refused refund. The consumer rights described here (such as the right to be informed and the right to seek redressal) are the general framework under which a consumer can raise this kind of grievance.",
+     "id": "ed643268-d503-4d19-8731-62371d10f8e3",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094913",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 2(9)",
+     "url": "https://www.indiacode.nic.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "The National Consumer Helpline is a pre-litigation channel you can use if the company does not resolve the matter.",
+     "id": "7aa2a00f-7fa5-45ac-8409-4737945e3664",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094916",
+     "source_type": "legal",
+     "title": "Department of Consumer Affairs, Government of India - National Consumer Helpline (guidance)",
+     "url": "https://consumerhelpline.gov.in/",
+     "verification_status": "needs_verification"
+    },
+    {
+     "extracted_content": "This describes how a complaint is filed with the Commission, which becomes relevant only if you escalate beyond the company and the helpline.",
+     "id": "8538a527-9fdc-4ab6-8f86-28e23a110fe0",
+     "relevance_score": 0.2,
+     "retrieved_at": "2026-12-22T08:59:50.094919",
+     "source_type": "legal",
+     "title": "Consumer Protection Act, 2019 - Section 35",
+     "url": "https://e-jagriti.gov.in/",
+     "verification_status": "needs_verification"
+    }
+   ],
+   "updated_at": "2026-12-22T08:59:50.179103",
+   "workflow_status": "awaiting_approval"
+  },
+  "submission": null,
+  "timeline": [
+   {
+    "created_at": "2026-12-22T08:59:49.959328",
+    "description": "Complaint created",
+    "event_type": "complaint_created",
+    "id": "a76a9ab1-f17c-4150-9574-9566f7bb1629",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.970521",
+    "description": "Evidence uploaded: order_invoice.txt",
+    "event_type": "evidence_uploaded",
+    "id": "aa9099a8-c487-427e-9690-bdc6a7f12a44",
+    "meta": {
+     "evidence_id": "8fdda8a1-4ddf-438b-919c-f7a0d1d2737f"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:49.990685",
+    "description": "Evidence uploaded: refund_promise.txt",
+    "event_type": "evidence_uploaded",
+    "id": "64446681-e56a-43de-a47e-ab445bc36f22",
+    "meta": {
+     "evidence_id": "44a77c6b-0a60-41af-8a4d-426ed65c80d1"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.010892",
+    "description": "Evidence uploaded: bank_statement.txt",
+    "event_type": "evidence_uploaded",
+    "id": "37e0b6b1-1b8b-43d7-8b06-55f0f95b4a2a",
+    "meta": {
+     "evidence_id": "8bd8f369-fbdd-4287-879d-e1bafc6be6ca"
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.032254",
+    "description": "AI investigation started",
+    "event_type": "investigation_started",
+    "id": "fbda49c5-65f0-43c1-a8a5-45120e576cee",
+    "meta": null
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.153184",
+    "description": "Draft v1 generated (nch_grievance)",
+    "event_type": "draft_generated",
+    "id": "81163fa9-9115-4a9d-acad-eeb9cac8d959",
+    "meta": {
+     "version": 1
+    }
+   },
+   {
+    "created_at": "2026-12-22T08:59:50.181265",
+    "description": "Draft ready: waiting for your approval",
+    "event_type": "awaiting_approval",
+    "id": "a1c66871-0938-479a-a6e0-e369a0083323",
+    "meta": null
+   }
+  ],
+  "tracker": {
+   "channel": null,
+   "company_response": null,
+   "escalation_recommendation": null,
+   "follow_ups": [],
+   "is_simulated": false,
+   "next_action": "Review your complaint draft, edit it if needed, then approve it.",
+   "reference_number": null,
+   "stage": "awaiting_approval",
+   "submission_date": null,
+   "submission_status": null
+  }
+ },
+ "key": "refund_not_received",
+ "payload": {
+  "category": "refund_denied",
+  "company_name": "QuickBazaar Retail Pvt Ltd",
+  "description": "I returned a pair of running shoes and the courier confirmed pickup. The company emailed that my refund would be credited within seven days. Three weeks later nothing has arrived, the order page shows 'refund initiated', and the bank statement shows a smaller credit than I paid.",
+  "desired_resolution": "Credit of the remaining Rs 2,450 to my original payment method",
+  "order_reference": "QB-2209174",
+  "prior_contact_date": "2026-12-08",
+  "prior_contact_summary": "Chased through the help chat three times; each time I was told the refund was initiated.",
+  "product_or_service": "Running shoes",
+  "title": "Refund promised in seven days still not credited after three weeks",
+  "transaction_amount": "2450.00",
+  "transaction_date": "2026-11-18"
+ },
+ "recorded_on": "2026-12-22",
+ "title": "Refund promised in seven days still not credited after three weeks",
+ "user": {
+  "created_at": "2026-12-22T08:59:49.336452",
+  "demo_expires_at": null,
+  "email": "recorder@example.com",
+  "email_verified": false,
+  "id": "0dc24347-7077-411d-8435-8215ebb8c113",
+  "is_admin": false,
+  "is_demo": false,
+  "mfa_enabled": false,
+  "name": "Demo Visitor",
+  "notification_prefs": {
+   "email_updates": true,
+   "follow_up_reminders": true
+  },
+  "phone": null
+ }
+}
