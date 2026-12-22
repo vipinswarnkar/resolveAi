@@ -122,6 +122,11 @@ def create_session(db: Session, scenario_key: str | None, client_ip: str | None)
     s = get_settings()
     scenario = scenario_by_key(scenario_key)
     limiter.check(f"demo-session:{client_ip or 'unknown'}", s.demo_sessions_per_ip_per_hour, 3600)
+    try:
+        limiter.check("demo-session:all", s.demo_sessions_per_hour_total, 3600)
+    except RateLimitError:
+        audit.record("demo_session_refused", outcome="denied", detail={"reason": "hourly_total"})
+        raise DemoCapacityError("The demo is very busy this hour. Please try again a little later.") from None
     maybe_cleanup()
     if active_sessions(db) >= s.demo_max_active_sessions:
         audit.record("demo_session_refused", outcome="denied", detail={"reason": "capacity"})

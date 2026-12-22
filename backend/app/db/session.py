@@ -28,7 +28,9 @@ def make_engine(url: str | None = None) -> Engine:
     return create_engine(
         url, pool_pre_ping=True,                       # a connection closed by a suspended serverless database is replaced, not reported as an error
         pool_size=cfg.db_pool_size, max_overflow=cfg.db_max_overflow, pool_recycle=cfg.db_pool_recycle_seconds,
-        connect_args={"connect_timeout": cfg.db_connect_timeout_seconds})
+        # prepare_threshold=None: no server-side prepared statements, so a transaction-mode pooler (Neon's -pooler
+        # endpoint, PgBouncer) works as well as a direct connection
+        connect_args={"connect_timeout": cfg.db_connect_timeout_seconds, "prepare_threshold": None})
 
 
 engine = make_engine()

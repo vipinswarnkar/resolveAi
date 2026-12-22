@@ -106,6 +106,7 @@ Real mode never falls back to a mock: a missing key for a selected provider stop
 | `DEMO_SESSION_TTL_HOURS` | `int` | `6` | guest accounts, with all their data and files, are deleted after this long |
 | `DEMO_MAX_ACTIVE_SESSIONS` | `int` | `300` | new guest sessions are refused (503) while this many exist |
 | `DEMO_SESSIONS_PER_IP_PER_HOUR` | `int` | `30` | guest sessions one client address may start per hour |
+| `DEMO_SESSIONS_PER_HOUR_TOTAL` | `int` | `200` | guest sessions all visitors together may start per hour (a ceiling that holds even if client addresses cannot be told apart behind a proxy) |
 | `DEMO_RESETS_PER_HOUR` | `int` | `12` | "reset demo data" presses allowed per guest per hour |
 | `DEMO_MAX_COMPLAINTS` | `int` | `6` | complaints one guest may hold |
 | `DEMO_MAX_EVIDENCE_PER_COMPLAINT` | `int` | `5` | evidence files one guest may attach to a complaint |

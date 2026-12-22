@@ -72,6 +72,7 @@ class Settings(BaseSettings):
     demo_session_ttl_hours: int = 6         # guest accounts, with all their data and files, are deleted after this long
     demo_max_active_sessions: int = 300     # new guest sessions are refused (503) while this many exist
     demo_sessions_per_ip_per_hour: int = 30 # guest sessions one client address may start per hour
+    demo_sessions_per_hour_total: int = 200 # guest sessions all visitors together may start per hour (a ceiling that holds even if client addresses cannot be told apart behind a proxy)
     demo_resets_per_hour: int = 12          # "reset demo data" presses allowed per guest per hour
     demo_max_complaints: int = 6            # complaints one guest may hold
     demo_max_evidence_per_complaint: int = 5  # evidence files one guest may attach to a complaint

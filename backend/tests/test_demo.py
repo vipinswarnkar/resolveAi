@@ -127,6 +127,14 @@ def test_session_creation_is_rate_limited_per_address(client, env):
     assert r.status_code == 429
 
 
+def test_hourly_total_ceiling_holds_even_when_addresses_look_identical(client, env):
+    env(DEMO_SESSIONS_PER_HOUR_TOTAL=2, DEMO_SESSIONS_PER_IP_PER_HOUR=50)
+    _guest(client)
+    _guest(client)
+    r = client.post(f"{API}/demo/session", json={})
+    assert r.status_code == 503 and r.json()["error"]["code"] == "demo_at_capacity"
+
+
 def test_capacity_cap_refuses_new_sessions_with_503(client, env):
     env(DEMO_MAX_ACTIVE_SESSIONS=1)
     _guest(client)
