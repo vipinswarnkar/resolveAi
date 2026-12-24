@@ -44,7 +44,7 @@ test("recruiter journey A: sample investigation -> report -> edit draft -> appro
   // "Explore Sample Investigation" opens a finished run at once
   await page.getByRole("button", { name: "Explore Sample Investigation" }).click();
   await expect(page).toHaveURL(/\/complaints\/[0-9a-f-]+\/investigation$/);
-  await expect(page.getByText(/DEMO MODE · runs entirely in your browser/)).toBeVisible();
+  await expect(page.getByText(/can't be hosted for free, so this public demo runs in your browser/)).toBeVisible();
   await expect(page.getByText("Simulated run (frontend-only demo)")).toBeVisible();
   await expect(page.getByText("Your draft is ready for review")).toBeVisible();
   const graph = page.getByTestId("agent-graph");

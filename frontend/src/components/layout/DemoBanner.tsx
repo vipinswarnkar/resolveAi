@@ -42,9 +42,8 @@ export function DemoBanner({ hideTour = false }: { hideTour?: boolean }) {
         <span className="min-w-0 flex-1">
           {DEMO_FRONTEND ? (
             <>
-              <strong>DEMO MODE · runs entirely in your browser.</strong> There is no backend: the investigation is a simulation that replays
-              output recorded from the real workflow's mock providers. Nothing is filed anywhere. Progress is saved in this browser only.
-              Do not enter real personal information.
+              <strong>Demo mode.</strong> The full app needs a heavy backend (FastAPI, LangGraph agents, a database) that can't be hosted
+              for free, so this public demo runs in your browser with recorded sample output. Nothing is filed anywhere.
             </>
           ) : (
             <>
